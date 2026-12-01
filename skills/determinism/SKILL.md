@@ -1,6 +1,6 @@
 ---
 name: determinism
-description: Decide what in a WiseStack run must be deterministic, what is seeded, and what may vary freely; freeze free results before they become evidence; log everything needed to reproduce.
+description: Decide what in a WiseStack run must be deterministic, what is seeded, and what may vary freely, freeze free results before they become evidence, and log everything needed to reproduce.
 disable-model-invocation: true
 ---
 

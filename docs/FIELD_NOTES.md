@@ -27,7 +27,7 @@ Problems that cost real hours on real runs (Windows 11, Rhino 8.18, D5 Lite, Mid
 | Problem | Rule | Where |
 |---|---|---|
 | Textures rendered black in D5 | Local paths only (no OneDrive placeholders or other-PC paths), white base colour on textured materials. `textures` check | `asset-hunt`, `d5-workflow` |
-| Bumps read as dents | D5 uses DirectX normals. Pick `nor_dx` or flip green; record the convention | `asset-hunt` |
+| Bumps read as dents | D5 uses DirectX normals. Pick `nor_dx` or flip green, and record the convention | `asset-hunt` |
 | Wood grain 10x too big | Real size from the source, `wise_uv_repeat`, 1 m test cube | `d5-workflow` |
 | Unclear licence on a client render | Licence and attribution in a sidecar for every download | `wise_asset_download` |
 
