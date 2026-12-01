@@ -12,6 +12,11 @@ Problems that cost real hours on real runs (Windows 11, Rhino 8.18, D5 Lite, Mid
 | Auth token rejected after Rhino restarted | `AIBridgeStop` then `AIBridge`. Never print the token | `rhino-connection` |
 | Capture came from the wrong viewport | Never assume "Perspective" exists. Restore a WiseStack named view, restore the camera after | `overlay-check` |
 | Agent saved over the working file | `checkpoint` writes a copy without changing the document path | `principle-never-touch-the-only-copy` |
+| A new metres document had 0.01 m tolerance | Preflight `units` check with `max_tolerance`. Change it only on an empty untitled file, otherwise ask | live run, Dec 2026 |
+| `_-RunPythonScript` with a pasted path containing spaces never ran | Rhino's command line reads a pasted space as Enter. Keep launchers in a folder without spaces | `rhino-connection` |
+| A topmost result window took keyboard focus, typed commands vanished | Click the command line before typing | `rhino-connection` |
+| Bridge client hung between calls | Connect and call inside one event loop. Use the bridge's own python.exe. PowerShell with login off, cmd.exe as fallback | `rhino-connection` |
+| "IsValid" was read as "clash-free" | Separate `closed_solids`, `clashes` and `render_ready` checks | `measure-then-claim` |
 | Opening Rhino to the internet was suggested to fetch assets | Keep Rhino's firewall block. Assets download outside Rhino | `asset-hunt` |
 
 ## Modelling from a generated image
@@ -19,6 +24,8 @@ Problems that cost real hours on real runs (Windows 11, Rhino 8.18, D5 Lite, Mid
 | Problem | Rule | Where |
 |---|---|---|
 | Room proportions guessed from one Midjourney image | Scale from two or more standard objects that agree. Everything read off the image is `inferred` | `scale-from-evidence`, `midjourney-workflow` |
+| An interior silhouette check always passed | From inside a room everything is foreground. Compare the see-through area of the glazing instead | `examples/midjourney-interior` |
+| Tuning the camera until a threshold passed | One correction per measured signal, then the gate goes to the person | `principle-ask-what-the-check-misses` |
 | Furniture floated or sank after import | `supported` check. OBJ exported Z-up in metres, imported at scale 1 into a metres document | `asset-hunt` |
 | AI meshes used as final furniture | Meshes go on `WISE::REF`. Blocks or downloaded products are the deliverable | `mesh-is-a-reference` |
 

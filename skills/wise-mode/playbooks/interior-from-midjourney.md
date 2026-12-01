@@ -14,7 +14,7 @@ Determinism plan: the image is **free** evidence, frozen with a sidecar. Geometr
    - S2 ceiling detail and joinery (coffers, panelling, shelving).
    - S3 furniture proxies as blocks, or downloaded assets (`asset-hunt`). Checks: supported, clashes, tagged.
    - S4 camera: match the image's eye level (about 1.5 to 1.6 m for a standing view) and lens, then save a named view.
-7. **Gate: same-camera overlay.** Capture from the named view, compare with the image (`wise_compare`), show both side by side. The person approves.
+7. **Gate: same-camera overlay.** Capture from the named view with a transparent background. Inside a room everything is foreground, so compare the see-through area of the glazing (E1 mask against the capture's empty pixels), not the whole frame. Show E1, the capture and the overlay side by side. One correction per measured signal, then the person decides.
 8. **Materials** (`asset-hunt`, `d5-workflow`): CC0 textures, DirectX normals, white base, local paths. `textures` and `render_ready` checks pass.
 9. **Look.** Either D5 Lite (fixed exposure, emissive lamps) or Midjourney Retexture on clay captures (`midjourney-workflow`), seeded and logged. Optional Higgsfield walkthrough from approved stills.
 10. **Report** with what it can't do: sizes are inferred from a generated image, not measured.

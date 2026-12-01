@@ -10,7 +10,7 @@ Field-tested on Windows 11, Rhino 8.18, with a local loopback bridge (RhinoAIBri
 
 ## Before modelling
 
-1. **Confirm the target.** Ping, then read document name, path, units, object count. Never edit until those match what the person expects.
+1. **Confirm the target.** New documents can carry a coarse tolerance (0.01 m): the preflight `units` check catches it. Ping, then read document name, path, units, object count. Never edit until those match what the person expects.
 2. **Know the interpreter.** Bridge `execute_script` calls run **IronPython 2.7**: no f-strings, no type hints, no Python 3 libraries. ScriptEditor files with `#! python3` run CPython. Write WiseStack Rhino code to work in both.
 3. **Keep Rhino's internet block.** The bridge is loopback-only. Never open it to the LAN, never change the firewall. Downloads happen outside Rhino.
 
@@ -21,6 +21,8 @@ Field-tested on Windows 11, Rhino 8.18, with a local loopback bridge (RhinoAIBri
 - **Modal dialogs and running commands block the UI thread.** Finish or escape them before scripting. Do not kill Rhino with unsaved work.
 - **Auth rejected:** ask the person to run `AIBridgeStop` then `AIBridge`, wait for a new token, retry. Never print or copy a token.
 - **Connection refused:** Rhino is closed or the bridge is not started.
+- **Bridge client:** connect and call inside one event loop, use the bridge's bundled python.exe, and start shells with login off.
+- **Driving Rhino's command line** (screen control or a macro): a pasted space acts as Enter, so keep script paths free of spaces. Click the command line first if a WiseStack result window is open.
 
 ## Views and captures
 

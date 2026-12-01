@@ -1,0 +1,345 @@
+{
+  "project": "Model apartment living-dining room (Midjourney demo)",
+  "workflow": "image-to-model",
+  "goal": "A scaled Rhino model of the living-dining room in the Midjourney image, camera-matched, ready for D5.",
+  "units": "Meters",
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "image",
+      "file": "refs/E1_midjourney.png",
+      "note": "Midjourney, one-point perspective, eye level, 2944x1648. FREE: frozen with a sidecar"
+    }
+  ],
+  "scale": {
+    "references": [
+      {
+        "name": "dining table height",
+        "model_length": 1.0,
+        "real_length": 0.75,
+        "note": "standard, E1 right"
+      },
+      {
+        "name": "dining chair seat height",
+        "model_length": 0.6,
+        "real_length": 0.45,
+        "note": "standard, read as 0.6 of table height in E1"
+      }
+    ]
+  },
+  "parameters": {
+    "room_w": {
+      "value": 7.6,
+      "unit": "m",
+      "basis": "inferred",
+      "range": [
+        7.0,
+        8.2
+      ],
+      "from": "E1 back wall width against ceiling height, 24 mm lens"
+    },
+    "room_d": {
+      "value": 9.6,
+      "unit": "m",
+      "basis": "inferred",
+      "range": [
+        9.0,
+        10.5
+      ],
+      "from": "E1 back wall 9.0 m from camera, plus 0.6 m behind it"
+    },
+    "ceiling_h": {
+      "value": 2.9,
+      "unit": "m",
+      "basis": "assumed",
+      "range": [
+        2.7,
+        3.1
+      ],
+      "note": "high-end apartment"
+    },
+    "eye_h": {
+      "value": 1.5,
+      "unit": "m",
+      "basis": "inferred",
+      "range": [
+        1.4,
+        1.65
+      ],
+      "from": "E1 horizon at the dining chair backs"
+    },
+    "glazing_x0": {
+      "value": 0.7,
+      "unit": "m",
+      "basis": "inferred",
+      "range": [
+        0.5,
+        0.9
+      ],
+      "from": "E1"
+    },
+    "glazing_x1": {
+      "value": 6.0,
+      "unit": "m",
+      "basis": "inferred",
+      "range": [
+        5.8,
+        6.3
+      ],
+      "from": "E1"
+    },
+    "glazing_h": {
+      "value": 2.8,
+      "unit": "m",
+      "basis": "inferred",
+      "range": [
+        2.7,
+        2.85
+      ],
+      "from": "E1 glazing head just under the ceiling"
+    },
+    "table_l": {
+      "value": 2.6,
+      "unit": "m",
+      "basis": "assumed",
+      "range": [
+        2.4,
+        2.8
+      ],
+      "note": "8 chairs"
+    },
+    "table_h": {
+      "value": 0.75,
+      "unit": "m",
+      "basis": "assumed",
+      "range": [
+        0.74,
+        0.76
+      ]
+    },
+    "chairs": {
+      "value": 8,
+      "basis": "inferred",
+      "range": [
+        8,
+        8
+      ],
+      "from": "E1 count"
+    },
+    "sofa_seat_h": {
+      "value": 0.42,
+      "unit": "m",
+      "basis": "assumed",
+      "range": [
+        0.4,
+        0.45
+      ]
+    },
+    "cam_x": {
+      "value": 3.8,
+      "unit": "m",
+      "basis": "inferred",
+      "range": [
+        3.4,
+        4.0
+      ],
+      "from": "E1 vanishing point; corrected from 3.55 after S4 run 1 overlay (E1 glazing sat left of the model)"
+    },
+    "lens_mm": {
+      "value": 28.6,
+      "unit": "mm",
+      "basis": "inferred",
+      "range": [
+        24,
+        34
+      ],
+      "from": "E1 field of view, about 74 degrees across. Rhino lens convention (24 mm frame height)"
+    }
+  },
+  "stages": [
+    {
+      "id": "S0_preflight",
+      "goal": "Document units and tolerance right before modelling",
+      "checks": [
+        {
+          "units": {
+            "max_tolerance": 0.001
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1_shell",
+      "goal": "Floor, walls with the glazing opening, ceiling. Closed solids at the inferred size",
+      "checks": [
+        {
+          "envelope": {
+            "where": {
+              "role": "floor"
+            },
+            "w": "$room_w",
+            "d": "$room_d",
+            "tol": 0.05
+          }
+        },
+        {
+          "height": {
+            "where": {
+              "stage": "S1_shell"
+            },
+            "max": "=ceiling_h + 0.2"
+          }
+        },
+        {
+          "closed_solids": {
+            "where": {
+              "stage": "S1_shell"
+            }
+          }
+        },
+        {
+          "tagged": {
+            "where": {
+              "stage": "S1_shell"
+            }
+          }
+        },
+        {
+          "layers": {
+            "where": {
+              "stage": "S1_shell"
+            },
+            "pattern": "WISE::*"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S2_joinery",
+      "goal": "Glazing frames, column, timber panelling, shelving, artworks",
+      "checks": [
+        {
+          "closed_solids": {
+            "where": {
+              "stage": "S2_joinery"
+            }
+          }
+        },
+        {
+          "supported": {
+            "where": {
+              "stage": "S2_joinery",
+              "role": [
+                "shelving",
+                "column",
+                "frame"
+              ]
+            },
+            "tol": 0.02
+          }
+        },
+        {
+          "tagged": {
+            "where": {
+              "stage": "S2_joinery"
+            }
+          }
+        },
+        {
+          "change_budget": {
+            "allowed_layers": [
+              "WISE::S2*"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3_furniture",
+      "goal": "Furniture proxies at standard sizes, on the floor, not clashing",
+      "checks": [
+        {
+          "count": {
+            "where": {
+              "role": "chair"
+            },
+            "min": "$chairs",
+            "max": "$chairs"
+          }
+        },
+        {
+          "supported": {
+            "where": {
+              "stage": "S3_furniture",
+              "role": [
+                "chair",
+                "table",
+                "sofa",
+                "armchair",
+                "coffee_table",
+                "rug",
+                "sideboard"
+              ]
+            },
+            "tol": 0.02
+          }
+        },
+        {
+          "clashes": {
+            "a": {
+              "role": "chair"
+            },
+            "b": {
+              "role": "table"
+            },
+            "tol": 0.005
+          }
+        },
+        {
+          "closed_solids": {
+            "where": {
+              "stage": "S3_furniture"
+            }
+          }
+        },
+        {
+          "tagged": {
+            "where": {
+              "stage": "S3_furniture"
+            }
+          }
+        },
+        {
+          "change_budget": {
+            "allowed_layers": [
+              "WISE::S3*"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4_camera",
+      "goal": "The model seen from the matched camera lines up with the image",
+      "checks": [
+        {
+          "silhouette": {
+            "reference": "refs/E1_window_mask.png",
+            "capture": ".wise/captures/S4_window_mask.png",
+            "min_iou": 0.75,
+            "min_edge_f1": 0.35
+          }
+        }
+      ]
+    }
+  ],
+  "gates": [
+    "S1_shell",
+    "S4_camera"
+  ],
+  "limits": [
+    "Every size is inferred from a generated image or assumed from standards. Nothing is measured.",
+    "Midjourney images are not true perspective. Lens and camera are a best fit, not a solve.",
+    "Furniture is proxies at standard sizes, not the products in the image."
+  ]
+}

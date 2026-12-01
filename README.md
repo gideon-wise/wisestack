@@ -118,6 +118,10 @@ python examples/run_demo.py                 # a full run on synthetic snapshots
 
 The demo walks the Royal Docks mill example through every stage: an unknown blocks the rules gate, a 9-storey misread fails the massing, a floating column fails the floors, and the silhouette check passes against the photo outline. Its report is in `examples/royal-docks-mill/.wise/REPORT.md`.
 
+## A live run
+
+`examples/midjourney-interior` is a recorded run in Rhino 8.18: a Midjourney living-dining room to a scaled, camera-matched model in five stages. The preflight failed on a 0.01 m tolerance, the shell, joinery and furniture passed their checks, and the camera match failed by 0.001 IoU after one measured correction, so the gate went to the person instead of being tuned to pass.
+
 ## Layout
 
 ```
@@ -131,6 +135,7 @@ wise/                      checks, scale, image comparison, ledger, report, asse
 docs/FIELD_NOTES.md        problems from real runs and the rule each one became
 templates/                 one spec per workflow
 examples/royal-docks-mill/ a worked example with stage scripts
+examples/midjourney-interior/ a live run in Rhino 8: Midjourney room to a camera-matched model
 ```
 
 ## What it can't do
