@@ -19,7 +19,7 @@ try:  # mcp 1.x
 except ModuleNotFoundError:  # mcp 2.x renamed it
     from mcp.server.mcpserver import MCPServer as _Server  # noqa: E402
 
-from wise import checks, compare, ledger, report, scale  # noqa: E402
+from wise import assets, checks, compare, ledger, provenance, report, scale  # noqa: E402
 from wise import spec as specmod  # noqa: E402
 from wise.cli import main as cli_main  # noqa: E402
 
@@ -152,6 +152,53 @@ def wise_report(project: str, spec_path: str) -> str:
     stage_dir = Path(project) / ".wise" / "stages"
     reps = [json.loads((stage_dir / f"{st['id']}.json").read_text()) for st in s["stages"] if (stage_dir / f"{st['id']}.json").exists()]
     return str(report.write(project, s, reps))
+
+
+@mcp.tool()
+def wise_asset_search(query: str, kinds: list[str] | None = None, sources: list[str] | None = None, limit: int = 6) -> str:
+    """Search free assets with their licences. kinds: textures, hdris, models. sources: polyhaven, ambientcg, sketchfab.
+    CC0 and CC-BY are safe for client renders; keep the attribution. Manufacturer portals are listed for manual download."""
+    return json.dumps(assets.search(query, tuple(kinds or ["textures"]), tuple(sources or ["polyhaven", "ambientcg"]), limit), indent=2)
+
+
+@mcp.tool()
+def wise_texture_files(polyhaven_id: str, resolution: str = "2k", normal: str = "dx") -> str:
+    """Pick the map files for a Poly Haven texture. normal='dx' for D5 (DirectX), 'gl' for Rhino or Blender (OpenGL)."""
+    return json.dumps(assets.polyhaven_files(polyhaven_id, resolution, normal), indent=2)
+
+
+@mcp.tool()
+def wise_asset_download(url: str, dest_dir: str, project: str = "", source: str = "", asset_id: str = "", licence: str = "", attribution: str = "", expected_md5: str = "") -> str:
+    """Download an asset to a LOCAL folder (not a cloud-only path), check its hash, unzip, map texture slots, and write a sidecar with the licence."""
+    rec = {"source": source, "asset_id": asset_id, "licence": licence, "attribution": attribution}
+    return json.dumps(assets.download(url, dest_dir, expected_md5 or None, rec, project or None), indent=2)
+
+
+@mcp.tool()
+def wise_uv_repeat(physical_size_m: float, model_units: str) -> str:
+    """Model units per texture tile, so a texture of known real size maps at the right scale."""
+    return json.dumps({"repeat": assets.uv_repeat(physical_size_m, model_units)})
+
+
+@mcp.tool()
+def wise_midjourney_parse(path_or_filename: str) -> str:
+    """Read Midjourney parameters and job id from a downloaded image's filename. Midjourney has no API and forbids
+    automation, so images come in as files the person downloaded. Add the seed and full prompt if they have them."""
+    return json.dumps(provenance.parse_midjourney_filename(path_or_filename), indent=2)
+
+
+@mcp.tool()
+def wise_record_generation(asset_path: str, tool: str, model: str = "", prompt: str = "", params: dict | None = None, seed: str = "unset", references: list[dict] | None = None, cost_credits: float = 0, licence: str = "", project: str = "", kind: str = "image") -> str:
+    """Write a provenance sidecar for a generated image, mesh, video or render (Higgsfield, Midjourney, D5 AI, other).
+    Log every generation, including the ones you discard, so a result can be reproduced or explained."""
+    rec = {"tool": tool, "model": model, "prompt": prompt, "params": params or {}, "seed": seed, "references": references or [], "cost_credits": cost_credits, "licence": licence, "kind": kind}
+    return str(provenance.write_sidecar(asset_path, rec, project or None))
+
+
+@mcp.tool()
+def wise_determinism_plan() -> str:
+    """What must be fixed, what is seeded, and what may vary freely in a WiseStack run."""
+    return json.dumps([{"what": w, "class": c, "how": h} for w, c, h in provenance.DETERMINISM_TABLE], indent=2)
 
 
 def _read_raw(path):

@@ -502,6 +502,45 @@ def check_silhouette(snapshot, args, spec):
     )
 
 
+def check_textures(snapshot, args, spec):
+    """D5 hand-off: texture files must exist on a local disk, and textured materials need a white base colour.
+
+    Field notes: D5 renders textures black when the file is missing, embedded, on another PC
+    or a cloud-only placeholder, and renders textured PBR materials black when the base colour is dark.
+    """
+    mats = snapshot.get("materials")
+    if mats is None:
+        return Result("textures", INCONCLUSIVE, None, None, "Snapshot has no materials. Re-snapshot with the current wise_rhino.py.", [])
+    warn_cloud = args.get("warn_cloud_paths", ["OneDrive", "Dropbox", "Google Drive", "iCloud"])
+    min_base = args.get("min_base_rgb", 230)
+    missing, cloud, dark = [], [], []
+    for m in mats:
+        for t in m.get("textures", []):
+            if not t.get("exists"):
+                missing.append({"material": m.get("name"), "path": t.get("path")})
+            elif any(w.lower() in (t.get("path") or "").lower() for w in warn_cloud):
+                cloud.append({"material": m.get("name"), "path": t.get("path")})
+        if m.get("textures") and min(m.get("diffuse", [255, 255, 255])) < min_base:
+            dark.append({"material": m.get("name"), "diffuse": m.get("diffuse")})
+    status = FAIL if (missing or dark) else (INCONCLUSIVE if cloud and args.get("cloud_blocks") else PASS)
+    detail = []
+    if missing:
+        detail.append(f"{len(missing)} texture files missing")
+    if dark:
+        detail.append(f"{len(dark)} textured materials with a dark base colour (set it to white)")
+    if cloud:
+        detail.append(f"{len(cloud)} textures in a cloud-synced folder: set them to 'Always keep on this device' or copy to a local folder")
+    return Result(
+        "textures",
+        status,
+        {"materials": len(mats), "missing": len(missing), "cloud": len(cloud), "dark_base": len(dark)},
+        {"missing": 0, "dark_base": 0},
+        "; ".join(detail) or "Every texture is a local file and every textured material has a white base.",
+        ["Texture scale and mapping. Test a 1 m cube in D5.", "Normal-map convention. D5 expects DirectX."],
+        missing + dark + cloud,
+    )
+
+
 CHECKS = {
     "units": check_units,
     "envelope": check_envelope,
@@ -521,6 +560,7 @@ CHECKS = {
     "deviation": check_deviation,
     "render_ready": check_render_ready,
     "silhouette": check_silhouette,
+    "textures": check_textures,
 }
 
 

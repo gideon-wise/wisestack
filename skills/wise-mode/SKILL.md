@@ -32,6 +32,7 @@ Bundled skills live at `../<name>/SKILL.md` next to this file. Playbooks live in
 | A gate is reached | `playbooks/gate-review.md` |
 | Stopping, or picking up a run | `playbooks/pause-and-pickup.md` |
 | Export for render or BIM | `playbooks/handover.md` |
+| Midjourney interior or exterior image to a Rhino model, then a D5 or Midjourney look | `playbooks/interior-from-midjourney.md` |
 
 Copy the playbook's steps into the todo list first. A step you skip stays listed as `skip: <reason>`.
 
@@ -49,6 +50,12 @@ Copy the playbook's steps into the todo list first. A step you skip stays listed
 | `mesh-is-a-reference` | AI meshes, splats and scans |
 | `render-ready` | D5, Enscape, V-Ray hand-off |
 | `what-it-cant-do` | The honest limits section |
+| `rhino-connection` | Bridges, IronPython, timeouts, auth resets, large files, safe backups |
+| `asset-hunt` | Furniture, textures and HDRIs with licences, sizes and DirectX normals |
+| `d5-workflow` | Rhino to D5 Lite without black textures or lost lights; D5 CLI with plan and approval |
+| `midjourney-workflow` | Midjourney images in as evidence, and the final look out by geometry-first retexture |
+| `higgsfield-workflow` | Extra angles, image-to-3D proxies, upscales and walkthroughs, priced first |
+| `determinism` | What is fixed, seeded or free in a run |
 
 ## Principles (read the leaf before you cite it)
 
@@ -62,6 +69,7 @@ Cite a principle only after reading its file this session, and name the decision
 - `principle-ask-what-the-check-misses`: every check lists what it does not test
 - `principle-never-touch-the-only-copy`: checkpoints, new layers, no saves over the person's file
 - `principle-numbers-before-pictures`: numeric checks every stage, images at gates
+- `principle-fix-what-must-be-right`: geometry and checks fixed, generators seeded, concepts free then frozen
 
 ## Subagents
 
@@ -74,7 +82,7 @@ Cite a principle only after reading its file this session, and name the decision
 ## Autonomy
 
 - **Just do it:** reading the model, snapshots, captures, checks, ledger notes, building on `WISE::` layers, rebuilding your own stages.
-- **Always pause:** gates, deleting or editing objects you did not create, saving over a file, anything that changes document units or tolerance, spending past the budget in the spec.
+- **Always pause:** gates, any paid generation (Higgsfield credits) past the spec budget, deleting or editing objects you did not create, saving over a file, anything that changes document units or tolerance, spending past the budget in the spec.
 
 ## Writing the reply
 

@@ -260,6 +260,7 @@ def snapshot(path=None, include_hidden=False):
         },
         "layers": [{"path": k, "objects": v} for k, v in sorted(layers.items())],
         "objects": objs,
+        "materials": materials(doc),
         "problems": problems,
     }
     if path:
@@ -269,6 +270,38 @@ def snapshot(path=None, include_hidden=False):
         with open(path, "w") as f:
             json.dump(data, f, indent=1)
     return {"path": path, "objects": len(objs), "layers": len(layers), "units": data["doc"]["units"], "problems": len(problems)}
+
+
+def materials(doc=None):
+    """Materials with their texture files, and whether each file exists locally.
+
+    Missing or cloud-only texture files are the usual cause of black textures in D5.
+    """
+    doc = doc or _doc()
+    out = []
+    for i in range(doc.Materials.Count):
+        try:
+            m = doc.Materials[i]
+            if m is None or getattr(m, "IsDeleted", False):
+                continue
+            tex = []
+            try:
+                textures = m.GetTextures() or []
+            except Exception:
+                textures = []
+            for t in textures:
+                path = ""
+                try:
+                    path = t.FileReference.FullPath
+                except Exception:
+                    path = getattr(t, "FileName", "") or ""
+                kind = str(getattr(t, "TextureType", ""))
+                tex.append({"path": path, "type": kind, "exists": bool(path) and os.path.isfile(path)})
+            c = m.DiffuseColor
+            out.append({"index": i, "name": m.Name or "", "diffuse": [c.R, c.G, c.B], "textures": tex})
+        except Exception as e:
+            out.append({"index": i, "error": str(e)})
+    return out
 
 
 def preflight():

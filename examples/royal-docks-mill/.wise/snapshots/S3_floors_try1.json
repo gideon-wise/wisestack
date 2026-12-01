@@ -6,7 +6,7 @@
  "layers": [],
  "objects": [
   {
-   "id": "04257565-f784-49b5-8c1e-71bb42b4c5d8",
+   "id": "ec9a811a-3b70-4974-be58-df072cc65aba",
    "type": "brep",
    "layer": "WISE::S2_massing",
    "name": "mill_mass",
@@ -30,7 +30,7 @@
    "has_material": true
   },
   {
-   "id": "a06f6d77-2ce2-4d84-8a08-1ad4aa8d4c44",
+   "id": "6c213918-712a-4f1b-9070-357c8c0ad3ff",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L0",
@@ -55,7 +55,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "f831cedb-8386-4369-a867-3284c66e4cec",
+   "id": "6d8dcaaf-1f30-464a-b523-24c5d89031bd",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L1",
@@ -80,7 +80,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "d043dc50-af68-41a7-a7a8-dcfec20972af",
+   "id": "211f1182-4a25-4412-b5ba-ca83d38b66b2",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L2",
@@ -105,7 +105,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "3931b988-6c6f-4131-8e0f-f8af207490aa",
+   "id": "79177e92-4c0a-4d74-95c6-0f19de8c1a06",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L3",
@@ -130,7 +130,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "5000f6dd-74b7-4943-aa30-31b28d39da54",
+   "id": "e25b6092-ac3d-4bb5-90af-3a7d0ca4a04f",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L4",
@@ -155,7 +155,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "260e4159-d8d4-4670-b5f5-290e54976771",
+   "id": "8e27c18b-2ea6-474b-b726-43693078927a",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L5",
@@ -180,7 +180,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "84701048-ae83-4969-b8a3-d20719dccdc5",
+   "id": "acd03453-b1df-436a-800c-9ccaab041adb",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L6",
@@ -205,7 +205,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "bad0a104-6057-4224-9d39-acfeaca3f9a3",
+   "id": "75186285-28bc-4e33-9a13-04213353cfa8",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L7",
@@ -230,7 +230,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "2f6dce6c-8b11-4d22-a9c4-2b775911ceb9",
+   "id": "0bcda429-d48d-4a1a-ab35-9260d335dcdc",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L8",
@@ -255,7 +255,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "b0bcbd38-5cb6-4e87-9f3f-29ae9adf70bf",
+   "id": "598cd812-1215-4876-80a2-82bdd5257e02",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L9",
@@ -280,7 +280,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "b5d3be0d-9a9f-47f3-8f23-a095c3322de6",
+   "id": "1506d1d5-a885-449e-b32d-adca9fbda2bb",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "floating_column",

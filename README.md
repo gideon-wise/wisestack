@@ -67,8 +67,26 @@ evidence ──► rules (spec) ──► stage plan ──► build stage ─�
 | `deviation` | A rebuild sits too far from its reference scan |
 | `silhouette` | The capture from the matched camera does not match the reference outline |
 | `render_ready` | Missing materials or normals, or the mesh budget is blown |
+| `textures` | A texture file is missing, sits in a cloud-only folder, or a textured material has a dark base (D5 renders it black) |
 
 Every result also says what it does **not** test.
+
+## Generators, assets and renderers (v0.2)
+
+WiseStack now covers the steps around the model, where most hours were lost in real runs ([docs/FIELD_NOTES.md](docs/FIELD_NOTES.md)):
+
+| Tool or skill | Does |
+|---|---|
+| `wise_asset_search`, `wise_texture_files`, `wise_asset_download` | CC0 textures, HDRIs and models from Poly Haven and ambientCG, Sketchfab with your token. Licence, hash and DirectX or OpenGL normals recorded. Manufacturer portals listed for manual download |
+| `wise_uv_repeat` | Texture tile size from the real size, in model units |
+| `wise_midjourney_parse`, `wise_record_generation` | Provenance sidecars for Midjourney, Higgsfield and D5 AI outputs: prompt, parameters, seed, references, cost |
+| `wise_determinism_plan` | What is fixed, seeded or free in a run |
+| `d5-workflow` | Rhino to D5 Lite without black textures or lost lights, and D5's agent CLI with plan, approval and receipt |
+| `midjourney-workflow` | Images in as evidence, the final look out by geometry-first retexture. No automation of Midjourney |
+| `higgsfield-workflow` | Extra camera angles, image-to-3D proxies, upscales and walkthroughs through the Higgsfield MCP, priced first |
+| `interior-from-midjourney` playbook | A Midjourney room to a camera-matched Rhino model, then a render |
+
+**Determinism, used on purpose.** Geometry, checks, cameras, materials and downloads are fixed: same spec in, same model out. Generators that take a seed are seeded and logged. Concept images vary freely, then the chosen one is frozen with a sidecar before anything is built from it.
 
 ## Install
 
@@ -94,7 +112,7 @@ Then open a saved working copy of a Rhino file and run `/wise-mode`.
 
 ```bash
 pip install pyyaml numpy pillow
-python -m unittest tests/test_wise.py       # 28 tests
+python -m unittest tests/test_wise.py       # 35 tests
 python examples/run_demo.py                 # a full run on synthetic snapshots
 ```
 
@@ -107,9 +125,10 @@ skills/wise-mode/          router skill, worker contract, playbooks
 skills/<leaf>/             rules-first, scale-from-evidence, stage-plan, measure-then-claim, ...
 skills/principle-*/        eight short principles, cited by name
 agents/                    wise-builder, wise-checker, wise-critic
-server/wise_server.py      MCP server: init, validate, compile, Rhino snippets (incl. run_stage), check, diff, scale, compare, ledger, status, report
+server/wise_server.py      MCP server (18 tools): spec, Rhino snippets, checks, scale, compare, ledger, report, assets, provenance
 rhino/wise_rhino.py        runs in Rhino: preflight, snapshot, capture, checkpoint, tag, clear_stage, deviation
-wise/                      the checks, scale, image comparison, ledger and report (pure Python, tested)
+wise/                      checks, scale, image comparison, ledger, report, assets, provenance (pure Python, tested)
+docs/FIELD_NOTES.md        problems from real runs and the rule each one became
 templates/                 one spec per workflow
 examples/royal-docks-mill/ a worked example with stage scripts
 ```

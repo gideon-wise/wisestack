@@ -1,7 +1,7 @@
 {
   "name": "wisestack",
   "displayName": "WiseStack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Hierarchical, verifiable agent workflows for architects in Rhino. Image, text, scan or model in; rules first, measured checks at every stage, a person at every gate.",
   "author": { "name": "Gideon Wise" },
   "license": "MIT",

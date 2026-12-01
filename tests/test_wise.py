@@ -230,5 +230,90 @@ class CliTests(unittest.TestCase):
         self.assertTrue((d / ".wise" / "stages" / "S2.json").exists())
 
 
+class ProvenanceTests(unittest.TestCase):
+    def test_parse_underscore_midjourney_name(self):
+        from wise import provenance
+
+        r = provenance.parse_midjourney_filename("0609__--chaos_50_--ar_169_--stylize_500_--hd_--v_8.2_49cab408-c1d4-4552-9318-bc7dcb69055c_0.png")
+        self.assertEqual(r["params"]["ar"], "16:9")
+        self.assertEqual(r["params"]["chaos"], 50)
+        self.assertEqual(r["params"]["v"], 8.2)
+        self.assertTrue(r["params"]["hd"])
+        self.assertEqual(r["job_id"], "49cab408-c1d4-4552-9318-bc7dcb69055c")
+        self.assertEqual(r["grid_index"], 0)
+        self.assertEqual(r["determinism"], "free")
+
+    def test_parse_plain_name_and_seed(self):
+        from wise import provenance
+
+        r = provenance.parse_midjourney_filename("GMID_A_high-end_model_apartment_living-dining_49cab408-c1d4-4552-9318-bc7dcb69055c_2.png")
+        self.assertEqual(r["user"], "GMID")
+        self.assertIn("apartment", r["prompt_fragment"])
+        self.assertEqual(r["grid_index"], 2)
+        s = provenance.parse_midjourney_filename("x_--seed_1234_--raw_--v_8.2_49cab408-c1d4-4552-9318-bc7dcb69055c_0.png")
+        self.assertEqual(s["determinism"], "seeded")
+        self.assertEqual(s["params"]["seed"], 1234)
+
+    def test_sidecar_and_ledger(self):
+        from wise import provenance
+
+        d = Path(tempfile.mkdtemp())
+        img = d / "hero.png"
+        img.write_bytes(b"png")
+        out = provenance.write_sidecar(img, {"tool": "higgsfield", "model": "tripo", "seed": 7, "kind": "mesh"}, d)
+        rec = json.loads(out.read_text())
+        self.assertEqual(rec["determinism"], "seeded")
+        self.assertEqual(len(rec["sha256"]), 64)
+        self.assertTrue(any("tripo" in r["statement"] for r in ledger.read(d)))
+
+
+class AssetTests(unittest.TestCase):
+    def test_polyhaven_picks_directx_normal(self):
+        from wise import assets
+
+        fake = {
+            "Diffuse": {"2k": {"jpg": {"url": "u/diff.jpg", "md5": "a"}}},
+            "nor_gl": {"2k": {"jpg": {"url": "u/gl.jpg"}}},
+            "nor_dx": {"2k": {"jpg": {"url": "u/dx.jpg"}}},
+            "Rough": {"2k": {"jpg": {"url": "u/rough.jpg"}}},
+        }
+        dx = assets.polyhaven_files("oak", normal="dx", _get=lambda url: fake)
+        gl = assets.polyhaven_files("oak", normal="gl", _get=lambda url: fake)
+        self.assertEqual(dx["normal"]["convention"], "directx")
+        self.assertEqual(gl["normal"]["convention"], "opengl")
+        self.assertEqual(dx["albedo"]["url"], "u/diff.jpg")
+
+    def test_search_reports_errors_per_source(self):
+        from wise import assets
+
+        def boom(*a, **k):
+            raise OSError("blocked")
+
+        r = assets.search("oak", sources=("polyhaven", "ambientcg"), _get=boom)
+        self.assertEqual(set(r["errors"]), {"polyhaven", "ambientcg"})
+        self.assertEqual(r["results"], [])
+
+    def test_map_slots_and_uv(self):
+        from wise import assets
+
+        slots = assets.map_slots(["Wood049_2K-JPG_Color.jpg", "Wood049_2K-JPG_NormalDX.jpg", "Wood049_2K-JPG_NormalGL.jpg", "Wood049_2K-JPG_Roughness.jpg"])
+        self.assertTrue(slots["albedo"].endswith("Color.jpg"))
+        self.assertTrue(slots["normal"].endswith("NormalDX.jpg"))
+        self.assertTrue(slots["roughness"].endswith("Roughness.jpg"))
+        self.assertAlmostEqual(assets.uv_repeat(1.2, "Millimeters"), 1200.0)
+
+
+class TextureCheckTests(unittest.TestCase):
+    def test_textures(self):
+        ok = {"materials": [{"name": "oak", "diffuse": [255, 255, 255], "textures": [{"path": "C:/proj/assets/oak.jpg", "exists": True}]}]}
+        bad = {"materials": [{"name": "oak", "diffuse": [90, 60, 40], "textures": [{"path": "D:/other/oak.jpg", "exists": False}]}]}
+        self.assertEqual(checks.check_textures(ok, {}, {}).status, "PASS")
+        r = checks.check_textures(bad, {}, {})
+        self.assertEqual(r.status, "FAIL")
+        self.assertEqual(r.measured["missing"], 1)
+        self.assertEqual(r.measured["dark_base"], 1)
+        self.assertEqual(checks.check_textures({}, {}, {}).status, "INCONCLUSIVE")
+
+
 if __name__ == "__main__":
     unittest.main()

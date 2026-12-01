@@ -6,7 +6,7 @@
  "layers": [],
  "objects": [
   {
-   "id": "cd338c83-a400-496d-aa7a-78f50903e50d",
+   "id": "3ad2a2e0-a6e6-486b-aeec-d293d911a819",
    "type": "brep",
    "layer": "WISE::S2_massing",
    "name": "mill_mass",
@@ -30,7 +30,7 @@
    "has_material": true
   },
   {
-   "id": "f9c62300-9a0b-4ad3-95fb-c6eef0eedaee",
+   "id": "f3452c89-9f88-45b5-bea7-7d879ce83ed8",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L0",
@@ -55,7 +55,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "979693aa-c8d6-4178-9689-c4870dc8a6ef",
+   "id": "ffb33ef4-5c14-4f7b-8977-dd6d2331acf2",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L1",
@@ -80,7 +80,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "8dae2283-6691-41a3-aa20-736a86e99880",
+   "id": "50881024-e7b6-40be-b43c-36ebb24f9d95",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L2",
@@ -105,7 +105,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "7efd6f86-9ea4-4d1b-bfff-3efabc938f45",
+   "id": "063c3d1f-e3e8-4d39-b425-0b2ec1935a37",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L3",
@@ -130,7 +130,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "b3eaf6a9-bd7f-4d55-811a-fd6b58c0f1f5",
+   "id": "b785574a-76f0-4ddf-97ae-f343084194dc",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L4",
@@ -155,7 +155,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "5dda5873-b34b-48c7-8af9-6fd3e66044b0",
+   "id": "c79170b0-dddf-4e51-8221-4f3b246bc915",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L5",
@@ -180,7 +180,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "159b2cd0-af2c-4290-87dd-d1e31011ca65",
+   "id": "cd0ba455-ee1e-4ede-b6c7-860d32e0fa4f",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L6",
@@ -205,7 +205,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "20f402c4-f643-4f6a-9733-184b498cfb8a",
+   "id": "ed00e625-13e9-4094-aeec-b531544466a1",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L7",
@@ -230,7 +230,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "a6280ed5-dd74-4f69-9742-0a1b0cd9483c",
+   "id": "f9aa2dab-b868-4653-81eb-f0487eed673b",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L8",
@@ -255,7 +255,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "ab406f92-9ee4-42bb-a81e-e2aafff660d8",
+   "id": "e646d8b9-5721-4a34-a57a-93c1077ca000",
    "type": "brep",
    "layer": "WISE::S3_floors",
    "name": "slab_L9",
@@ -280,7 +280,7 @@
    "plan_area": 852.04
   },
   {
-   "id": "23092804-b28b-41f0-813e-b1e9cc55fe8d",
+   "id": "9b112394-0fe9-4dea-837a-442afeb327dd",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_0_0",
@@ -304,7 +304,7 @@
    "has_material": true
   },
   {
-   "id": "5de6ef5b-bf16-4fda-ac37-e4a152a828e0",
+   "id": "8597ac81-766c-42fb-aec6-b82cf73f7579",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_0_1",
@@ -328,7 +328,7 @@
    "has_material": true
   },
   {
-   "id": "68d06090-551e-4eb5-8052-c89e5abfbf01",
+   "id": "28ac86eb-54f8-4bc8-9662-ef7f7c069d33",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_0_2",
@@ -352,7 +352,7 @@
    "has_material": true
   },
   {
-   "id": "0658b069-18df-4e4b-bb95-cafc9e2d30e4",
+   "id": "b3ffc06b-ce22-4f08-a3f1-ba2c248c9950",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_0_3",
@@ -376,7 +376,7 @@
    "has_material": true
   },
   {
-   "id": "d46a8967-73f7-41db-aa8f-76ab436c936c",
+   "id": "8a66945b-9858-4411-bc60-23fd8bac79b8",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_0_4",
@@ -400,7 +400,7 @@
    "has_material": true
   },
   {
-   "id": "62b5b087-4169-4428-87ee-a8dd647c187d",
+   "id": "d9beb2cf-a376-412a-ad33-4ce234fc4cb3",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_0_5",
@@ -424,7 +424,7 @@
    "has_material": true
   },
   {
-   "id": "3b090b0b-acac-4b42-82f1-75d396bb4ea2",
+   "id": "2f11d106-0ba0-4d3b-aaaf-96efedc5651d",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_0_6",
@@ -448,7 +448,7 @@
    "has_material": true
   },
   {
-   "id": "f1e5166c-bd5e-4e61-8d0d-9da68e668cfb",
+   "id": "ad8a4ab4-b411-4c37-81d5-70b2f7e8e3a3",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_0_7",
@@ -472,7 +472,7 @@
    "has_material": true
   },
   {
-   "id": "6b0c1a2e-28f8-4b35-bf1e-740dd955bbc1",
+   "id": "df6063be-fad5-43d7-90a5-a9dd9e58de2c",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_1_0",
@@ -496,7 +496,7 @@
    "has_material": true
   },
   {
-   "id": "001b3db2-9d76-4189-b967-167d121d268f",
+   "id": "4937bcda-c7c5-4820-929a-a3629348b132",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_1_1",
@@ -520,7 +520,7 @@
    "has_material": true
   },
   {
-   "id": "8d6c87f9-662a-4466-a4a8-639b10dae6a0",
+   "id": "59f9c112-464f-439c-830a-4e42e5e6321f",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_1_2",
@@ -544,7 +544,7 @@
    "has_material": true
   },
   {
-   "id": "7d1de30c-f7f2-4297-879d-7e75bab6176f",
+   "id": "1b447897-a82b-41c1-86f2-68f4110422e2",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_1_3",
@@ -568,7 +568,7 @@
    "has_material": true
   },
   {
-   "id": "5c270bc2-8065-4454-9c0e-840cf3a11b33",
+   "id": "4fedf143-ee0a-4bb3-bf91-a9999e60fc23",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_1_4",
@@ -592,7 +592,7 @@
    "has_material": true
   },
   {
-   "id": "63b16cb8-4cff-41bb-a516-3f26ff5ecf51",
+   "id": "6e849473-4d19-4a7e-b2f9-2f5d955fb974",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_1_5",
@@ -616,7 +616,7 @@
    "has_material": true
   },
   {
-   "id": "6fc7b386-8a69-421f-a813-f8cdfc9165e7",
+   "id": "6cf04ed5-30a5-4e1d-a697-28d4f32932f4",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_1_6",
@@ -640,7 +640,7 @@
    "has_material": true
   },
   {
-   "id": "f60ee89a-93da-465f-b57f-36fd7cec7e6e",
+   "id": "f2e3f760-e40e-4db4-98e7-103ab1258ba1",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_1_7",
@@ -664,7 +664,7 @@
    "has_material": true
   },
   {
-   "id": "b19e5f14-2774-4560-812b-a6f465e88083",
+   "id": "88fc8a29-d383-4bb1-afe5-2c61e0a2542d",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_2_0",
@@ -688,7 +688,7 @@
    "has_material": true
   },
   {
-   "id": "e490b48a-657e-4abc-99da-599835472be4",
+   "id": "ce30a72c-f466-455e-ab91-84be9d867332",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_2_1",
@@ -712,7 +712,7 @@
    "has_material": true
   },
   {
-   "id": "62449e68-4a9c-4892-9cf8-67df3ab44de2",
+   "id": "b64e9db0-3f5c-4c29-a9aa-a5c33efa4a2f",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_2_2",
@@ -736,7 +736,7 @@
    "has_material": true
   },
   {
-   "id": "f68f70f8-6b36-48ca-ae70-c4bfe081dad0",
+   "id": "49c3c219-f314-4c7c-adc2-8ba22a3ad3c1",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_2_3",
@@ -760,7 +760,7 @@
    "has_material": true
   },
   {
-   "id": "accf53d0-13bc-451c-b5bb-612b41981288",
+   "id": "575f3050-eccd-4e29-be18-26e1c1e8d911",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_2_4",
@@ -784,7 +784,7 @@
    "has_material": true
   },
   {
-   "id": "950ddd7d-3ee3-410a-ab8e-5631462abbc7",
+   "id": "07ce61b2-0252-451e-8a02-4cf66a1d5a7b",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_2_5",
@@ -808,7 +808,7 @@
    "has_material": true
   },
   {
-   "id": "d3980cdb-a441-4335-8893-f6018de1a561",
+   "id": "c5302966-275f-4bf7-9327-ec868de3f221",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_2_6",
@@ -832,7 +832,7 @@
    "has_material": true
   },
   {
-   "id": "acba1092-f07b-4b9f-88d6-404593f80832",
+   "id": "7d55822e-5c9c-4128-a1ac-094621651443",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_2_7",
@@ -856,7 +856,7 @@
    "has_material": true
   },
   {
-   "id": "7ced9322-f2c9-4cdd-be2a-92aa9ac96ba9",
+   "id": "69122181-9383-4801-8869-213fba6e5c63",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_3_0",
@@ -880,7 +880,7 @@
    "has_material": true
   },
   {
-   "id": "ce8c1858-1d4a-49c4-ada7-a08f8c490df9",
+   "id": "9e0afe83-28c5-448e-96e8-0fe817a2ef1d",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_3_1",
@@ -904,7 +904,7 @@
    "has_material": true
   },
   {
-   "id": "5c43b576-984b-48ce-bd8f-813d68264463",
+   "id": "ad620bc8-923c-44a0-95a2-4e5086522dfe",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_3_2",
@@ -928,7 +928,7 @@
    "has_material": true
   },
   {
-   "id": "7f8bffbc-1e09-41c0-b3bb-446175f75791",
+   "id": "499d4c29-9f22-4472-a50f-f49662e88bee",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_3_3",
@@ -952,7 +952,7 @@
    "has_material": true
   },
   {
-   "id": "55c290d9-6656-440b-b237-6dd017935d8a",
+   "id": "b599c0d3-dcf2-4edd-8b51-f75ad395a605",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_3_4",
@@ -976,7 +976,7 @@
    "has_material": true
   },
   {
-   "id": "b7e4d827-8dc7-4247-94ae-5b73904d3085",
+   "id": "47c37d16-2a2d-4ef7-898b-8f7d71e9141d",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_3_5",
@@ -1000,7 +1000,7 @@
    "has_material": true
   },
   {
-   "id": "99a2d2c1-8496-42b1-a60a-bb5a63dd53ec",
+   "id": "2d626723-4f26-4cb3-ae56-eb9cda087641",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_3_6",
@@ -1024,7 +1024,7 @@
    "has_material": true
   },
   {
-   "id": "1c5b65b4-bb29-4f90-9144-f5ec6c1ac5a3",
+   "id": "a50cce8d-8687-42b6-a854-3afce140b697",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_3_7",
@@ -1048,7 +1048,7 @@
    "has_material": true
   },
   {
-   "id": "063d4fcd-d108-4af0-a7e6-f5c97bd75598",
+   "id": "9769aec7-e744-407a-9786-f917c0fd9fd8",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_4_0",
@@ -1072,7 +1072,7 @@
    "has_material": true
   },
   {
-   "id": "08139f0d-7ea6-41fe-a3ce-bd24cf2cb720",
+   "id": "f94f4cfb-60a3-4744-9f36-c903b547fb8d",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_4_1",
@@ -1096,7 +1096,7 @@
    "has_material": true
   },
   {
-   "id": "757819eb-23a3-426a-9a94-b75b010c4c94",
+   "id": "fc30f43b-5842-4df4-ad2e-ef99c7e88b81",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_4_2",
@@ -1120,7 +1120,7 @@
    "has_material": true
   },
   {
-   "id": "02b0210c-5ebb-41b1-90bf-b718cf94125b",
+   "id": "71edd709-0453-4726-a522-a437d117bb1f",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_4_3",
@@ -1144,7 +1144,7 @@
    "has_material": true
   },
   {
-   "id": "c5d36b8f-9cd9-45fb-8e8d-5fd188e975e6",
+   "id": "1a53a56e-581a-4997-83f6-8968c58f00dc",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_4_4",
@@ -1168,7 +1168,7 @@
    "has_material": true
   },
   {
-   "id": "c41ac62d-f414-46c7-bfb2-e6fdf416dc45",
+   "id": "34b0a796-18fe-4bbd-b462-9521d9086ffb",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_4_5",
@@ -1192,7 +1192,7 @@
    "has_material": true
   },
   {
-   "id": "fe83ad34-1856-4fc9-b188-ac7ea0ac4d51",
+   "id": "b9550f1d-058b-4929-934c-0fa0d0779b5e",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_4_6",
@@ -1216,7 +1216,7 @@
    "has_material": true
   },
   {
-   "id": "3a0ace9d-abfa-4ad7-8379-5260b6f3619d",
+   "id": "bd79d20b-bfd3-455a-b532-e6637e3cc647",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_4_7",
@@ -1240,7 +1240,7 @@
    "has_material": true
   },
   {
-   "id": "0a7282eb-66b8-4be1-a636-7a5cf934c2b0",
+   "id": "d876e167-1a5f-4da3-bd08-3e866d3f182c",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_5_0",
@@ -1264,7 +1264,7 @@
    "has_material": true
   },
   {
-   "id": "4536cca9-ede7-4e21-b5e1-5a4ad40fda75",
+   "id": "949c7e5a-d2bb-4b1b-96fc-3da988d5c296",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_5_1",
@@ -1288,7 +1288,7 @@
    "has_material": true
   },
   {
-   "id": "dbe95dad-7fc0-4bb0-9fc6-6be13d901320",
+   "id": "c3ec9570-454a-499e-b9df-e36a12175143",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_5_2",
@@ -1312,7 +1312,7 @@
    "has_material": true
   },
   {
-   "id": "2c27dd29-eb84-4495-b477-a19cfcc433f4",
+   "id": "ff9d6e0e-faf9-45eb-8599-5ddcd4cdeea7",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_5_3",
@@ -1336,7 +1336,7 @@
    "has_material": true
   },
   {
-   "id": "12c82706-15b0-48fd-bc86-347eef979153",
+   "id": "f6535a6b-c2c0-4895-b904-66b723e596da",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_5_4",
@@ -1360,7 +1360,7 @@
    "has_material": true
   },
   {
-   "id": "4e44b8aa-588a-43cc-9a40-2606b2b8d5d5",
+   "id": "f6f7dd59-6aef-4e35-a220-4b0a94d57ec9",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_5_5",
@@ -1384,7 +1384,7 @@
    "has_material": true
   },
   {
-   "id": "7b2155ed-1e50-4a13-88a9-a92319b8adbb",
+   "id": "3700366a-aec9-45e1-ad9d-f286838cfc09",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_5_6",
@@ -1408,7 +1408,7 @@
    "has_material": true
   },
   {
-   "id": "b726ba5b-42e5-454c-b402-4e07ea192729",
+   "id": "7ccbc0cf-4d95-4d2d-9ef8-025ca7a7beee",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_5_7",
@@ -1432,7 +1432,7 @@
    "has_material": true
   },
   {
-   "id": "b646974d-aefa-41a4-9b7b-9a3c74c34c5c",
+   "id": "3edf91e1-8e68-4167-89e5-0393453d104a",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_6_0",
@@ -1456,7 +1456,7 @@
    "has_material": true
   },
   {
-   "id": "79a73e4e-a36b-4216-94be-32343029f9c8",
+   "id": "ff5101a4-31e5-4aa1-8ff2-9228ec3dff9d",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_6_1",
@@ -1480,7 +1480,7 @@
    "has_material": true
   },
   {
-   "id": "5b3aa63c-541a-40f7-a064-c0e81a62c44a",
+   "id": "aa5ddfb2-94bd-4b53-bf0d-690b630d694e",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_6_2",
@@ -1504,7 +1504,7 @@
    "has_material": true
   },
   {
-   "id": "9952d891-9144-470a-87ea-9108f7e942ad",
+   "id": "b3165f31-8503-4aad-8338-16f53cd85dfa",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_6_3",
@@ -1528,7 +1528,7 @@
    "has_material": true
   },
   {
-   "id": "9db9d30e-61b0-4a41-9c3c-ce2ed1d94dfd",
+   "id": "7e4893c0-a755-42e0-bb4c-9ab09303b5dd",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_6_4",
@@ -1552,7 +1552,7 @@
    "has_material": true
   },
   {
-   "id": "4d99d5da-43f9-4b0b-b736-56d0c7a60c4f",
+   "id": "7b4d6312-2aec-44db-88fc-c641f62475fc",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_6_5",
@@ -1576,7 +1576,7 @@
    "has_material": true
   },
   {
-   "id": "caad7b59-cf2d-4602-b491-6e1c9c909cdc",
+   "id": "3ee7df34-b8f7-40ab-b84a-408cf350eb50",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_6_6",
@@ -1600,7 +1600,7 @@
    "has_material": true
   },
   {
-   "id": "e7a12675-500f-4068-83ab-8275be1b6314",
+   "id": "e8a6e9bb-10ce-423c-9e05-66219fd667b3",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_6_7",
@@ -1624,7 +1624,7 @@
    "has_material": true
   },
   {
-   "id": "8aa3fe5d-062d-4165-b330-db480f914bf1",
+   "id": "fb204217-49f5-43f1-80fc-cc969b17f890",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_7_0",
@@ -1648,7 +1648,7 @@
    "has_material": true
   },
   {
-   "id": "9bafcf50-3235-4a0c-b188-0a0364023416",
+   "id": "0af451ce-edaa-4014-93ce-018262456051",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_7_1",
@@ -1672,7 +1672,7 @@
    "has_material": true
   },
   {
-   "id": "edef6343-71b2-44ee-a8cf-ff9f521542b9",
+   "id": "a1046a67-8221-40e9-a7af-749a29e61911",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_7_2",
@@ -1696,7 +1696,7 @@
    "has_material": true
   },
   {
-   "id": "142bb24b-555d-4e39-ab85-5089315398b9",
+   "id": "e452c9b2-1d1c-4d37-b02b-d5f16d92d603",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_7_3",
@@ -1720,7 +1720,7 @@
    "has_material": true
   },
   {
-   "id": "de62d86f-bc64-4f59-bc04-0da1e8906326",
+   "id": "3a380910-f66e-405e-baff-ff6b5ef0e13e",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_7_4",
@@ -1744,7 +1744,7 @@
    "has_material": true
   },
   {
-   "id": "e1ce1579-0e7d-41e6-9dde-68d75c27a77e",
+   "id": "15399b3a-f571-4fcc-910d-adc3f7bac44d",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_7_5",
@@ -1768,7 +1768,7 @@
    "has_material": true
   },
   {
-   "id": "a2f03713-24f0-4181-8d22-434c6fbd5570",
+   "id": "45db750a-2998-4c82-b49a-af036c5d1a63",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_7_6",
@@ -1792,7 +1792,7 @@
    "has_material": true
   },
   {
-   "id": "6b158e54-3076-4e40-a578-10435ce99128",
+   "id": "0f0149da-4eea-4c1a-b26a-ae555056bb7b",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_7_7",
@@ -1816,7 +1816,7 @@
    "has_material": true
   },
   {
-   "id": "75bee42e-15bc-4c94-831f-c49e497231af",
+   "id": "157caf5d-7263-4a37-a1b2-59f94d81797e",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_8_0",
@@ -1840,7 +1840,7 @@
    "has_material": true
   },
   {
-   "id": "28d1f718-e05d-4295-913b-da2e30bbc8ff",
+   "id": "80ec68f5-96af-4913-ab46-6400d971166e",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_8_1",
@@ -1864,7 +1864,7 @@
    "has_material": true
   },
   {
-   "id": "26dd8c18-1f5d-4a55-8755-0b3f726cda40",
+   "id": "b0c556c5-77a6-4f8d-aaff-82d3be8c7722",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_8_2",
@@ -1888,7 +1888,7 @@
    "has_material": true
   },
   {
-   "id": "943855c2-86b6-49df-924c-781cf10ca865",
+   "id": "0cd3578f-0f69-4920-995c-931a63e735ca",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_8_3",
@@ -1912,7 +1912,7 @@
    "has_material": true
   },
   {
-   "id": "1ba134d9-ee62-44b0-af02-75ee63fabc54",
+   "id": "9c3d57b1-813e-48e0-a927-973f6d55c83f",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_8_4",
@@ -1936,7 +1936,7 @@
    "has_material": true
   },
   {
-   "id": "0d91335e-9279-4dbb-b9df-13fb17ef2a2b",
+   "id": "08f20a83-fbbc-4e86-842f-b0d368244b95",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_8_5",
@@ -1960,7 +1960,7 @@
    "has_material": true
   },
   {
-   "id": "ec684239-089a-474a-8423-10f318aeff53",
+   "id": "b14faeb1-9f6b-4e6f-bd2e-b48bc0ab27e0",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_8_6",
@@ -1984,7 +1984,7 @@
    "has_material": true
   },
   {
-   "id": "a0054806-54c5-4921-af25-9ed50eaf7477",
+   "id": "34419c3d-c6df-481b-a29b-e783dbdbc4be",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_8_7",
@@ -2008,7 +2008,7 @@
    "has_material": true
   },
   {
-   "id": "abb3f773-6a1d-468f-81b0-2b9594c2b3c1",
+   "id": "15af079d-9149-4070-ac17-93d541833833",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_9_0",
@@ -2032,7 +2032,7 @@
    "has_material": true
   },
   {
-   "id": "fb15298a-ddb0-444d-a58e-0f32f4e3db2c",
+   "id": "b6ce573c-86da-4f69-a5d1-cc914263d3dc",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_9_1",
@@ -2056,7 +2056,7 @@
    "has_material": true
   },
   {
-   "id": "42e46068-d3ff-4596-a3f9-c823eb8bd74a",
+   "id": "5998b894-b5ef-4642-83e2-2cfb52089b3d",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_9_2",
@@ -2080,7 +2080,7 @@
    "has_material": true
   },
   {
-   "id": "7d288684-702d-4cc7-85d3-af83d1d64b6f",
+   "id": "2462f3b6-18ca-44b5-b71c-51503b461a92",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_9_3",
@@ -2104,7 +2104,7 @@
    "has_material": true
   },
   {
-   "id": "1a823e9d-c563-4de5-8403-8e374cdcdbbb",
+   "id": "2a9230c7-fda9-49ed-9d84-277270222a19",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_9_4",
@@ -2128,7 +2128,7 @@
    "has_material": true
   },
   {
-   "id": "9bdd9bb1-b3a9-439b-baff-663143d5722c",
+   "id": "5b0080a2-4683-4958-946a-ecf6782bef5c",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_9_5",
@@ -2152,7 +2152,7 @@
    "has_material": true
   },
   {
-   "id": "5c31e836-048c-416f-b94c-f30719d3fe97",
+   "id": "9e35cf26-bbd9-439e-97b1-d852d82dc7a4",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_9_6",
@@ -2176,7 +2176,7 @@
    "has_material": true
   },
   {
-   "id": "39d5b6c5-f49b-4323-8e29-2ba46e2fa2e6",
+   "id": "c3b11b09-0e92-4b2d-924f-2b3975fc4c18",
    "type": "brep",
    "layer": "WISE::S4_openings",
    "name": "win_9_7",
