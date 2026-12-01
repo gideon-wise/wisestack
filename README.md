@@ -107,12 +107,12 @@ You need Python 3.10+, Rhino 8 or 9, and an AI app that speaks MCP (Claude Code,
 
 | Step | What | Command |
 |---|---|---|
-| 1 | Get WiseStack | `git clone https://github.com/gideonwise/wisestack && cd wisestack` |
+| 1 | Get WiseStack | `git clone https://github.com/gideon-wise/wisestack && cd wisestack` |
 | 2 | Install (macOS, Linux) | `./install.sh` |
 | 2 | Install (Windows) | `.\install.ps1` |
 | 3 | Check everything | `wise doctor` (prints OK or FIX per line, with the fix) |
 | 4 | Connect your AI app | `wise setup claude-code`, `wise setup claude-desktop` or `wise setup cursor` (prints the exact command or config to paste) |
-| 5 | Connect Rhino | [WiseRhino MCP](https://github.com/gideonwise/wise-rhino-mcp) (works offline), or one of the other options below |
+| 5 | Connect Rhino | [WiseRhino MCP](https://github.com/gideon-wise/wise-rhino-mcp) (works offline), or one of the other options below |
 | 6 | First run | open a saved working copy of a Rhino file, then `/wise-setup` in your AI app |
 
 If `wise` isn't found after install, use `.venv/bin/python -m wise.cli` (macOS, Linux) or `.venv\Scripts\python -m wise.cli` (Windows).
@@ -121,7 +121,7 @@ If `wise` isn't found after install, use `.venv/bin/python -m wise.cli` (macOS, 
 
 | Step | Command |
 |---|---|
-| Add the marketplace | `/plugin marketplace add gideonwise/wisestack` |
+| Add the marketplace | `/plugin marketplace add gideon-wise/wisestack` |
 | Install | `/plugin install wisestack@wisestack` |
 | Check | `/wise-setup` |
 
@@ -131,7 +131,7 @@ The plugin starts the `wisestack` MCP server with [uv](https://docs.astral.sh/uv
 
 | Option | Works with | Internet for Rhino | Set up |
 |---|---|---|---|
-| **WiseRhino MCP** (recommended) | Rhino 8 or newer, Windows or Mac | Not needed | [github.com/gideonwise/wise-rhino-mcp](https://github.com/gideonwise/wise-rhino-mcp): unzip, `_-RunPythonScript <folder>\rhino\start_listener.py` in Rhino, then `claude mcp add wise-rhino -- python <folder>\server\wise_rhino_mcp.py` |
+| **WiseRhino MCP** (recommended) | Rhino 8 or newer, Windows or Mac | Not needed | [github.com/gideon-wise/wise-rhino-mcp](https://github.com/gideon-wise/wise-rhino-mcp): unzip, `_-RunPythonScript <folder>\rhino\start_listener.py` in Rhino, then `claude mcp add wise-rhino -- python <folder>\server\wise_rhino_mcp.py` |
 | McNeel RhinoAI | Rhino 9 (built in), Rhino 8 with the "Rhino-MCP-Platform" plug-in | Check McNeel's docs | Install from the Package Manager, start its server, add it to your AI app |
 | rhinomcp | Rhino 7 or 8 | Needs `uvx` to download it once | `uvx rhinomcp`, plus its Rhino plug-in |
 | No MCP | Rhino 8 | Not needed | Run the stage scripts with `_-RunPythonScript <path>`. Keep script paths free of spaces |

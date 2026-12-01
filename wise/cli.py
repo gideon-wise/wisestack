@@ -226,7 +226,7 @@ def doctor() -> int:
     line(bool(tpls), "templates: " + ", ".join(tpls), "templates/ folder missing")
     uv = shutil.which("uv")
     print(("OK    " if uv else "NOTE  ") + ("uv found" if uv else "uv not found: the plugin's MCP config uses uv. Install it (https://docs.astral.sh/uv/) or use `wise setup` for a plain-Python config"))
-    print("NOTE  Rhino side: connect Rhino with WiseRhino MCP (github.com/gideonwise/wise-rhino-mcp, works offline), McNeel RhinoAI, rhinomcp, or _-RunPythonScript")
+    print("NOTE  Rhino side: connect Rhino with WiseRhino MCP (github.com/gideon-wise/wise-rhino-mcp, works offline), McNeel RhinoAI, rhinomcp, or _-RunPythonScript")
     print("ready" if ok else "not ready: fix the lines marked FIX")
     return 0 if ok else 1
 
@@ -237,11 +237,11 @@ def setup_text(client: str) -> str:
     if client == "claude-code":
         return (
             "# As a plugin (recommended):\n"
-            "/plugin marketplace add gideonwise/wisestack\n"
+            "/plugin marketplace add gideon-wise/wisestack\n"
             "/plugin install wisestack@wisestack\n\n"
             "# Or just the MCP server:\n"
             f'claude mcp add wisestack -- "{py}" "{server}"\n\n'
-            "# Rhino itself (offline): https://github.com/gideonwise/wise-rhino-mcp\n"
+            "# Rhino itself (offline): https://github.com/gideon-wise/wise-rhino-mcp\n"
             'claude mcp add wise-rhino -- python "<WiseRhino folder>/server/wise_rhino_mcp.py"'
         )
     block = {"mcpServers": {"wisestack": {"command": py, "args": [server]}}}

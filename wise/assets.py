@@ -23,7 +23,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-UA = os.environ.get("WISE_USER_AGENT", "WiseStack/0.2 (architecture agent toolkit; https://github.com/gideonwise/wisestack)")
+UA = os.environ.get("WISE_USER_AGENT", "WiseStack/0.2 (architecture agent toolkit; https://github.com/gideon-wise/wisestack)")
 TIMEOUT = 20
 
 LICENCE_OK_FOR_CLIENT_RENDERS = {"cc0", "cc-by", "by", "cc-by-sa", "by-sa", "royalty-free"}
