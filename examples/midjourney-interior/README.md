@@ -33,10 +33,10 @@ Full trail in `sample_run/ledger.jsonl`, report in `sample_run/REPORT.md`, gate 
 
 | Round | What changed | How it was verified |
 |---|---|---|
-| 3 | Exterior wall rebuilt as a full curtain wall with a floor-to-ceiling curtain at each end; bookcase and art moved to the side walls | Orchestrator, element by element: mullions 0.18 m off, sofa 2.8 m deep, five visible items missing |
-| 3b, 3c | Slim frames on the reference lines, head raised to 2.81 m, standard sofa, palm, globe lamp, side tables, downlights | Glazing IoU 0.742 to 0.792, edge F1 0.40 to 0.62; orchestrator PASS on layout |
+| 3 | Exterior wall rebuilt as a full curtain wall with a floor-to-ceiling curtain at each end, bookcase and art moved to the side walls | Orchestrator, element by element: mullions 0.18 m off, sofa 2.8 m deep, five visible items missing |
+| 3b, 3c | Slim frames on the reference lines, head raised to 2.81 m, standard sofa, palm, globe lamp, side tables, downlights | Glazing IoU 0.742 to 0.792, edge F1 0.40 to 0.62, orchestrator PASS on layout |
 | 4 | Rhino Render: black, then burnt orange, then close to the dusk mood with one tuned `BASE` | Orchestrator render brief and 8-point checklist |
-| 5 to 7 | 3D Warehouse models imported as blocks in place of the proxies; files with extra pieces isolated; real sizes re-checked | Clearance and clash checks on the real models; orchestrator per-model table |
+| 5 to 7 | 3D Warehouse models imported as blocks in place of the proxies, files with extra pieces isolated, real sizes re-checked | Clearance and clash checks on the real models, orchestrator per-model table |
 | 8 | Architect: red chair out of place, downlights must be flush, wall detailing missing. Orchestrator wrote `DETAIL_SCHEDULE.md` (14 to model, 16 to download). Walnut panelling, open shelves with LED strips, curtain pocket with ripplefold sheers, plank floor, flush trims, recoloured assets, dressed shelves | Next verification after the render |
 
 ## Run it

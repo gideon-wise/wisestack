@@ -81,12 +81,12 @@ Problems that cost real hours on real runs (Windows 11, Rhino 8.18, D5 Lite, Mid
 
 | Problem | Rule | Where |
 |---|---|---|
-| Numeric checks passed a mullion grid 0.18 m off, a 2.8 m deep sofa, frames twice too thick and five missing items | A blind orchestrator verifies element by element against the reference; builders never know it exists | `playbooks/orchestration.md`, agent `wise-orchestrator` |
-| A threshold passed by 0.004 with heavy frames across the focal area | A numeric pass is not a design pass; the orchestrator can still send it back | `wise-orchestrator` |
+| Numeric checks passed a mullion grid 0.18 m off, a 2.8 m deep sofa, frames twice too thick and five missing items | A blind orchestrator verifies element by element against the reference, builders never know it exists | `playbooks/orchestration.md`, agent `wise-orchestrator` |
+| A threshold passed by 0.004 with heavy frames across the focal area | A numeric pass is not a design pass, the orchestrator can still send it back | `wise-orchestrator` |
 | Palm fronds 1.15 m above the chairs failed the clearance check | Plan clearance ignores anything whose underside is above `max_z0` | `check:clearance` |
 | First render black, second burnt orange, Rhino closed once mid-render | Real lights, one `BASE` constant, softened 2700 K, emitters clear of solids, fill as an up-bounce, save before render | `d5-workflow` |
-| A table file came with 8 chairs; a chair file was a 4 m sheet of variants | Isolate the piece or cluster closest to the target size | `asset-hunt` |
+| A table file came with 8 chairs, a chair file was a 4 m sheet of variants | Isolate the piece or cluster closest to the target size | `asset-hunt` |
 | Downloaded finishes (red velvet, grey stone) broke the palette | Recolour by material keywords on import | `asset-hunt` |
 | Downloads were invisible to the agent until the person granted the Downloads folder | Ask once with a clear reason, copy with `cp -n`, and check `.tmp` files by header | `asset-hunt` |
-| The person's clipboard pasted into Rhino; a locked screen stopped screen control | Short typed commands; do cloud work while the screen is locked | `rhino-connection` |
+| The person's clipboard pasted into Rhino, a locked screen stopped screen control | Short typed commands, do cloud work while the screen is locked | `rhino-connection` |
 | Wall detailing was missing and nobody had listed it | The orchestrator writes a detail schedule: MODEL items with build notes, DOWNLOAD items with search terms, each prioritised | `DETAIL_SCHEDULE.md` in the example |

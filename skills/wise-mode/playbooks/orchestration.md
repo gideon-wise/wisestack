@@ -15,7 +15,7 @@ Use it for any run that has reference images and more than one stage. Tested on 
 2. Build, run the stage checks, capture from the matched camera, and capture a plan.
 3. Send the orchestrator the evidence pack: reference, same-camera capture, overlay, plan, stage reports, renders.
 4. On REVISE, send the builder `Revision request for <files>:` followed by the fixes as plain instructions. Never say where they came from.
-5. One correction per measured signal. When a threshold is missed by a hair and the remaining gap is outside the model, the gate goes to the person; nobody tunes to clear it.
+5. One correction per measured signal. When a threshold is missed by a hair and the remaining gap is outside the model, the gate goes to the person, and nobody tunes to clear it.
 6. Put the person's feedback into the builder brief in their own words, and log it as `feedback` in the lessons.
 
 ## Why blind
