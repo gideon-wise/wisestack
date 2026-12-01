@@ -10,6 +10,10 @@
   wise ledger <project> add <kind> <statement> [--stage S --basis B --evidence E --result R]
   wise ledger <project> tsv
   wise report <project> <spec>                      build .wise/REPORT.md from saved stage results
+  wise status <project> <spec>                      stages passed, next stage, open gates
+  wise lessons <project> [<project> ...]            group logged lessons into .wise/LESSONS.md
+  wise doctor                                       check the install: Python, packages, server, templates
+  wise setup <claude-code|claude-desktop|cursor>    print the exact command or config to connect the MCP server
 
 Exit code 0 only when the verdict is PASS.
 """
@@ -37,7 +41,7 @@ def main(argv=None) -> int:
 
     p = sub.add_parser("init")
     p.add_argument("project")
-    p.add_argument("--workflow", choices=specmod.WORKFLOWS, required=True)
+    p.add_argument("--workflow", choices=specmod.WORKFLOWS + ("interior-from-image",), required=True)
 
     p = sub.add_parser("validate")
     p.add_argument("spec")
@@ -81,7 +85,49 @@ def main(argv=None) -> int:
     p.add_argument("project")
     p.add_argument("spec")
 
+    p = sub.add_parser("status")
+    p.add_argument("project")
+    p.add_argument("spec")
+
+    p = sub.add_parser("lessons")
+    p.add_argument("projects", nargs="+")
+
+    sub.add_parser("doctor")
+
+    p = sub.add_parser("setup")
+    p.add_argument("client", choices=["claude-code", "claude-desktop", "cursor"])
+
     a = ap.parse_args(argv)
+
+    if a.cmd == "doctor":
+        return doctor()
+
+    if a.cmd == "setup":
+        print(setup_text(a.client))
+        return 0
+
+    if a.cmd == "lessons":
+        from . import lessons
+
+        out = Path(a.projects[0]) / ".wise" / "LESSONS.md"
+        print(lessons.review(a.projects, out))
+        return 0
+
+    if a.cmd == "status":
+        s = specmod.load(a.spec)
+        stage_dir = Path(a.project) / ".wise" / "stages"
+        approvals = {r["stage"] for r in ledger.read(a.project) if r["kind"] == "approval"}
+        nxt = None
+        for st in s["stages"]:
+            f = stage_dir / f"{st['id']}.json"
+            verdict = json.loads(f.read_text())["verdict"] if f.exists() else "NOT RUN"
+            gate = st["id"] in (s.get("gates") or [])
+            mark = " (gate, approved)" if gate and st["id"] in approvals else (" (gate, waiting for a person)" if gate else "")
+            print(f"{st['id']:<16} {verdict}{mark}")
+            if nxt is None and (verdict != "PASS" or (gate and st["id"] not in approvals)):
+                nxt = st["id"]
+        print(f"next: {nxt or 'handover'}")
+        return 0
 
     if a.cmd == "init":
         proj = Path(a.project)
@@ -153,6 +199,55 @@ def main(argv=None) -> int:
         print(report.write(a.project, s, reps))
         return 0
     return 1
+
+
+def doctor() -> int:
+    """Check the install. Prints one line per item and exits 0 only if everything needed is there."""
+    import importlib
+    import platform
+
+    ok = True
+
+    def line(good, what, fix=""):
+        nonlocal ok
+        ok = ok and good
+        print(("OK    " if good else "FIX   ") + what + ("" if good else "   -> " + fix))
+
+    line(sys.version_info >= (3, 10), f"Python {platform.python_version()} (3.10 or newer)", "install Python 3.10+ or use uv")
+    for mod, pkg in (("yaml", "pyyaml"), ("numpy", "numpy"), ("PIL", "pillow"), ("mcp", "mcp")):
+        try:
+            importlib.import_module(mod)
+            line(True, f"package {pkg}")
+        except ImportError:
+            line(False, f"package {pkg}", f"pip install {pkg}")
+    for rel in ("server/wise_server.py", "rhino/wise_rhino.py", "skills/wise-mode/SKILL.md"):
+        line((HERE / rel).exists(), rel, "re-clone or re-copy the WiseStack folder")
+    tpls = sorted(t.name.split(".")[0] for t in (HERE / "templates").glob("*.spec.yaml"))
+    line(bool(tpls), "templates: " + ", ".join(tpls), "templates/ folder missing")
+    uv = shutil.which("uv")
+    print(("OK    " if uv else "NOTE  ") + ("uv found" if uv else "uv not found: the plugin's MCP config uses uv. Install it (https://docs.astral.sh/uv/) or use `wise setup` for a plain-Python config"))
+    print("NOTE  Rhino side: needs a Rhino MCP or bridge that runs Python (McNeel RhinoAI, rhinomcp, RhinoAIBridge), or _-RunPythonScript")
+    print("ready" if ok else "not ready: fix the lines marked FIX")
+    return 0 if ok else 1
+
+
+def setup_text(client: str) -> str:
+    server = (HERE / "server" / "wise_server.py").as_posix()
+    py = Path(sys.executable).as_posix()
+    if client == "claude-code":
+        return (
+            "# As a plugin (recommended):\n"
+            "/plugin marketplace add gideonwise/wisestack\n"
+            "/plugin install wisestack@wisestack\n\n"
+            "# Or just the MCP server:\n"
+            f'claude mcp add wisestack -- "{py}" "{server}"'
+        )
+    block = {"mcpServers": {"wisestack": {"command": py, "args": [server]}}}
+    where = {
+        "claude-desktop": "Claude Desktop > Settings > Developer > Edit Config, then merge this into claude_desktop_config.json and restart:",
+        "cursor": "Cursor: merge this into ~/.cursor/mcp.json (or copy the whole folder to ~/.cursor/plugins/local/wisestack):",
+    }[client]
+    return where + "\n" + json.dumps(block, indent=2)
 
 
 def _read_spec_raw(path):

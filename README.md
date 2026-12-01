@@ -101,29 +101,86 @@ WiseStack now covers the steps around the model, where most hours were lost in r
 
 ## Install
 
-Needs Python 3.10+ and [uv](https://docs.astral.sh/uv/) (or `pip install mcp pyyaml numpy pillow`), plus a Rhino MCP:
+You need Python 3.10+, Rhino 8 or 9, and an AI app that speaks MCP (Claude Code, Claude Desktop, Cursor).
 
-- **McNeel RhinoAI**: built into Rhino 9. For Rhino 8, install the "Rhino-MCP-Platform" plug-in.
-- **rhinomcp**: `uvx rhinomcp` plus its Rhino plug-in.
+### Quick setup
 
-**Claude Code**
+| Step | What | Command |
+|---|---|---|
+| 1 | Get WiseStack | `git clone https://github.com/gideonwise/wisestack && cd wisestack` |
+| 2 | Install (macOS, Linux) | `./install.sh` |
+| 2 | Install (Windows) | `.\install.ps1` |
+| 3 | Check everything | `wise doctor` (prints OK or FIX per line, with the fix) |
+| 4 | Connect your AI app | `wise setup claude-code`, `wise setup claude-desktop` or `wise setup cursor` (prints the exact command or config to paste) |
+| 5 | Connect Rhino | one of the Rhino options below |
+| 6 | First run | open a saved working copy of a Rhino file, then `/wise-setup` in your AI app |
 
-```bash
-/plugin marketplace add <your-username>/wisestack
-/plugin install wisestack@wisestack
-```
+If `wise` isn't found after install, use `.venv/bin/python -m wise.cli` (macOS, Linux) or `.venv\Scripts\python -m wise.cli` (Windows).
 
-**Cursor or Grok Build**: copy this folder to `~/.cursor/plugins/local/wisestack`.
+### Claude Code as a plugin (skills, agents, commands and the MCP server in one)
 
-**Claude Desktop**: add the server from `.mcp.json` to your MCP settings and copy `skills/` to your skills folder.
+| Step | Command |
+|---|---|
+| Add the marketplace | `/plugin marketplace add gideonwise/wisestack` |
+| Install | `/plugin install wisestack@wisestack` |
+| Check | `/wise-setup` |
 
-Then open a saved working copy of a Rhino file and run `/wise-mode`.
+The plugin starts the `wisestack` MCP server with [uv](https://docs.astral.sh/uv/). Without uv, run `wise setup claude-code` and use the plain-Python command it prints.
+
+### Connect Rhino (pick one)
+
+| Option | Works with | Set up |
+|---|---|---|
+| McNeel RhinoAI | Rhino 9 (built in), Rhino 8 with the "Rhino-MCP-Platform" plug-in | Install from the Package Manager, start its server, add it to your AI app |
+| rhinomcp | Rhino 7 or 8 | `uvx rhinomcp`, plus its Rhino plug-in |
+| A local bridge (e.g. RhinoAIBridge) | Rhino 8 | Start it in Rhino and run scripts with its client |
+| No MCP | Any Rhino 8 | Run the stage scripts with `_-RunPythonScript <path>`. Keep script paths free of spaces. This is how the live run in `examples/midjourney-interior` worked |
+
+## Commands
+
+### In your AI app (Claude Code slash commands)
+
+| Task | Command |
+|---|---|
+| Start or resume a run | `/wise <what to model>` |
+| Check the install and Rhino, then preflight | `/wise-setup` |
+| Preflight the open Rhino file | `/wise-preflight` |
+| Where the run is | `/wise-status` |
+| Build or rebuild one stage | `/wise-build <stage>` |
+| Verify against the reference images | `/wise-verify [stage or render]` |
+| Present a gate for your decision | `/wise-gate` |
+| Find and place real furniture and decor | `/wise-assets [items]` |
+| Render and verify | `/wise-render [views]` |
+| Write the report | `/wise-report` |
+| Review lessons and improve WiseStack | `/wise-learn` |
+
+If another plugin uses the same name, prefix it: `/wisestack:wise-status`. In Cursor and Claude Desktop, ask in plain words ("run the WiseStack preflight"). The same skills and MCP tools are used.
+
+### In a terminal (`wise` CLI)
+
+| Task | Command |
+|---|---|
+| Check the install | `wise doctor` |
+| Print the connection config | `wise setup <claude-code / claude-desktop / cursor>` |
+| Start a project | `wise init <folder> --workflow <image-to-model / text-to-model / scan-to-model / model-to-better-model / interior-from-image>` |
+| Check the spec | `wise validate <spec>` |
+| Make spec.json for Rhino scripts | `wise compile <spec>` |
+| Check a stage | `wise check <spec> <stage> <snapshot> --project <folder>` |
+| What changed between snapshots | `wise diff <before> <after>` |
+| Combine scale references | `wise scale <refs.json>` |
+| Compare a capture with a reference | `wise compare <reference.png> <capture.png> --overlay out.png` |
+| Where the run is | `wise status <folder> <spec>` |
+| Ledger | `wise ledger <folder> show` or `wise ledger <folder> tsv` |
+| Report | `wise report <folder> <spec>` |
+| Group lessons | `wise lessons <folder>` |
+
+`wise check` exits 0 only on PASS, so it works in scripts and CI.
 
 ## Try it without Rhino
 
 ```bash
 pip install pyyaml numpy pillow
-python -m unittest tests/test_wise.py       # 37 tests
+python -m unittest tests/test_wise.py       # 39 tests
 python examples/run_demo.py                 # a full run on synthetic snapshots
 ```
 
@@ -136,6 +193,8 @@ The demo walks the Royal Docks mill example through every stage: an unknown bloc
 ## Layout
 
 ```
+install.sh, install.ps1    one-step install, then `wise doctor`
+commands/                  short slash commands (/wise, /wise-setup, /wise-status, ...)
 skills/wise-mode/          router skill, worker contract, playbooks
 skills/<leaf>/             rules-first, scale-from-evidence, stage-plan, measure-then-claim, ...
 skills/principle-*/        eight short principles, cited by name

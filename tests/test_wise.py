@@ -351,5 +351,28 @@ class LessonTests(unittest.TestCase):
             lessons.add(d, "x", "opinion")
 
 
+class SetupTests(unittest.TestCase):
+    def test_doctor_and_setup(self):
+        import contextlib
+        import io
+
+        from wise import cli
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = cli.main(["doctor"])
+        self.assertIn("server/wise_server.py", buf.getvalue())
+        self.assertEqual(code, 0)
+        self.assertIn("mcpServers", cli.setup_text("claude-desktop"))
+        self.assertIn("claude mcp add wisestack", cli.setup_text("claude-code"))
+
+    def test_init_interior_template(self):
+        from wise import cli
+
+        d = Path(tempfile.mkdtemp()) / "room"
+        self.assertEqual(cli.main(["init", str(d), "--workflow", "interior-from-image"]), 0)
+        self.assertTrue((d / "wise.spec.yaml").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

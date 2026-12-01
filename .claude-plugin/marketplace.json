@@ -1,0 +1,11 @@
+{
+  "name": "wisestack",
+  "owner": { "name": "Gideon Wise" },
+  "plugins": [
+    {
+      "name": "wisestack",
+      "source": "./",
+      "description": "Hierarchical, verifiable agent workflows for architects in Rhino: rules first, measured checks at every stage, blind verification against the references, a person at every gate."
+    }
+  ]
+}

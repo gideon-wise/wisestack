@@ -1,16 +1,19 @@
 ---
 name: setup-wisestack
-description: Install and connect WiseStack: Python packages, the wisestack MCP server, a Rhino MCP (McNeel RhinoAI or rhinomcp), and a first preflight run.
+description: Install and connect WiseStack, then prove it works: install, doctor, connect the AI app, connect Rhino, first preflight.
 disable-model-invocation: true
 ---
 
 # Set up WiseStack
 
-1. Python 3.10 or newer with `pip install mcp pyyaml numpy pillow` (or use `uv`, which the plugin's MCP config calls).
-2. A Rhino MCP that can run Python in Rhino:
-   - McNeel RhinoAI (built into Rhino 9, or the Rhino 8 plug-in "Rhino-MCP-Platform"), or
-   - rhinomcp (`uvx rhinomcp` plus its Rhino plug-in).
-3. Add the WiseStack plugin (`/plugin install` in Claude Code, or the plugins folder in Cursor or Grok Build). The `wisestack` MCP server starts with it.
-4. Open a saved working copy of a Rhino file.
-5. Run `/wise-mode` and ask for a preflight. It should report Rhino version, units, tolerance and object count, and write `.wise/ledger.jsonl` in your project folder.
-6. Optional: set model roles. A strong model plans and reviews gates. A cheaper model builds stages. A different model family checks, when you have one.
+| Step | Do | Pass when |
+|---|---|---|
+| 1 | In the WiseStack folder: `./install.sh` (macOS, Linux) or `.\install.ps1` (Windows) | It ends with `ready` |
+| 2 | `wise doctor` | Every line says OK. Fix each FIX line with the command it gives |
+| 3 | `wise setup claude-code`, `claude-desktop` or `cursor`, then paste what it prints (Claude Code plugin users: `/plugin marketplace add gideonwise/wisestack`, `/plugin install wisestack@wisestack`) | The `wise_*` tools appear in the AI app |
+| 4 | Connect Rhino: McNeel RhinoAI, rhinomcp, a local bridge, or `_-RunPythonScript` with scripts in a folder without spaces | A test script prints the Rhino version |
+| 5 | Open a saved working copy of a Rhino file, then `/wise-preflight` | It reports Rhino version, units, tolerance and object count, and writes `.wise/ledger.jsonl` |
+
+Report the result of each step in one line. Never change Rhino's firewall, the person's files or their AI app settings without asking. Give them the exact command instead.
+
+Optional: give roles to different models. A strong model leads and plans, a cheaper model builds, and a different model family verifies when you have one.
