@@ -26,6 +26,9 @@ Problems that cost real hours on real runs (Windows 11, Rhino 8.18, D5 Lite, Mid
 | Room proportions guessed from one Midjourney image | Scale from two or more standard objects that agree. Everything read off the image is `inferred` | `scale-from-evidence`, `midjourney-workflow` |
 | An interior silhouette check always passed | From inside a room everything is foreground. Compare the see-through area of the glazing instead | `examples/midjourney-interior` |
 | Tuning the camera until a threshold passed | One correction per measured signal, then the gate goes to the person | `principle-ask-what-the-check-misses` |
+| The room was the right shape from the camera but far too tight in plan (architect's review) | One image cannot fix the plan outside its view. Cross-check scale on standard furniture, then widen the plan on the architect's judgement, label it `assumed`, and keep routes with the `clearance` check | `examples/midjourney-interior` rev 2 |
+| Every element read off the image sat 0.15 m to one side | Measure image offsets from the image centre (the camera axis of a straight-ahead camera), not from a guessed vanishing point | `overlay-check` |
+| A stage failed its change budget after an earlier stage was rebuilt | Compare with a snapshot taken just before the build, not with the previous stage's snapshot | `wise_run.py` |
 | Furniture floated or sank after import | `supported` check. OBJ exported Z-up in metres, imported at scale 1 into a metres document | `asset-hunt` |
 | AI meshes used as final furniture | Meshes go on `WISE::REF`. Blocks or downloaded products are the deliverable | `mesh-is-a-reference` |
 
@@ -54,3 +57,22 @@ Problems that cost real hours on real runs (Windows 11, Rhino 8.18, D5 Lite, Mid
 | Different views of "the same room" did not match | Geometry first: clay captures from named views, then Retexture with one sref, seed and `--raw` | `midjourney-workflow` |
 | Lost the prompt and seed of the hero image | `wise_midjourney_parse` plus a sidecar the moment an image enters the project | `provenance.py` |
 | Credits burned on retries | Estimate cost first, budget in the spec, approval past it | `higgsfield-workflow` |
+
+## Asset hunting on 3D Warehouse
+
+| Problem | Rule | Where |
+|---|---|---|
+| One search per object found generic, low-fidelity models | Search each object 4 to 6 ways: generic name, trade terms, real product names, colour and material words. Open 4 to 8 results and record faces, size, dimensions, materials and whether it is a real product | `asset-hunt`, agent `wise-asset-scout` |
+| The best shape came in the wrong colour | Score shape and size first, finish second. Re-material in Rhino | `asset-hunt` |
+| Files carried extra geometry or the wrong units | Flag it in the manifest. Import into a scratch layer, check one dimension, delete extras before placing | `asset-hunt` |
+| A browser agent clicked Download but nobody could see where the file went | Downloads from the built-in browser land outside the connected folders. Confirm the first file before clicking the rest, or have the person download from the manifest links | live run, Dec 2026 |
+
+## Lessons from the Nando's hybrid pipeline (Codex, Nov 2026)
+
+| Pattern | What WiseStack takes from it |
+|---|---|
+| Workers never learn they are audited, and fixes come back as a neutral "revision request" | `wise-builder` gets only its task. `wise-checker` gets the artefact, the evidence and the stage spec, never the builder's reasoning |
+| Canaries: the lead plants one known error in the auditor's copy to test the auditor | Before trusting a new check, run it once on a snapshot with a planted fault (a floating chair, a missing slab). A check that misses it is not used |
+| Escalation ladder: cheap model, then stronger model, then a person | Two failed patches on a stage, rebuild from the rules. Still failing, it goes to the person |
+| 6-up contact sheets and file paths instead of pasted content | Numbers every stage, pictures only at gates, paths not pixels |
+| Cut-out objects on clean backgrounds before image-to-3D (the `tripo_upload` set) | `higgsfield-workflow`: remove the background first, one object per image |

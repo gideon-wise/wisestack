@@ -124,16 +124,17 @@ def run(stage):
         print(json.dumps(w.preflight()))
         ledger.add(PROJECT, "start", "Run started in Rhino: " + str(sc.doc.Name or "untitled document"), stage=stage)
     else:
+        for p in ("WISE::S1_shell::ceiling", "WISE::S1_shell::front"):
+            if rs.IsLayer(p):
+                rs.LayerVisible(p, True)
+        w.snapshot(os.path.join(W, "snapshots", stage + "_before.json"))  # change budget compares with the model as it was just before this build
         path = os.path.join(PROJECT, "build", stage + ".py")
         exec(compile(open(path).read(), path, "exec"), {"__name__": "__main__"})
     for p in ("WISE::S1_shell::ceiling", "WISE::S1_shell::front"):  # snapshot sees everything
         if rs.IsLayer(p):
             rs.LayerVisible(p, True)
     w.snapshot(snap_path(stage))
-    prev = None
-    i = ORDER.index(stage)
-    if i > 0:
-        prev = load(snap_path(ORDER[i - 1]))
+    prev = load(os.path.join(W, "snapshots", stage + "_before.json"))
     rep = checks.run_stage(s, stage, load(snap_path(stage)), prev)
     with open(os.path.join(W, "stages", stage + ".json"), "w") as f:
         json.dump(rep, f, indent=2)

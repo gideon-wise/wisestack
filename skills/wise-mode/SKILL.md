@@ -76,6 +76,7 @@ Cite a principle only after reading its file this session, and name the decision
 - **wise-builder** builds one stage. Brief it with the goal, the stage id, the spec path, the snapshot path and the project path. It reads `worker.md` first.
 - **wise-checker** verifies. It did not build the stage, it cannot change geometry, and its verdict is the one that counts.
 - **wise-critic** reviews captures at gates as an architect would, worst problem first.
+- **wise-asset-scout** finds, scores and downloads matching furniture and decor with a manifest (`asset-hunt`).
 - Every kickoff starts: "Read <absolute path>/skills/wise-mode/worker.md before anything else."
 - You own every subagent's output. Read the stage result yourself before moving on.
 

@@ -1,0 +1,7 @@
+Rev 2 (after Gideon's review: camera and glazing right, room too tight)
+  Plan 7.6 x 9.6 m -> 11.0 x 11.5 m. Scale checked on furniture: eye 1.55 / 1.50 m.
+  New clearance check: 0.94 m route living to dining, 0.95 m chair pull-out.
+Rev 2a: IoU 0.736. Whole glazing 16 px right: offsets measured from the
+  vanishing-point guess, not the image centre. cam_x 4.8 -> 4.95.
+Rev 2b: IoU 0.755, edge F1 0.418. PASS, but only just.
+  What is left: terrace furniture and plants outside the glass are not modelled.

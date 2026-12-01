@@ -6,15 +6,28 @@ The Midjourney image is not included (it belongs to its author). Put your own at
 
 ## What happened
 
+**Rev 1** (recorded, `2026-12-01 13-49-33.mp4`)
+
 | Stage | Verdict | Notes |
 |---|---|---|
 | S0 preflight | FAIL, then PASS | The new document's tolerance was 0.01 m. Fixed to 0.001 m only because the document was empty and untitled, logged as a correction |
-| S1 shell | PASS | Floor, walls, glazing opening, ceiling at the inferred size. Gate left open for a person |
-| S2 joinery | PASS | Frames, column, panelling, shelving, art |
-| S3 furniture | PASS | 8 chairs counted, nothing floating, no chair in the table |
-| S4 camera | FAIL (IoU 0.742, then 0.749 against 0.75) | One correction from the overlay (camera 0.25 m right). The rest is terrace furniture outside the glass and mullion positions. Not tuned again to clear a threshold: the gate goes to the person |
+| S1 to S3 | PASS | Room 7.6 x 9.6 m |
+| S4 camera | FAIL (IoU 0.742, then 0.749 against 0.75) | Gate sent to the person |
 
-Full trail in `sample_run/ledger.jsonl`, report in `sample_run/REPORT.md`.
+**Architect's review of rev 1:** camera angle and glazing right, but the room was considerably smaller and tighter than the image and hard to move through.
+
+**Rev 2** (recorded, `2026-12-01 14-10-21.mp4`)
+
+| Stage | Verdict | Notes |
+|---|---|---|
+| S1 shell | PASS | 11.0 x 11.5 m. Scale cross-checked on furniture in the image (eye height 1.55 m from a chair back, 1.50 m from the table), so the room grew in plan, not in scale |
+| S2 joinery | FAIL, then PASS | The change budget compared with a stale snapshot. Runner fixed to snapshot just before each build |
+| S3 furniture | PASS | New `clearance` check: 0.94 m route between living and dining, 0.95 m chair pull-out |
+| S4 camera | FAIL (IoU 0.736), then PASS (0.755, edge F1 0.418) | The whole glazing sat 16 px right: offsets had been read from a guessed vanishing point instead of the image centre. One systematic fix (camera 0.15 m) |
+
+The pass is narrow. What is left is the terrace furniture and planting outside the glass, which is not modelled.
+
+Full trail in `sample_run/ledger.jsonl`, report in `sample_run/REPORT.md`, gate notes in `sample_run/gate_notes.txt`.
 
 ## Run it
 

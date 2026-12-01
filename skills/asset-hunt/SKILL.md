@@ -16,6 +16,13 @@ The goal is the right object at the right size with a licence you can show the c
 4. **Blendkit** through its Rhino add-on (needs Blender installed).
 5. **Generate** with Higgsfield image-to-3D (`higgsfield-workflow`) only for one-off objects that do not exist anywhere. It is a proxy, not a product.
 
+## Searching well (3D Warehouse and the rest)
+
+- Search each object 4 to 6 ways: the generic name, trade terms ("sectional", "chaise", "tub chair", "racetrack table"), likely real products (Minotti Andersen, Poliform Concorde), and colour or material words.
+- Open 4 to 8 results per object. Record title, author, link, faces, file size, dimensions, materials, real product or not, and a 1 to 5 match score with one reason. Shape and size first, finish second.
+- Keep 2 or 3 picks per object in `assets/<source>/<NN_item>/` with a `manifest.json`. Hand big hunts to the `wise-asset-scout` agent.
+- Downloads from a browser agent can land outside the project. Confirm the first file landed before clicking the rest.
+
 ## Every asset
 
 - Download to a **local** folder inside the project (`assets/`), not a cloud-only path. OneDrive placeholders and other-PC paths render black in D5.

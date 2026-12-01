@@ -541,6 +541,49 @@ def check_textures(snapshot, args, spec):
     )
 
 
+def check_clearance(snapshot, args, spec):
+    """Plan clearance: the gap in plan between every object in `a` and every object in `b` must be at least `min`.
+
+    Use it for circulation (a 0.9 m route between the living and dining groups), chair pull-out
+    space against walls, and door swings. Objects that touch or overlap in plan count as a gap of 0.
+    Pairs listed in `allow` (name globs) are skipped, for example chairs that belong at a table.
+    """
+    import fnmatch as _fn
+
+    need = float(args.get("min", 0.9))
+    a = select(snapshot, args.get("a"))
+    b = select(snapshot, args.get("b")) if args.get("b") else a
+    allow = args.get("allow", [])
+    if not a or not b:
+        return Result("clearance", INCONCLUSIVE, None, need, "Nothing selected on one side.", [])
+    tight, worst = [], None
+    for i, o in enumerate(a):
+        for j, p in enumerate(b):
+            if o is p or (not args.get("b") and j <= i):
+                continue
+            na, nb = o.get("name") or o["id"], p.get("name") or p["id"]
+            if any(_fn.fnmatch(na, x) or _fn.fnmatch(nb, x) for x in allow):
+                continue
+            ox0, oy0, _, ox1, oy1, _ = o["bbox"]
+            px0, py0, _, px1, py1, _ = p["bbox"]
+            gx = max(px0 - ox1, ox0 - px1, 0.0)
+            gy = max(py0 - oy1, oy0 - py1, 0.0)
+            gap = math.hypot(gx, gy)
+            worst = gap if worst is None else min(worst, gap)
+            if gap < need - 1e-6:
+                tight.append({"a": na, "b": nb, "gap": round(gap, 3)})
+    tight.sort(key=lambda t: t["gap"])
+    return Result(
+        "clearance",
+        FAIL if tight else PASS,
+        {"smallest_gap": None if worst is None else round(worst, 3), "below_min": len(tight)},
+        {"min": need},
+        f"Plan gaps between the two selections. {len(tight)} pairs closer than {need} m.",
+        ["Gaps measured box to box in plan, so a round table reads as its square.", "Whether the route is continuous from door to window, only each gap."],
+        tight,
+    )
+
+
 CHECKS = {
     "units": check_units,
     "envelope": check_envelope,
@@ -561,6 +604,7 @@ CHECKS = {
     "render_ready": check_render_ready,
     "silhouette": check_silhouette,
     "textures": check_textures,
+    "clearance": check_clearance,
 }
 
 

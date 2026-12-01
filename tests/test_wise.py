@@ -315,5 +315,22 @@ class TextureCheckTests(unittest.TestCase):
         self.assertEqual(checks.check_textures({}, {}, {}).status, "INCONCLUSIVE")
 
 
+class ClearanceTests(unittest.TestCase):
+    def test_route_between_groups(self):
+        snap = {"objects": [
+            obj("WISE::S3", (0, 0, 0, 1, 1, 0.8), role="sofa", name="sofa"),
+            obj("WISE::S3", (1.5, 0, 0, 2.0, 0.5, 0.9), role="chair", name="chair_1"),
+            obj("WISE::S3", (2.5, 0, 0, 3.0, 0.5, 0.9), role="chair", name="chair_2"),
+        ]}
+        r = checks.check_clearance(snap, {"a": {"role": "sofa"}, "b": {"role": "chair"}, "min": 0.9}, {})
+        self.assertEqual(r.status, "FAIL")
+        self.assertEqual(r.measured["smallest_gap"], 0.5)
+        self.assertEqual(r.offenders[0]["b"], "chair_1")
+        ok = checks.check_clearance(snap, {"a": {"role": "sofa"}, "b": {"role": "chair"}, "min": 0.4}, {})
+        self.assertEqual(ok.status, "PASS")
+        skip = checks.check_clearance(snap, {"a": {"role": "sofa"}, "b": {"role": "chair"}, "min": 0.9, "allow": ["chair_1"]}, {})
+        self.assertEqual(skip.status, "PASS")
+
+
 if __name__ == "__main__":
     unittest.main()

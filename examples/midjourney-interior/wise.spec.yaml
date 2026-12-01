@@ -14,18 +14,19 @@ scale:
     - {name: dining chair seat height, model_length: 0.6, real_length: 0.45, note: "standard, read as 0.6 of table height in E1"}
 
 parameters:
-  room_w:        {value: 7.6,  unit: m, basis: inferred, range: [7.0, 8.2], from: "E1 back wall width against ceiling height, 24 mm lens"}
-  room_d:        {value: 9.6,  unit: m, basis: inferred, range: [9.0, 10.5], from: "E1 back wall 9.0 m from camera, plus 0.6 m behind it"}
+  room_w:        {value: 11.0, unit: m, basis: inferred, range: [9.5, 12.0], from: "E1 art, bookcase and shelving read as back-wall and side-wall elements beyond the glazing bay. Rev 2 after Gideon's review: run 1 (7.6 m) read too tight"}
+  room_d:        {value: 11.5, unit: m, basis: assumed,  range: [10.0, 13.0], note: "back wall 9.0 m from the camera (inferred), 2.5 m of room behind the camera (not visible, assumed)"}
   ceiling_h:     {value: 2.9,  unit: m, basis: assumed,  range: [2.7, 3.1], note: "high-end apartment"}
   eye_h:         {value: 1.5,  unit: m, basis: inferred, range: [1.4, 1.65], from: "E1 horizon at the dining chair backs"}
-  glazing_x0:    {value: 0.7,  unit: m, basis: inferred, range: [0.5, 0.9], from: "E1"}
-  glazing_x1:    {value: 6.0,  unit: m, basis: inferred, range: [5.8, 6.3], from: "E1"}
+  glazing_x0:    {value: 1.96, unit: m, basis: inferred, range: [1.8, 2.1], from: "E1, 2.84 m left of the camera axis"}
+  glazing_x1:    {value: 7.28, unit: m, basis: inferred, range: [7.1, 7.45], from: "E1, 2.48 m right of the camera axis"}
   glazing_h:     {value: 2.8,  unit: m, basis: inferred, range: [2.7, 2.85], from: "E1 glazing head just under the ceiling"}
   table_l:       {value: 2.6,  unit: m, basis: assumed,  range: [2.4, 2.8], note: "8 chairs"}
   table_h:       {value: 0.75, unit: m, basis: assumed,  range: [0.74, 0.76]}
   chairs:        {value: 8,    basis: inferred, range: [8, 8], from: "E1 count"}
+  route_min:     {value: 0.9,  unit: m, basis: assumed,  range: [0.9, 1.2], note: "clear route and chair pull-out, 0.9 m minimum"}
   sofa_seat_h:   {value: 0.42, unit: m, basis: assumed,  range: [0.40, 0.45]}
-  cam_x:         {value: 3.8,  unit: m, basis: inferred, range: [3.4, 4.0], from: "E1 vanishing point; corrected from 3.55 after S4 run 1 overlay (E1 glazing sat left of the model)"}
+  cam_x:         {value: 4.95, unit: m, basis: inferred, range: [4.6, 5.2], from: "camera axis from the left wall. Offsets read from E1 must be measured from the image centre (u=736 of 1472), not the vanishing-point guess (u=720): 16 px = 0.15 m at the glazing. Fixed after rev 2a overlay showed the whole glazing shifted right"}
   lens_mm:       {value: 28.6, unit: mm, basis: inferred, range: [24, 34], from: "E1 field of view, about 74 degrees across. Rhino lens convention (24 mm frame height)"}
 
 stages:
@@ -54,6 +55,8 @@ stages:
       - count: {where: {role: chair}, min: $chairs, max: $chairs}
       - supported: {where: {stage: S3_furniture, role: [chair, table, sofa, armchair, coffee_table, rug, sideboard]}, tol: 0.02}
       - clashes: {a: {role: chair}, b: {role: table}, tol: 0.005}
+      - clearance: {a: {role: [sofa, armchair, coffee_table]}, b: {role: [chair, table]}, min: $route_min}
+      - clearance: {a: {role: chair}, b: {role: [wall, sideboard, shelving, column, panelling]}, min: $route_min}
       - closed_solids: {where: {stage: S3_furniture}}
       - tagged: {where: {stage: S3_furniture}}
       - change_budget: {allowed_layers: ["WISE::S3*"]}
@@ -69,3 +72,4 @@ limits:
   - Every size is inferred from a generated image or assumed from standards. Nothing is measured.
   - Midjourney images are not true perspective. Lens and camera are a best fit, not a solve.
   - Furniture is proxies at standard sizes, not the products in the image.
+  - Rev 2 widened and deepened the plan on the architect's judgement. The image cannot fix the plan beyond the camera's view, so width outside the glazing bay is inferred loosely and depth behind the camera is assumed.

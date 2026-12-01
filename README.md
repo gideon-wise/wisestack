@@ -67,6 +67,7 @@ evidence ──► rules (spec) ──► stage plan ──► build stage ─�
 | `deviation` | A rebuild sits too far from its reference scan |
 | `silhouette` | The capture from the matched camera does not match the reference outline |
 | `render_ready` | Missing materials or normals, or the mesh budget is blown |
+| `clearance` | Two groups sit closer in plan than a route or pull-out space needs (default 0.9 m) |
 | `textures` | A texture file is missing, sits in a cloud-only folder, or a textured material has a dark base (D5 renders it black) |
 
 Every result also says what it does **not** test.
@@ -112,7 +113,7 @@ Then open a saved working copy of a Rhino file and run `/wise-mode`.
 
 ```bash
 pip install pyyaml numpy pillow
-python -m unittest tests/test_wise.py       # 35 tests
+python -m unittest tests/test_wise.py       # 36 tests
 python examples/run_demo.py                 # a full run on synthetic snapshots
 ```
 
