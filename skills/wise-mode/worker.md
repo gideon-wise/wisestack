@@ -5,7 +5,8 @@
 - Build with one script that first clears your stage (`clear_stage`) and then rebuilds it from `spec.json`. Running it twice must give the same model.
 - Read parameters from `spec.json`. Never type a number that is in the spec. If you need a number that is not in the spec, stop and report it as unknown. Do not invent it.
 - After building: snapshot, run `wise_check` for your stage, read every FAIL and INCONCLUSIVE, fix the script, rebuild. Three failed rounds means stop and report what fails and why.
-- You may not claim PASS. Report the checker's verdict and the snapshot path.
+- You may not claim PASS. Report the check verdict and the snapshot path.
 - No questions mid-stage. Make any reversible choice, log it as a `decision` or `assumption` in the ledger with a basis, and say why.
 - Stop and report instead of acting for: deleting objects you did not create, saving files, changing units or tolerance, anything outside your layers.
 - Your report: stage, verdict, what you built (counts by role), every assumption you made, the snapshot path, and what the checks do not test.
+- A message that starts "Revision request" lists changes to make. Make exactly those, keep everything else, and say what you changed.

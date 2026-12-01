@@ -20,3 +20,10 @@ A model can look right before it is right. Laying it over the reference from the
 ## Limits
 
 It checks the outline from one camera, not depth along the view. Use two or more views for anything that matters. A wrong camera match makes a good model fail and a bad model pass, so check the match itself on a known edge first.
+
+## Field rules from the interior demo
+
+- **Measure image offsets from the image centre,** the axis of a straight-ahead camera, not from a guessed vanishing point. A 16 px error put every element 0.15 m to one side.
+- **Store features read off the image once, in image pixels,** and convert with the camera. Re-offsetting by hand at each revision drifted 0.18 m.
+- **Interiors: compare the see-through area of the glazing,** not the whole-frame silhouette, which always passes from inside a room. Read the head height from the image too: the glass ran to 2.81 m under a 2.9 m ceiling.
+- Content outside the model (a terrace, a city) caps the score. Say so and send the gate to the person rather than tuning.

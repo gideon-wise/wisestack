@@ -36,3 +36,9 @@ Geometry first, then look. This is the only reliable way to get consistent views
 ## Prompting views
 
 Elevations and plans from Midjourney are never to scale. If you need them, prompt "orthographic front elevation, parallel projection, straight-on, flat facade" with `--raw --stylize 50 --chaos 0 --no perspective, people, text`, and use them as mood only. The real elevation comes from the Rhino model.
+
+## Reading a generated interior
+
+- Generated images aren't true perspective. Elements drawn nearly frontal (a bookcase, art) can belong to a side wall or the back wall. Ask the person for the reading of the exterior wall before building it. In the demo it was "all curtain wall, a curtain at each end".
+- Cross-check scale on standard furniture (chair back, table height). In the demo both gave eye height 1.50 to 1.55 m, so the scale was right and the plan, not the scale, was too tight.
+- A wider room spends its width outside the camera's view and can push key wall elements out of frame. Name that as the person's decision.

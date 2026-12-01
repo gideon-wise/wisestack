@@ -19,7 +19,7 @@ try:  # mcp 1.x
 except ModuleNotFoundError:  # mcp 2.x renamed it
     from mcp.server.mcpserver import MCPServer as _Server  # noqa: E402
 
-from wise import assets, checks, compare, ledger, provenance, report, scale  # noqa: E402
+from wise import assets, checks, compare, ledger, lessons, provenance, report, scale  # noqa: E402
 from wise import spec as specmod  # noqa: E402
 from wise.cli import main as cli_main  # noqa: E402
 
@@ -199,6 +199,21 @@ def wise_record_generation(asset_path: str, tool: str, model: str = "", prompt: 
 def wise_determinism_plan() -> str:
     """What must be fixed, what is seeded, and what may vary freely in a WiseStack run."""
     return json.dumps([{"what": w, "class": c, "how": h} for w, c, h in provenance.DETERMINISM_TABLE], indent=2)
+
+
+@mcp.tool()
+def wise_lesson_add(project: str, lesson: str, kind: str = "failure", target: str = "", evidence: str = "", stage: str = "", source: str = "agent") -> str:
+    """Log a lesson the moment it happens, so WiseStack improves from every run.
+    kind: failure | fix | feedback (the person's words) | win | gap. target: the part to change, e.g. 'check:clearance',
+    'skill:asset-hunt', 'playbook:orchestration', 'runner'. Log the person's feedback verbatim as kind=feedback."""
+    return json.dumps(lessons.add(project, lesson, kind, target, evidence, source, stage))
+
+
+@mcp.tool()
+def wise_lessons_review(projects: list[str], out: str = "") -> str:
+    """Group lessons from one or more runs by the WiseStack part they would change, the person's feedback first, then repeats.
+    Writes LESSONS.md when out is given. The lead proposes the changes; the person approves them before WiseStack is edited."""
+    return lessons.review(projects, out or None)
 
 
 def _read_raw(path):

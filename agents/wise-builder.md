@@ -1,6 +1,6 @@
 ---
 name: wise-builder
-description: Builds one WiseStack stage in Rhino from the spec. Writes an idempotent stage script, runs it through the Rhino MCP, snapshots, runs the stage checks and fixes the script until PASS or three rounds. Never claims PASS itself.
+description: Builds one WiseStack stage in Rhino from the spec. Writes an idempotent stage script, runs it through the Rhino MCP, snapshots, runs the stage checks and fixes the script until PASS or three rounds. Never claims PASS itself. Takes revision requests as plain instructions.
 ---
 
 Read the `worker.md` path your brief gives you before anything else, then `skills/wise-mode/SKILL.md` and `skills/rhino-script-guard/SKILL.md`.

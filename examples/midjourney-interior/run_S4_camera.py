@@ -12,6 +12,9 @@ import scriptcontext as sc
 for p in ("WISE::S1_shell::ceiling", "WISE::S1_shell::front"):
     if rs.IsLayer(p):
         rs.LayerVisible(p, True)
+for p in ("WISE::S5_look::glass", "WISE::S5_look::backdrop", "WISE::S2_joinery::exterior"):  # the camera-match test looks through the glazing
+    if rs.IsLayer(p):
+        rs.LayerVisible(p, False)
 path = os.path.join(PROJECT, "build", "S4_camera.py")
 exec(compile(open(path).read(), path, "exec"), {"__name__": "__main__"})
 cap = os.path.join(PROJECT, ".wise", "captures")

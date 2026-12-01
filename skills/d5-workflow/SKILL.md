@@ -40,3 +40,15 @@ Field note: in past runs Rhino lights did not reach D5 Lite at all. Use **emissi
 ## AI generation in Lite
 
 Seeded, not free: turn on **Fixed Seed**, push **Structure Weight** towards Accurate, keep prompts short, and record seed and settings with `wise_record_generation`. Use it for atmosphere studies, never to change the design.
+
+## Quick looks in Rhino Render (Cycles) before D5
+
+Field-tested on an RTX 5070 laptop, 1472 x 824, 50 samples with denoise, about 13 s a frame:
+- **Emissive discs don't light a room.** Small glowing trims made a black frame. Add real lights: spots under each downlight, washers aimed at the walls, points under a pendant, one bounce fill.
+- **Light Intensity is not photometric.** Keep every strength relative to one downlight = 1.0, multiplied by a single `BASE`, and tune `BASE` on a 50-sample test. In the run, 2.0 burnt the frame out and 0.2 read like the dusk reference.
+- **2700 K as RGB (255,180,110) reads saturated orange.** (255,205,160) read warm without the cast.
+- **Lights blocked by geometry:** a point light inside a closed opaque globe, or an area light half inside the ceiling slab, does nothing. Make the globe translucent and keep emitters clear of solids.
+- **An area light's emitting face reflects in glass.** Point the fill up at the ceiling as a bounce.
+- **Flush downlights:** a dark baffle ring with a 38 mm emissive lens in the ceiling plane, and the spot just below it. Nothing hangs below the ceiling.
+- **Pale dusk sky:** about (180,191,204) on the backdrop, not a saturated blue.
+- Have the orchestrator measure a render against the reference (median brightness, key surfaces) and write a render checklist before you tune by eye.

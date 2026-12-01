@@ -24,8 +24,9 @@ import scriptcontext as sc  # noqa: E402
 import wise_rhino as w  # noqa: E402
 from wise import checks, ledger  # noqa: E402
 
-ORDER = ["S0_preflight", "S1_shell", "S2_joinery", "S3_furniture", "S4_camera"]
+ORDER = ["S0_preflight", "S1_shell", "S2_joinery", "S3_furniture", "S4_camera", "S5_look", "S6_assets"]
 W = os.path.join(PROJECT, ".wise")
+DEPENDENTS = {"S3_furniture": ["S6_assets"]}   # assets sit on the proxies; rebuild them after S3
 
 
 def spec():
@@ -127,6 +128,8 @@ def run(stage):
         for p in ("WISE::S1_shell::ceiling", "WISE::S1_shell::front"):
             if rs.IsLayer(p):
                 rs.LayerVisible(p, True)
+        for dep in DEPENDENTS.get(stage, []):   # a rebuilt stage invalidates what was placed from it
+            w.clear_stage(dep)
         w.snapshot(os.path.join(W, "snapshots", stage + "_before.json"))  # change budget compares with the model as it was just before this build
         path = os.path.join(PROJECT, "build", stage + ".py")
         exec(compile(open(path).read(), path, "exec"), {"__name__": "__main__"})

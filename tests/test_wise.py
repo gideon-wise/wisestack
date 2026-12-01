@@ -330,6 +330,25 @@ class ClearanceTests(unittest.TestCase):
         self.assertEqual(ok.status, "PASS")
         skip = checks.check_clearance(snap, {"a": {"role": "sofa"}, "b": {"role": "chair"}, "min": 0.9, "allow": ["chair_1"]}, {})
         self.assertEqual(skip.status, "PASS")
+        snap["objects"].append(obj("WISE::S3", (1.2, 0, 1.2, 1.4, 0.4, 2.0), role="plant", name="frond"))
+        over = checks.check_clearance(snap, {"a": {"role": "sofa"}, "b": {"role": "plant"}, "min": 0.9, "max_z0": 1.0}, {})
+        self.assertEqual(over.status, "INCONCLUSIVE")  # an overhead frond is not an obstruction
+
+
+class LessonTests(unittest.TestCase):
+    def test_add_and_review_groups_feedback_first(self):
+        from wise import lessons
+
+        d = Path(tempfile.mkdtemp())
+        lessons.add(d, "clearance ignored fronds", "fix", "check:clearance")
+        lessons.add(d, "clearance missed the palm", "gap", "check:clearance")
+        lessons.add(d, "room too tight", "feedback", "skill:scale-from-evidence", source="Gideon")
+        md = lessons.review([d], d / "LESSONS.md")
+        self.assertLess(md.index("scale-from-evidence"), md.index("check:clearance"))
+        self.assertIn("1 from the person", md)
+        self.assertTrue((d / "LESSONS.md").exists())
+        with self.assertRaises(ValueError):
+            lessons.add(d, "x", "opinion")
 
 
 if __name__ == "__main__":

@@ -547,12 +547,15 @@ def check_clearance(snapshot, args, spec):
     Use it for circulation (a 0.9 m route between the living and dining groups), chair pull-out
     space against walls, and door swings. Objects that touch or overlap in plan count as a gap of 0.
     Pairs listed in `allow` (name globs) are skipped, for example chairs that belong at a table.
+    `max_z0` ignores anything whose underside is higher than that (palm fronds, pendants, shelves above head height).
     """
     import fnmatch as _fn
 
     need = float(args.get("min", 0.9))
-    a = select(snapshot, args.get("a"))
-    b = select(snapshot, args.get("b")) if args.get("b") else a
+    head = args.get("max_z0")  # objects whose underside is above this height (fronds, pendants) do not block a floor route
+    keep = (lambda o: o["bbox"][2] < float(head)) if head is not None else (lambda o: True)
+    a = [o for o in select(snapshot, args.get("a")) if keep(o)]
+    b = [o for o in select(snapshot, args.get("b")) if keep(o)] if args.get("b") else a
     allow = args.get("allow", [])
     if not a or not b:
         return Result("clearance", INCONCLUSIVE, None, need, "Nothing selected on one side.", [])

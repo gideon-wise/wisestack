@@ -14,13 +14,13 @@ scale:
     - {name: dining chair seat height, model_length: 0.6, real_length: 0.45, note: "standard, read as 0.6 of table height in E1"}
 
 parameters:
-  room_w:        {value: 11.0, unit: m, basis: inferred, range: [9.5, 12.0], from: "E1 art, bookcase and shelving read as back-wall and side-wall elements beyond the glazing bay. Rev 2 after Gideon's review: run 1 (7.6 m) read too tight"}
-  room_d:        {value: 11.5, unit: m, basis: assumed,  range: [10.0, 13.0], note: "back wall 9.0 m from the camera (inferred), 2.5 m of room behind the camera (not visible, assumed)"}
+  room_w:        {value: 11.0, unit: m, basis: inferred, range: [9.5, 12.0], from: "E1 art, bookcase and shelving read as side-wall elements. Rev 2 after Gideon's review: run 1 (7.6 m) read too tight. Rev 3: the exterior wall is curtain wall across this full width, with a floor-to-ceiling curtain at each end (architect's reading of E1)"}
+  room_d:        {value: 11.5, unit: m, basis: assumed,  range: [10.0, 13.0], note: "exterior wall (curtain wall, inner face) 9.0 m from the camera (inferred), 2.5 m of room behind the camera (not visible, assumed). Side walls, front wall, floor and ceiling are solid"}
   ceiling_h:     {value: 2.9,  unit: m, basis: assumed,  range: [2.7, 3.1], note: "high-end apartment"}
   eye_h:         {value: 1.5,  unit: m, basis: inferred, range: [1.4, 1.65], from: "E1 horizon at the dining chair backs"}
-  glazing_x0:    {value: 1.96, unit: m, basis: inferred, range: [1.8, 2.1], from: "E1, 2.84 m left of the camera axis"}
-  glazing_x1:    {value: 7.28, unit: m, basis: inferred, range: [7.1, 7.45], from: "E1, 2.48 m right of the camera axis"}
-  glazing_h:     {value: 2.8,  unit: m, basis: inferred, range: [2.7, 2.85], from: "E1 glazing head just under the ceiling"}
+  glazing_x0:    {value: 2.00, unit: m, basis: inferred, range: [1.8, 2.1], from: "E1, inner edge of the left curtain, tight to the left glass jamb (x 2.00-2.05), 2.95 m left of the camera axis: cam_x 4.95 - 2.95. The curtain wall continues behind the curtain to the left wall"}
+  glazing_x1:    {value: 7.25, unit: m, basis: inferred, range: [7.1, 7.45], from: "E1, inner edge of the right curtain, tight to the right glass jamb (x 7.20-7.25), 2.30 m right of the camera axis: cam_x 4.95 + 2.30. The curtain wall continues behind the curtain to the right wall"}
+  glazing_h:     {value: 2.86, unit: m, basis: inferred, range: [2.75, 2.88], from: "E1 glass head at about 270 px of 824, just under the ceiling"}
   table_l:       {value: 2.6,  unit: m, basis: assumed,  range: [2.4, 2.8], note: "8 chairs"}
   table_h:       {value: 0.75, unit: m, basis: assumed,  range: [0.74, 0.76]}
   chairs:        {value: 8,    basis: inferred, range: [8, 8], from: "E1 count"}
@@ -35,7 +35,7 @@ stages:
     checks:
       - units: {max_tolerance: 0.001}
   - id: S1_shell
-    goal: Floor, walls with the glazing opening, ceiling. Closed solids at the inferred size
+    goal: Floor, side and front walls, ceiling, and the exterior wall as a curtain wall across the full width with a solid strip above the head. Closed solids at the inferred size
     checks:
       - envelope: {where: {role: floor}, w: $room_w, d: $room_d, tol: 0.05}
       - height: {where: {stage: S1_shell}, max: "=ceiling_h + 0.2"}
@@ -43,7 +43,7 @@ stages:
       - tagged: {where: {stage: S1_shell}}
       - layers: {where: {stage: S1_shell}, pattern: "WISE::*"}
   - id: S2_joinery
-    goal: Glazing frames, column, timber panelling, shelving, artworks
+    goal: Curtain wall frames, floor-to-ceiling curtains, free-standing column, timber panelling, shelving, artworks
     checks:
       - closed_solids: {where: {stage: S2_joinery}}
       - supported: {where: {stage: S2_joinery, role: [shelving, column, frame]}, tol: 0.02}
@@ -55,8 +55,8 @@ stages:
       - count: {where: {role: chair}, min: $chairs, max: $chairs}
       - supported: {where: {stage: S3_furniture, role: [chair, table, sofa, armchair, coffee_table, rug, sideboard]}, tol: 0.02}
       - clashes: {a: {role: chair}, b: {role: table}, tol: 0.005}
-      - clearance: {a: {role: [sofa, armchair, coffee_table]}, b: {role: [chair, table]}, min: $route_min}
-      - clearance: {a: {role: chair}, b: {role: [wall, sideboard, shelving, column, panelling]}, min: $route_min}
+      - clearance: {a: {role: [sofa, armchair, coffee_table]}, b: {role: [chair, table]}, min: $route_min, max_z0: 1.0}
+      - clearance: {a: {role: chair}, b: {role: [wall, sideboard, shelving, column, panelling, plant]}, min: $route_min, max_z0: 1.0}
       - closed_solids: {where: {stage: S3_furniture}}
       - tagged: {where: {stage: S3_furniture}}
       - change_budget: {allowed_layers: ["WISE::S3*"]}
@@ -66,10 +66,30 @@ stages:
       # Camera-match test: the see-through area of the glazing in E1 against the same area in the capture.
       - silhouette: {reference: refs/E1_window_mask.png, capture: .wise/captures/S4_window_mask.png, min_iou: 0.75, min_edge_f1: 0.35}
 
-gates: [S1_shell, S4_camera]
+  - id: S5_look
+    goal: Every object has a render material, evening lighting from emissive downlights and pendant
+    checks:
+      - render_ready: {max_mesh_faces: 500000}
+      - tagged: {where: {stage: S5_look}}
+      - change_budget: {allowed_layers: ["WISE::S5*"]}
+
+  - id: S6_assets
+    goal: Real products from 3D Warehouse replace the proxies at the same positions, and the plan still works
+    checks:
+      - count: {where: {role: chair}, min: $chairs, max: $chairs}
+      - supported: {where: {stage: S6_assets, role: [chair, table, sofa, armchair, coffee_table, rug, sideboard]}, tol: 0.03}
+      - clashes: {a: {role: chair}, b: {role: table}, tol: 0.03}
+      - clearance: {a: {role: [sofa, armchair, coffee_table]}, b: {role: [chair, table]}, min: $route_min, max_z0: 1.0}
+      # Palm: one block from pot to crown, so its box reaches over the chairs. Verifier accepted it (fronds above 1.0 m, nobody walks there); the pot itself keeps 0.9 m in S3.
+      - clearance: {a: {role: chair}, b: {role: [wall, sideboard, shelving, column, panelling, plant]}, min: $route_min, max_z0: 1.0, allow: ["asset_palm*"]}
+      - tagged: {where: {stage: S6_assets}}
+      - render_ready: {max_mesh_faces: 3000000}
+
+gates: [S1_shell, S4_camera, S5_look, S6_assets]
 
 limits:
   - Every size is inferred from a generated image or assumed from standards. Nothing is measured.
   - Midjourney images are not true perspective. Lens and camera are a best fit, not a solve.
   - Furniture is proxies at standard sizes, not the products in the image.
   - Rev 2 widened and deepened the plan on the architect's judgement. The image cannot fix the plan beyond the camera's view, so width outside the glazing bay is inferred loosely and depth behind the camera is assumed.
+  - Rev 3 - the full-width curtain wall and the floor-to-ceiling curtains at each end follow the architect's reading of E1. Framing behind the curtains is not visible in E1; its mullion rhythm (about 1.0-1.25 m) is assumed.

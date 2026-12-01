@@ -33,3 +33,11 @@ Field-tested on Windows 11, Rhino 8.18, with a local loopback bridge (RhinoAIBri
 
 - Backup without changing the open file: `doc.WriteFile(path, FileWriteOptions)` with `UpdateDocumentPath = False` (`wise_rhino.checkpoint`).
 - New versions with SaveAs only after checking the path does not exist, and only when asked. Never overwrite the person's file.
+
+## Driving Rhino on someone's own computer
+
+- Screen control types through the clipboard. If the person copies something meanwhile, it lands in Rhino's command line (an "Unknown command" is the sign). Say so, and keep typed commands short.
+- A locked screen or an unknown full-screen window stops screen control. Do the cloud-side work, then wait for the person.
+- After a crash Rhino reopens an autosave as "Recovered model". Stages are idempotent, so rebuild from the spec instead of trusting the recovered state.
+- **Save the working document as its own project file before any render** (`save_project.py`: a new file, never over the person's). Stage checkpoints saved the run when Rhino closed mid-render, but reopening them cost a round trip.
+- Put the stage runner's results in a small floating window (Eto) so the person and the recording see every verdict. Click the command line before typing, because that window takes focus.

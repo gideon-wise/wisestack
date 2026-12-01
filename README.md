@@ -72,6 +72,13 @@ evidence ──► rules (spec) ──► stage plan ──► build stage ─�
 
 Every result also says what it does **not** test.
 
+## Orchestration and learning (v0.3)
+
+- **Blind verification.** `wise-orchestrator` checks every stage against the reference images, element by element, and writes the fixes, detail schedules and render briefs. Builders and asset scouts never learn it exists; the lead relays its fixes as plain revision requests (`playbooks/orchestration.md`). In the live run it caught what every numeric check had passed.
+- **Real assets.** The asset stage imports downloaded SketchUp models as blocks in place of the proxies, isolates the product from files that carry extras, recolours to the reference palette and re-runs the plan checks on real sizes.
+- **Learning.** `wise_lesson_add` logs every failure, fix, win and piece of the person's feedback as it happens; `wise_lessons_review` groups them by the part of WiseStack they would change, for the person to approve at handover (`learn-from-run`).
+- **Clearance** ignores overhead elements with `max_z0`, so palm fronds and pendants don't block a floor route.
+
 ## Generators, assets and renderers (v0.2)
 
 WiseStack now covers the steps around the model, where most hours were lost in real runs ([docs/FIELD_NOTES.md](docs/FIELD_NOTES.md)):
@@ -113,7 +120,7 @@ Then open a saved working copy of a Rhino file and run `/wise-mode`.
 
 ```bash
 pip install pyyaml numpy pillow
-python -m unittest tests/test_wise.py       # 36 tests
+python -m unittest tests/test_wise.py       # 37 tests
 python examples/run_demo.py                 # a full run on synthetic snapshots
 ```
 

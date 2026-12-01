@@ -37,3 +37,15 @@ The goal is the right object at the right size with a licence you can show the c
 - Pick the real-world size from the source (ambientCG lists it) and set mapping with `wise_uv_repeat`.
 - For D5 pick the **DirectX** normal map (`nor_dx`, `NormalDX`). For Rhino viewport or Blender pick OpenGL. Record which in the material name, for example `oak_floor_2k_DX`.
 - Textured materials get a **white** base colour, or D5 renders them black.
+
+## Importing what you downloaded (Rhino)
+
+Reference implementation: `examples/midjourney-interior/build/S6_assets.py`.
+- **Downloads land in the person's Downloads folder,** sometimes as `<uuid>.tmp` that never gets renamed. Check the size and the "SketchUp Model" header, then copy under a readable name. Never move or delete the person's files.
+- **Files carry more than the product:** a table sold with 8 chairs and a rug, a sheet of chair variants 4 m wide. Explode to pieces, cluster them along the sheet's long axis, and keep the piece or cluster closest to the target size.
+- **Recolour on import,** before the block is made. Sort pieces by their original material name (fabric, wood, metal) and give each its finish from the reference. Downloaded colours (a red velvet chair, grey stone, white fronts) break a palette.
+- **One block per product,** inserted at every proxy's bottom centre and turned to the proxy's facing. SketchUp models face -Y by convention. Scale only soft or linear things (rugs, curtains, pendants) to fit, and scale in the model's own axes before rotating.
+- **Hide the proxies, never delete them.** They are the layout reference and the way back.
+- **Real products change the plan.** A 3.4 m corner sofa against a 2.5 m proxy, a 0.99 m barrel chair. Run the clearance and clash checks again on the real models, and either size the proxies from the chosen products or choose products to the proxy sizes.
+- **Decor:** place it from a table of points, resting on the top of the large flat pieces below it (not on the overall height, or a leftover plant lifts everything).
+- **3D Warehouse search:** `https://3dwarehouse.sketchup.com/dynamicsearch?order=relevance&direction=desc&q=<terms>` works. Results can need a scroll before they appear. Search through the site UI, never its API.

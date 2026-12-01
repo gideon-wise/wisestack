@@ -20,6 +20,7 @@ Bundled skills live at `../<name>/SKILL.md` next to this file. Playbooks live in
 - **Image-to-3D meshes are references.** They go on `WISE::REF` layers and are never the deliverable (`mesh-is-a-reference`).
 - **Numbers before pictures.** Use numeric checks for every stage. Captures and vision review only at gates.
 - **Say what it can't do.** Every report ends with the limits (`what-it-cant-do`).
+- **Learn as you go.** Log every failure, fix, win and piece of feedback with `wise_lesson_add` the moment it happens (`learn-from-run`).
 
 ## Routing
 
@@ -33,6 +34,7 @@ Bundled skills live at `../<name>/SKILL.md` next to this file. Playbooks live in
 | Stopping, or picking up a run | `playbooks/pause-and-pickup.md` |
 | Export for render or BIM | `playbooks/handover.md` |
 | Midjourney interior or exterior image to a Rhino model, then a D5 or Midjourney look | `playbooks/interior-from-midjourney.md` |
+| Any run with reference images and more than one stage: blind verification | `playbooks/orchestration.md` |
 
 Copy the playbook's steps into the todo list first. A step you skip stays listed as `skip: <reason>`.
 
@@ -56,6 +58,7 @@ Copy the playbook's steps into the todo list first. A step you skip stays listed
 | `midjourney-workflow` | Midjourney images in as evidence, and the final look out by geometry-first retexture |
 | `higgsfield-workflow` | Extra angles, image-to-3D proxies, upscales and walkthroughs, priced first |
 | `determinism` | What is fixed, seeded or free in a run |
+| `learn-from-run` | Logging lessons as they happen and folding them into WiseStack at handover |
 
 ## Principles (read the leaf before you cite it)
 
@@ -77,6 +80,7 @@ Cite a principle only after reading its file this session, and name the decision
 - **wise-checker** verifies. It did not build the stage, it cannot change geometry, and its verdict is the one that counts.
 - **wise-critic** reviews captures at gates as an architect would, worst problem first.
 - **wise-asset-scout** finds, scores and downloads matching furniture and decor with a manifest (`asset-hunt`).
+- **wise-orchestrator** verifies every stage against the reference images and writes fixes, detail schedules and render briefs. Builders and scouts never learn it exists: relay its fixes as plain `Revision request` messages (`playbooks/orchestration.md`).
 - Every kickoff starts: "Read <absolute path>/skills/wise-mode/worker.md before anything else."
 - You own every subagent's output. Read the stage result yourself before moving on.
 
