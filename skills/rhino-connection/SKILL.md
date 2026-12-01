@@ -41,3 +41,4 @@ Field-tested on Windows 11, Rhino 8.18, with a local loopback bridge (RhinoAIBri
 - After a crash Rhino reopens an autosave as "Recovered model". Stages are idempotent, so rebuild from the spec instead of trusting the recovered state.
 - **Save the working document as its own project file before any render** (`save_project.py`: a new file, never over the person's). Stage checkpoints saved the run when Rhino closed mid-render, but reopening them cost a round trip.
 - Put the stage runner's results in a small floating window (Eto) so the person and the recording see every verdict. Click the command line before typing, because that window takes focus.
+- **Chain long work into one script.** Stages plus save in one (`run_rest.py`), captures and renders to files in another (`render_all.py`). One typed command then survives a screen lock, and progress is read from the stage report files, not the screen.

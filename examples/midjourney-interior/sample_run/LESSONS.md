@@ -1,6 +1,6 @@
 # Lessons to fold into WiseStack
 
-41 lessons from 1 run(s), grouped by the part they would change.
+42 lessons from 1 run(s), grouped by the part they would change.
 
 ## playbook:orchestration  (7 lessons, 2 from the person)
 - [feedback, rev2 review] Use an orchestrator that verifies every stage against the reference images; workers must never know a verifier exists.
@@ -19,6 +19,14 @@
 - [feedback, rev1 review] Space considerably smaller and tighter than the reference and hard to navigate; camera angle and glazing right.
 - [gap, rev3a plan] Verifier: the reference room is about 7.5 m wide at the glass. The 11 m width is spent on wide curtain stacks and empty strips, so the frame reads less like E1. Generosity may belong in furniture spacing, not the envelope. Decision for Gideon.
 
+## runner  (6 lessons)
+- [failure, rev1] A topmost result window stole keyboard focus; typed commands vanished until the command line was clicked.
+- [failure, rev2 S2] Change budget compared with a stale snapshot after an earlier stage was rebuilt.
+- [gap, rev3c render] Save the working document as a project file before any render: checkpoints saved the run, but reopening them by hand cost a round trip with the person.
+- [fix, rev8 S3] Rebuilding S3 left the S6 asset instances in place, so S3 checks counted 16 chairs. Upstream rebuilds must clear dependent stages (DEPENDENTS in the runner).
+- [fix, rev9] Typing a path into Rhino's script prompt with screen control kept colliding with the Windows lock screen and Rhino's busy state. One script that chains several stages (run_rest.py) needs one typed command instead of four.
+- [fix, rev9 render] The screen locked within a minute of idle, between typing a command and the render. Rendering now lives in one script (render_all.py: camera capture, plan, hero and dining renders saved to files) so a single typed command finishes even if the screen locks.
+
 ## skill:d5-workflow  (6 lessons)
 - [failure, rev3c render] First Rhino Render (Cycles, 50 samples, 13 s) with emissive 0.08 m downlights only was far too dark: small emissive discs do not light a room. Evidence: renders/hero_v1.png
 - [gap, rev3e S5] Lights inside closed opaque solids (globe lamp) and area lights half inside the ceiling slab are blocked in a ray tracer. Check light placement against geometry before rendering.
@@ -34,13 +42,6 @@
 - [failure, rev8] Pasting a command into Rhino runs it; an extra Return repeats the last command and leaves a pending prompt.
 - [gap, rev9] Snapshots and checks of a fully detailed room (300 boards, 180 joinery pieces, 41 decor blocks) take minutes in Rhino. Expect Rhino to show Not responding while a stage runs; wait on the stage report file, not the screen.
 - [gap, rev9] The screen locked during long waits and blocked screen control twice. Ask the person to keep the screen unlocked during a recorded run.
-
-## runner  (5 lessons)
-- [failure, rev1] A topmost result window stole keyboard focus; typed commands vanished until the command line was clicked.
-- [failure, rev2 S2] Change budget compared with a stale snapshot after an earlier stage was rebuilt.
-- [gap, rev3c render] Save the working document as a project file before any render: checkpoints saved the run, but reopening them by hand cost a round trip with the person.
-- [fix, rev8 S3] Rebuilding S3 left the S6 asset instances in place, so S3 checks counted 16 chairs. Upstream rebuilds must clear dependent stages (DEPENDENTS in the runner).
-- [fix, rev9] Typing a path into Rhino's script prompt with screen control kept colliding with the Windows lock screen and Rhino's busy state. One script that chains several stages (run_rest.py) needs one typed command instead of four.
 
 ## agent:wise-asset-scout  (3 lessons)
 - [gap, rev2 assets] 3D Warehouse: multi-name search found real products (Minotti Andersen at near-exact size). Downloads from the built-in browser landed where no agent could see them.

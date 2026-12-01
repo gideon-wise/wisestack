@@ -1,0 +1,1244 @@
+[
+ {
+  "item": "01_sofa",
+  "source_folder": "01_sofa",
+  "proxies": [
+   "sofa_L"
+  ],
+  "file": "MD800-2SL-CHR-OPA.skp",
+  "model_size_m": [
+   3.278,
+   1.956,
+   0.853
+  ],
+  "finish": {
+   "upholstery": 26,
+   "frame": 11
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "sofa_L"
+  ],
+  "proxy_size_m": [
+   3.3,
+   1.9,
+   0.8
+  ]
+ },
+ {
+  "item": "02_coffee_table",
+  "source_folder": "02_coffee_table",
+  "proxies": [
+   "coffee_table"
+  ],
+  "file": "Table+basse_Giratreestore.skp",
+  "model_size_m": [
+   1.1,
+   1.1,
+   0.4
+  ],
+  "finish": {
+   "deleted_tall": 5,
+   "all": 3
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "coffee_table"
+  ],
+  "proxy_size_m": [
+   1.1,
+   1.1,
+   0.38
+  ]
+ },
+ {
+  "item": "03_barrel_chair",
+  "source_folder": "03_barrel_chair",
+  "proxies": [
+   "barrel_chair_1",
+   "barrel_chair_0"
+  ],
+  "file": "Chantal_Tub_Chair.skp",
+  "model_size_m": [
+   0.775,
+   0.787,
+   0.714
+  ],
+  "finish": {
+   "upholstery": 11,
+   "frame": 1
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "barrel_chair_1",
+   "barrel_chair_0"
+  ],
+  "proxy_size_m": [
+   0.8,
+   0.8,
+   0.75
+  ]
+ },
+ {
+  "item": "04_lounge_armchair",
+  "source_folder": "04_lounge_armchair",
+  "proxies": [
+   "lounge_chair_1",
+   "lounge_chair_0"
+  ],
+  "file": "Poltrona_Funny+(1).skp",
+  "model_size_m": [
+   0.857,
+   0.776,
+   0.734
+  ],
+  "finish": {
+   "upholstery": 3,
+   "frame": 1
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "lounge_chair_1",
+   "lounge_chair_0"
+  ],
+  "proxy_size_m": [
+   0.75,
+   0.75,
+   0.75
+  ]
+ },
+ {
+  "item": "05_side_table",
+  "source_folder": "05_side_table",
+  "proxies": [
+   "side_table",
+   "drum_side_table_2",
+   "drum_side_table"
+  ],
+  "file": "Drum-Side-Table-Burl-Wood-Q30801-00.skp",
+  "model_size_m": [
+   0.406,
+   0.406,
+   0.521
+  ],
+  "finish": {
+   "all": 1
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "side_table",
+   "drum_side_table_2",
+   "drum_side_table"
+  ],
+  "proxy_size_m": [
+   0.4,
+   0.4,
+   0.5
+  ]
+ },
+ {
+  "item": "06_dining_table",
+  "source_folder": "06_dining_table",
+  "proxies": [
+   "dining_table"
+  ],
+  "file": "TAVOLO+CONCORDE+CON+SEDIE.skp",
+  "model_size_m": [
+   2.8,
+   1.094,
+   0.736
+  ],
+  "finish": {
+   "top": 1,
+   "base": 1
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "dining_table"
+  ],
+  "proxy_size_m": [
+   1.0,
+   2.6,
+   0.75
+  ]
+ },
+ {
+  "item": "07_dining_chair",
+  "source_folder": "07_dining_chair",
+  "proxies": [
+   "chair_R3",
+   "chair_R2",
+   "chair_R1",
+   "chair_R0",
+   "chair_L3",
+   "chair_L2",
+   "chair_L1",
+   "chair_L0"
+  ],
+  "file": "ASTON_DINING_CHAIR.skp",
+  "model_size_m": [
+   0.588,
+   0.682,
+   0.9
+  ],
+  "finish": {
+   "upholstery": 2,
+   "frame": 1
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "chair_R3",
+   "chair_R2",
+   "chair_R1",
+   "chair_R0",
+   "chair_L3",
+   "chair_L2",
+   "chair_L1",
+   "chair_L0"
+  ],
+  "proxy_size_m": [
+   0.5,
+   0.5,
+   0.9
+  ]
+ },
+ {
+  "item": "08_linear_pendant",
+  "source_folder": "08_linear_pendant",
+  "proxies": [
+   "pendant"
+  ],
+  "file": "BRASS+LINEAR+1600MM.skp",
+  "model_size_m": [
+   1.601,
+   0.02,
+   0.026
+  ],
+  "finish": {
+   "deleted_above_bar": 8,
+   "body": 5,
+   "diffuser": 3
+  },
+  "status": "placed",
+  "mode": "bar",
+  "replaced": [
+   "pendant"
+  ],
+  "proxy_size_m": [
+   0.06,
+   1.8,
+   0.05
+  ]
+ },
+ {
+  "item": "09_globe_lamp",
+  "source_folder": "09_globe_lamp",
+  "proxies": [
+   "globe_lamp",
+   "globe_lamp_base"
+  ],
+  "file": "MendozaTable.skp",
+  "model_size_m": [
+   0.426,
+   0.426,
+   0.434
+  ],
+  "finish": {
+   "body": 1,
+   "diffuser": 1
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "globe_lamp"
+  ],
+  "proxy_size_m": [
+   0.4,
+   0.4,
+   0.45
+  ]
+ },
+ {
+  "item": "10_planter_palm",
+  "source_folder": "10_planter_palm",
+  "proxies": [
+   "palm_frond_11_2",
+   "palm_frond_11_1",
+   "palm_frond_11_0",
+   "palm_frond_10_2",
+   "palm_frond_10_1",
+   "palm_frond_10_0",
+   "palm_frond_09_2",
+   "palm_frond_09_1",
+   "palm_frond_09_0",
+   "palm_frond_08_2",
+   "palm_frond_08_1",
+   "palm_frond_08_0",
+   "palm_frond_07_2",
+   "palm_frond_07_1",
+   "palm_frond_07_0",
+   "palm_frond_06_2",
+   "palm_frond_06_1",
+   "palm_frond_06_0",
+   "palm_frond_05_2",
+   "palm_frond_05_1",
+   "palm_frond_05_0",
+   "palm_frond_04_2",
+   "palm_frond_04_1",
+   "palm_frond_04_0",
+   "palm_frond_03_2",
+   "palm_frond_03_1",
+   "palm_frond_03_0",
+   "palm_frond_02_2",
+   "palm_frond_02_1",
+   "palm_frond_02_0",
+   "palm_frond_01_2",
+   "palm_frond_01_1",
+   "palm_frond_01_0",
+   "palm_frond_00_2",
+   "palm_frond_00_1",
+   "palm_frond_00_0",
+   "palm_hub",
+   "palm_stem_2",
+   "palm_stem_1",
+   "palm_stem_0",
+   "palm_pot"
+  ],
+  "file": "Indoor+Palm+BND.skp",
+  "model_size_m": [
+   1.341,
+   1.159,
+   2.342
+  ],
+  "finish": {},
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "palm_frond_11_2"
+  ],
+  "proxy_size_m": [
+   1.721,
+   1.718,
+   2.325
+  ]
+ },
+ {
+  "item": "11_rug",
+  "source_folder": "11_rug",
+  "proxies": [
+   "rug"
+  ],
+  "file": "Rug-Jute+w+Border+9.5x14_01.skp",
+  "model_size_m": [
+   2.896,
+   4.267,
+   0.013
+  ],
+  "finish": {
+   "all": 1
+  },
+  "status": "placed",
+  "mode": "fit",
+  "replaced": [
+   "rug"
+  ],
+  "proxy_size_m": [
+   4.65,
+   3.95,
+   0.01
+  ]
+ },
+ {
+  "item": "12_sideboard_console",
+  "source_folder": "12_sideboard_console",
+  "proxies": [
+   "sideboard_R"
+  ],
+  "file": "MD718-WAL.skp",
+  "model_size_m": [
+   2.21,
+   0.508,
+   0.838
+  ],
+  "finish": {
+   "all": 27
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "sideboard_R"
+  ],
+  "proxy_size_m": [
+   0.45,
+   3.0,
+   0.8
+  ]
+ },
+ {
+  "item": "16_console_open",
+  "source_folder": "16_console_open",
+  "proxies": [
+   "console"
+  ],
+  "file": "Component.skp",
+  "model_size_m": [
+   2.0,
+   0.479,
+   0.65
+  ],
+  "finish": {
+   "all": 26
+  },
+  "status": "placed",
+  "mode": "real",
+  "replaced": [
+   "console"
+  ],
+  "proxy_size_m": [
+   2.2,
+   0.45,
+   0.55
+  ]
+ },
+ {
+  "item": "17_cushions",
+  "mode": "place",
+  "file": "Set+de+cojines+03.skp",
+  "model_size_m": [
+   0.488,
+   0.257,
+   0.469
+  ],
+  "status": "placed",
+  "placed": [
+   {
+    "name": "cushion_sofa_0",
+    "at": [
+     0.3,
+     7.0,
+     0.45
+    ],
+    "z_from": "given",
+    "scale": 0.751,
+    "colour": "chocolate"
+   },
+   {
+    "name": "cushion_sofa_1",
+    "at": [
+     0.7166666666666667,
+     7.0,
+     0.45
+    ],
+    "z_from": "given",
+    "scale": 0.751,
+    "colour": "taupe"
+   },
+   {
+    "name": "cushion_sofa_2",
+    "at": [
+     1.1333333333333333,
+     7.0,
+     0.45
+    ],
+    "z_from": "given",
+    "scale": 0.751,
+    "colour": "sage"
+   },
+   {
+    "name": "cushion_sofa_3",
+    "at": [
+     1.55,
+     7.0,
+     0.45
+    ],
+    "z_from": "given",
+    "scale": 0.751,
+    "colour": "taupe"
+   },
+   {
+    "name": "cushion_sofa_4",
+    "at": [
+     1.9666666666666668,
+     7.0,
+     0.45
+    ],
+    "z_from": "given",
+    "scale": 0.751,
+    "colour": "chocolate"
+   },
+   {
+    "name": "cushion_sofa_5",
+    "at": [
+     2.3833333333333333,
+     7.0,
+     0.45
+    ],
+    "z_from": "given",
+    "scale": 0.751,
+    "colour": "sage"
+   },
+   {
+    "name": "cushion_sofa_6",
+    "at": [
+     2.8,
+     7.0,
+     0.45
+    ],
+    "z_from": "given",
+    "scale": 0.751,
+    "colour": "taupe"
+   },
+   {
+    "name": "cushion_lounge_0",
+    "at": [
+     3.225,
+     8.55,
+     0.45
+    ],
+    "z_from": "given",
+    "scale": 1.0,
+    "colour": "taupe"
+   },
+   {
+    "name": "cushion_lounge_1",
+    "at": [
+     4.465,
+     8.55,
+     0.45
+    ],
+    "z_from": "given",
+    "scale": 1.0,
+    "colour": "taupe"
+   }
+  ]
+ },
+ {
+  "item": "18_book_stacks",
+  "mode": "place",
+  "file": "Book+stack.skp",
+  "model_size_m": [
+   0.236,
+   0.217,
+   0.11
+  ],
+  "status": "placed",
+  "placed": [
+   {
+    "name": "books_coffee",
+    "at": [
+     4.3,
+     6.85,
+     0.4
+    ],
+    "z_from": "asset surface",
+    "scale": 1.0,
+    "colour": null
+   },
+   {
+    "name": "books_console_top_0",
+    "at": [
+     0.9,
+     4.68,
+     0.65
+    ],
+    "z_from": "asset surface",
+    "scale": 1.0,
+    "colour": null
+   },
+   {
+    "name": "books_console_top_1",
+    "at": [
+     2.3,
+     4.64,
+     0.65
+    ],
+    "z_from": "asset surface",
+    "scale": 1.0,
+    "colour": null
+   },
+   {
+    "name": "books_console_low_0",
+    "at": [
+     1.05,
+     4.66,
+     0.085
+    ],
+    "z_from": "lower shelf of 16_console_open",
+    "scale": 1.0,
+    "colour": null
+   },
+   {
+    "name": "books_console_low_1",
+    "at": [
+     1.45,
+     4.66,
+     0.085
+    ],
+    "z_from": "lower shelf of 16_console_open",
+    "scale": 1.0,
+    "colour": null
+   }
+  ]
+ },
+ {
+  "item": "28_bowl",
+  "mode": "place",
+  "file": null,
+  "model_size_m": null,
+  "status": "skipped: no .skp in folder"
+ },
+ {
+  "item": "29_pebble",
+  "mode": "place",
+  "file": null,
+  "model_size_m": null,
+  "status": "skipped: no .skp in folder"
+ },
+ {
+  "item": "22_coffee_table_decor",
+  "mode": "place",
+  "file": "cactus.skp",
+  "model_size_m": [
+   0.267,
+   0.272,
+   0.493
+  ],
+  "status": "placed",
+  "placed": [
+   {
+    "name": "cactus",
+    "at": [
+     3.85,
+     7.1,
+     0.4
+    ],
+    "z_from": "asset surface",
+    "scale": 0.243,
+    "colour": null
+   }
+  ]
+ },
+ {
+  "item": "30_wood_vessels",
+  "mode": "place",
+  "file": null,
+  "model_size_m": null,
+  "status": "skipped: no .skp in folder"
+ },
+ {
+  "item": "31_tray",
+  "mode": "place",
+  "file": null,
+  "model_size_m": null,
+  "status": "skipped: no .skp in folder"
+ },
+ {
+  "item": "21_lotus",
+  "mode": "place",
+  "file": "KNASTRIGT2.skp",
+  "model_size_m": [
+   0.087,
+   0.087,
+   0.023
+  ],
+  "status": "placed",
+  "placed": [
+   {
+    "name": "lotus",
+    "at": [
+     0.9,
+     4.68,
+     0.76
+    ],
+    "z_from": "asset surface",
+    "scale": 3.448,
+    "colour": null
+   }
+  ]
+ },
+ {
+  "item": "23_centrepiece",
+  "mode": "place",
+  "file": "Glass+Vase+with+Branches.skp",
+  "model_size_m": [
+   0.392,
+   0.44,
+   1.009
+  ],
+  "status": "placed",
+  "placed": [
+   {
+    "name": "centrepiece",
+    "at": [
+     7.95,
+     6.4,
+     0.736
+    ],
+    "z_from": "asset surface",
+    "scale": 1.0,
+    "colour": null
+   }
+  ]
+ },
+ {
+  "item": "24_art_left",
+  "mode": "art",
+  "status": "placed",
+  "file": "Floating_Framed_Abstract_Artwork.skp",
+  "model_size_m": [
+   1.889,
+   0.099,
+   1.703
+  ],
+  "scale": 0.847,
+  "fitted_m": [
+   1.6,
+   1.442
+  ],
+  "face_x": 0.102,
+  "hidden_proxies": 5
+ },
+ {
+  "item": "25_art_right",
+  "mode": "art",
+  "status": "placed",
+  "file": "Vertical_lines_with_gold_Fabiana_Silveira.skp",
+  "model_size_m": [
+   1.273,
+   0.045,
+   2.271
+  ],
+  "scale": 0.705,
+  "fitted_m": [
+   0.897,
+   1.6
+  ],
+  "face_x": 10.95,
+  "hidden_proxies": 5
+ },
+ {
+  "item": "shelf_dressing",
+  "status": "placed",
+  "per_unit": {
+   "M05": 30,
+   "M07": 11
+  },
+  "per_folder": {
+   "19_book_rows": 10,
+   "20_vases_bronze": 6,
+   "26_glass_vases": 5,
+   "18_book_stacks": 8,
+   "27_sculptures": 12
+  },
+  "boards": [
+   {
+    "board": "M05 (0, 0)",
+    "z": 0.45,
+    "items": [
+     {
+      "folder": "19_book_rows",
+      "y": [
+       7.355,
+       7.498
+      ],
+      "x_c": 0.253,
+      "scale": 0.91
+     },
+     {
+      "folder": "20_vases_bronze",
+      "y": [
+       7.528,
+       7.724
+      ],
+      "x_c": 0.299,
+      "scale": 0.91
+     }
+    ]
+   },
+   {
+    "board": "M05 (0, 1)",
+    "z": 0.83,
+    "items": [
+     {
+      "folder": "26_glass_vases",
+      "y": [
+       7.355,
+       7.536
+      ],
+      "x_c": 0.243,
+      "scale": 0.33
+     },
+     {
+      "folder": "18_book_stacks",
+      "y": [
+       7.566,
+       7.724
+      ],
+      "x_c": 0.267,
+      "scale": 0.67
+     }
+    ]
+   },
+   {
+    "board": "M05 (0, 2)",
+    "z": 1.21,
+    "items": [
+     {
+      "folder": "19_book_rows",
+      "y": [
+       7.355,
+       7.627
+      ],
+      "x_c": 0.245,
+      "scale": 1.0
+     },
+     {
+      "folder": "27_sculptures",
+      "y": [
+       7.657,
+       7.724
+      ],
+      "x_c": 0.266,
+      "scale": 0.17
+     }
+    ]
+   },
+   {
+    "board": "M05 (0, 3)",
+    "z": 1.59,
+    "items": [
+     {
+      "folder": "26_glass_vases",
+      "y": [
+       7.404,
+       7.675
+      ],
+      "x_c": 0.195,
+      "scale": 0.49
+     }
+    ]
+   },
+   {
+    "board": "M05 (0, 4)",
+    "z": 1.97,
+    "items": [
+     {
+      "folder": "27_sculptures",
+      "y": [
+       7.359,
+       7.426
+      ],
+      "x_c": 0.266,
+      "scale": 0.17
+     },
+     {
+      "folder": "18_book_stacks",
+      "y": [
+       7.485,
+       7.721
+      ],
+      "x_c": 0.232,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M05 (0, 5)",
+    "z": 2.35,
+    "items": [
+     {
+      "folder": "27_sculptures",
+      "y": [
+       7.355,
+       7.458
+      ],
+      "x_c": 0.227,
+      "scale": 0.26
+     },
+     {
+      "folder": "19_book_rows",
+      "y": [
+       7.488,
+       7.724
+      ],
+      "x_c": 0.245,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M05 (1, 0)",
+    "z": 0.45,
+    "items": [
+     {
+      "folder": "27_sculptures",
+      "y": [
+       7.814,
+       7.881
+      ],
+      "x_c": 0.266,
+      "scale": 0.17
+     },
+     {
+      "folder": "18_book_stacks",
+      "y": [
+       7.95,
+       8.186
+      ],
+      "x_c": 0.232,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M05 (1, 1)",
+    "z": 0.83,
+    "items": [
+     {
+      "folder": "27_sculptures",
+      "y": [
+       7.966,
+       8.034
+      ],
+      "x_c": 0.266,
+      "scale": 0.17
+     }
+    ]
+   },
+   {
+    "board": "M05 (1, 2)",
+    "z": 1.21,
+    "items": [
+     {
+      "folder": "26_glass_vases",
+      "y": [
+       7.809,
+       8.032
+      ],
+      "x_c": 0.221,
+      "scale": 0.4
+     },
+     {
+      "folder": "19_book_rows",
+      "y": [
+       8.062,
+       8.191
+      ],
+      "x_c": 0.262,
+      "scale": 0.82
+     }
+    ]
+   },
+   {
+    "board": "M05 (1, 3)",
+    "z": 1.59,
+    "items": [
+     {
+      "folder": "18_book_stacks",
+      "y": [
+       7.809,
+       7.993
+      ],
+      "x_c": 0.255,
+      "scale": 0.78
+     },
+     {
+      "folder": "20_vases_bronze",
+      "y": [
+       8.023,
+       8.191
+      ],
+      "x_c": 0.305,
+      "scale": 0.78
+     }
+    ]
+   },
+   {
+    "board": "M05 (1, 4)",
+    "z": 1.97,
+    "items": [
+     {
+      "folder": "19_book_rows",
+      "y": [
+       7.809,
+       8.093
+      ],
+      "x_c": 0.245,
+      "scale": 1.0
+     },
+     {
+      "folder": "27_sculptures",
+      "y": [
+       8.123,
+       8.191
+      ],
+      "x_c": 0.266,
+      "scale": 0.17
+     }
+    ]
+   },
+   {
+    "board": "M05 (1, 5)",
+    "z": 2.35,
+    "items": [
+     {
+      "folder": "19_book_rows",
+      "y": [
+       7.857,
+       8.143
+      ],
+      "x_c": 0.245,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M05 (2, 0)",
+    "z": 0.45,
+    "items": [
+     {
+      "folder": "27_sculptures",
+      "y": [
+       8.276,
+       8.343
+      ],
+      "x_c": 0.266,
+      "scale": 0.17
+     },
+     {
+      "folder": "19_book_rows",
+      "y": [
+       8.373,
+       8.645
+      ],
+      "x_c": 0.245,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M05 (2, 1)",
+    "z": 0.83,
+    "items": [
+     {
+      "folder": "18_book_stacks",
+      "y": [
+       8.279,
+       8.515
+      ],
+      "x_c": 0.232,
+      "scale": 1.0
+     },
+     {
+      "folder": "27_sculptures",
+      "y": [
+       8.574,
+       8.641
+      ],
+      "x_c": 0.266,
+      "scale": 0.17
+     }
+    ]
+   },
+   {
+    "board": "M05 (2, 2)",
+    "z": 1.21,
+    "items": [
+     {
+      "folder": "20_vases_bronze",
+      "y": [
+       8.353,
+       8.568
+      ],
+      "x_c": 0.295,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M05 (2, 3)",
+    "z": 1.59,
+    "items": [
+     {
+      "folder": "27_sculptures",
+      "y": [
+       8.276,
+       8.343
+      ],
+      "x_c": 0.266,
+      "scale": 0.17
+     },
+     {
+      "folder": "19_book_rows",
+      "y": [
+       8.373,
+       8.645
+      ],
+      "x_c": 0.245,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M05 (2, 4)",
+    "z": 1.97,
+    "items": [
+     {
+      "folder": "18_book_stacks",
+      "y": [
+       8.276,
+       8.434
+      ],
+      "x_c": 0.267,
+      "scale": 0.67
+     },
+     {
+      "folder": "26_glass_vases",
+      "y": [
+       8.464,
+       8.645
+      ],
+      "x_c": 0.243,
+      "scale": 0.33
+     }
+    ]
+   },
+   {
+    "board": "M07 stone",
+    "z": 0.85,
+    "items": [
+     {
+      "folder": "18_book_stacks",
+      "y": [
+       7.179,
+       7.415
+      ],
+      "x_c": 10.768,
+      "scale": 1.0
+     },
+     {
+      "folder": "20_vases_bronze",
+      "y": [
+       8.436,
+       8.651
+      ],
+      "x_c": 10.705,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M07 0",
+    "z": 1.29,
+    "items": [
+     {
+      "folder": "19_book_rows",
+      "y": [
+       7.164,
+       7.45
+      ],
+      "x_c": 10.755,
+      "scale": 1.0
+     },
+     {
+      "folder": "20_vases_bronze",
+      "y": [
+       7.916,
+       8.131
+      ],
+      "x_c": 10.705,
+      "scale": 1.0
+     },
+     {
+      "folder": "27_sculptures",
+      "y": [
+       8.597,
+       8.666
+      ],
+      "x_c": 10.736,
+      "scale": 0.17
+     }
+    ]
+   },
+   {
+    "board": "M07 1",
+    "z": 1.69,
+    "items": [
+     {
+      "folder": "26_glass_vases",
+      "y": [
+       7.173,
+       7.445
+      ],
+      "x_c": 10.805,
+      "scale": 0.49
+     },
+     {
+      "folder": "18_book_stacks",
+      "y": [
+       8.421,
+       8.657
+      ],
+      "x_c": 10.768,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M07 2",
+    "z": 2.09,
+    "items": [
+     {
+      "folder": "27_sculptures",
+      "y": [
+       7.178,
+       7.248
+      ],
+      "x_c": 10.736,
+      "scale": 0.17
+     },
+     {
+      "folder": "27_sculptures",
+      "y": [
+       7.772,
+       7.842
+      ],
+      "x_c": 10.736,
+      "scale": 0.17
+     },
+     {
+      "folder": "19_book_rows",
+      "y": [
+       8.366,
+       8.652
+      ],
+      "x_c": 10.755,
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "board": "M07 3",
+    "z": 2.49,
+    "items": [
+     {
+      "folder": "20_vases_bronze",
+      "y": [
+       7.808,
+       8.023
+      ],
+      "x_c": 10.705,
+      "scale": 1.0
+     }
+    ]
+   }
+  ]
+ }
+]

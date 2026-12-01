@@ -1,6 +1,6 @@
 # What WiseStack learnt, and what changed because of it
 
-From the first build (v0.1) through a full live run in Rhino 8 on Windows: one Midjourney living-dining room taken to a scaled, camera-matched, furnished and rendered model over nine rounds, with the architect reviewing each round. 44 lessons were logged as they happened (`examples/midjourney-interior/sample_run/.wise/lessons.jsonl`, grouped in `LESSONS.md`). This page is the summary.
+From the first build (v0.1) through a full live run in Rhino 8 on Windows: one Midjourney living-dining room taken to a scaled, camera-matched, furnished and rendered model over nine rounds, with the architect reviewing each round. 45 lessons were logged as they happened (`examples/midjourney-interior/sample_run/.wise/lessons.jsonl`, grouped in `LESSONS.md`). This page is the summary.
 
 ## The short version
 
@@ -36,7 +36,7 @@ From the first build (v0.1) through a full live run in Rhino 8 on Windows: one M
 | Rhino connection | Pasted paths with spaces never ran. A result window stole focus | Launchers in a folder without spaces. Click the command line before typing | 0.2 |
 | Rhino connection | A new document had 0.01 m tolerance | The preflight `units` check catches it. It is fixed only on an empty untitled document | 0.2 |
 | Rhino connection | Rhino closed mid-render and the untitled document was lost | Stage checkpoints kept the work. Now the model is saved as its own project file before any render | 0.3 |
-| Rhino connection | The person's clipboard pasted into Rhino, the screen locked twice, and Rhino showed "Not responding" during heavy stages | Short typed commands, one script that chains stages, wait on the stage report file instead of the screen, and keep the screen unlocked for a recorded run | 0.3 |
+| Rhino connection | The person's clipboard pasted into Rhino, the screen locked three times, and Rhino showed "Not responding" during heavy stages | Short typed commands. One script chains the stages (`run_rest.py`) and one renders everything to files (`render_all.py`), so a single command finishes even if the screen locks. Wait on the stage report file, not the screen | 0.3 |
 | Determinism | Concept images vary, geometry must not | Fixed, seeded and free classes. Generated images are frozen with a sidecar before anything is built from them | 0.2 |
 | Learning | Lessons were getting lost between rounds | `wise_lesson_add` logs each one as it happens. `wise_lessons_review` groups them by the part they would change, and the person approves changes at handover | 0.3 |
 
