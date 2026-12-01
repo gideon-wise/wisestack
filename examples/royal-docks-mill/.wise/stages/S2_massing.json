@@ -1,0 +1,67 @@
+{
+  "stage": "S2_massing",
+  "goal": "One closed solid per volume, at the measured footprint and inferred height",
+  "verdict": "PASS",
+  "gate": true,
+  "results": [
+    {
+      "check": "envelope",
+      "status": "PASS",
+      "measured": {
+        "w": 48.2,
+        "d": 18.5,
+        "h": 35.9
+      },
+      "expected": {
+        "w": 48.2,
+        "d": 18.5,
+        "h": 35.9
+      },
+      "detail": "Axis-aligned bounding box of the selection.",
+      "not_tested": [
+        "Shape inside the box, only its extents.",
+        "Rotated footprints unless orient_free is set."
+      ]
+    },
+    {
+      "check": "closed_solids",
+      "status": "PASS",
+      "measured": "1/1 closed and valid",
+      "expected": "all closed, valid, no naked or non-manifold edges",
+      "detail": "Closed polysurfaces are required for volume, sections and BIM hand-off.",
+      "not_tested": [
+        "Self-intersections inside a closed solid.",
+        "Whether the solid is the right shape."
+      ]
+    },
+    {
+      "check": "tagged",
+      "status": "PASS",
+      "measured": "0 untagged",
+      "expected": "every object carries ['wise.stage', 'wise.role', 'wise.basis']",
+      "detail": "Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.",
+      "not_tested": [
+        "Whether the tag is true."
+      ]
+    },
+    {
+      "check": "layers",
+      "status": "PASS",
+      "measured": "0 off-standard",
+      "expected": "all on WISE::*",
+      "detail": "Office layer standard.",
+      "not_tested": [
+        "Whether objects are on the right layer, only that the layer follows the standard."
+      ]
+    }
+  ],
+  "not_tested": [
+    "Rotated footprints unless orient_free is set.",
+    "Self-intersections inside a closed solid.",
+    "Shape inside the box, only its extents.",
+    "Whether objects are on the right layer, only that the layer follows the standard.",
+    "Whether the solid is the right shape.",
+    "Whether the tag is true."
+  ],
+  "objects": 1
+}

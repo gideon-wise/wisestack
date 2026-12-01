@@ -1,0 +1,171 @@
+project: Reuse London 01, Royal Docks mill
+workflow: image-to-model
+goal: A Rhino NURBS model of the existing mill, at real scale, ready to test an adaptive
+  reuse scheme.
+units: Meters
+evidence:
+- id: E1
+  kind: photo
+  file: refs/front.jpg
+  note: street photo, south elevation, eye level
+- id: E2
+  kind: photo
+  file: refs/oblique.jpg
+  note: south-east corner
+- id: E3
+  kind: map
+  file: refs/osm_footprint.json
+  note: OpenStreetMap footprint
+scale:
+  references:
+  - name: footprint long side
+    model_length: 1.0
+    real_length: 48.2
+    note: OSM footprint, E3
+  - name: brick courses on plinth
+    model_length: 1.0
+    known: uk_brick_course
+    count: 40
+    note: E1, 40 courses to first floor
+parameters:
+  footprint_w:
+    value: 48.2
+    unit: m
+    basis: measured
+    from: E3 OSM footprint
+  footprint_d:
+    value: 18.5
+    unit: m
+    basis: measured
+    from: E3 OSM footprint
+  storeys:
+    value: 10
+    basis: inferred
+    range:
+    - 9
+    - 11
+    from: E1 window rows
+    note: top row partly hidden
+  floor_to_floor:
+    value: 3.4
+    unit: m
+    basis: inferred
+    range:
+    - 3.0
+    - 3.8
+    from: E1 window pitch, scaled
+  ground_floor:
+    value: 4.2
+    unit: m
+    basis: assumed
+    range:
+    - 3.6
+    - 5.0
+    note: industrial ground floor
+  parapet:
+    value: 1.1
+    unit: m
+    basis: assumed
+    range:
+    - 0.9
+    - 1.5
+  roof_plant:
+    value: 0.0
+    unit: m
+    basis: assumed
+    range:
+    - 0.0
+    - 3.0
+    note: left out until the roof is surveyed
+stages:
+- id: S0_preflight
+  goal: Document units, tolerance and layer tree are right before modelling
+  checks:
+  - units:
+      max_tolerance: 0.001
+- id: S1_rules
+  goal: Every value has a basis and a range; unknowns decided or accepted
+  checks:
+  - parameters:
+      unknowns_block: true
+- id: S2_massing
+  goal: One closed solid per volume, at the measured footprint and inferred height
+  checks:
+  - envelope:
+      where:
+        stage: S2_massing
+      w: $footprint_w
+      d: $footprint_d
+      h: =ground_floor + (storeys - 1) * floor_to_floor + parapet
+      tol: 0.25
+      orient_free: true
+  - closed_solids:
+      where:
+        stage: S2_massing
+  - tagged:
+      where:
+        stage: S2_massing
+  - layers:
+      where:
+        stage: S2_massing
+      pattern: WISE::*
+- id: S3_floors
+  goal: Slabs at every level, nothing floating
+  checks:
+  - levels:
+      where:
+        role: slab
+      count: $storeys
+      first: 0.0
+      first_gap: $ground_floor
+      spacing: $floor_to_floor
+      tol: 0.05
+  - supported:
+      where:
+        stage: S3_floors
+      tol: 0.02
+  - tagged:
+      where:
+        stage: S3_floors
+- id: S4_openings
+  goal: Openings cut in rows that match the photo, NURBS only
+  checks:
+  - count:
+      where:
+        role: opening
+      min: 60
+  - closed_solids:
+      where:
+        stage:
+        - S2_massing
+        - S4_openings
+  - nurbs_only: {}
+  - change_budget:
+      allowed_layers:
+      - WISE::S4*
+      - WISE::S2*
+- id: S5_compare
+  goal: The model seen from the photo's camera matches the photo's outline
+  checks:
+  - silhouette:
+      reference: refs/front_mask.png
+      capture: .wise/captures/S5_front.png
+      min_iou: 0.85
+      min_edge_f1: 0.55
+- id: S6_handover
+  goal: Clean, tagged and ready for design work and rendering
+  checks:
+  - tagged: {}
+  - layers:
+      pattern: WISE::*
+  - nurbs_only: {}
+  - render_ready:
+      max_mesh_faces: 300000
+gates:
+- S1_rules
+- S2_massing
+- S5_compare
+limits:
+- It is a study model, not a measured survey. Nobody has checked it with a tape.
+- The rear and the roof are not visible in the evidence, so they follow the footprint
+  and stated assumptions.

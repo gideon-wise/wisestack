@@ -1,0 +1,370 @@
+[
+  {
+    "stage": "S0_preflight",
+    "goal": "Document units, tolerance and layer tree are right before modelling",
+    "verdict": "PASS",
+    "gate": false,
+    "results": [
+      {
+        "check": "units",
+        "status": "PASS",
+        "measured": {
+          "units": "Meters",
+          "tolerance": 0.001
+        },
+        "expected": {
+          "units": "Meters",
+          "max_tolerance": 0.001
+        },
+        "detail": "Document units and tolerance must match the spec before any geometry is trusted.",
+        "not_tested": [
+          "Whether numbers typed into scripts used the same units."
+        ]
+      }
+    ],
+    "not_tested": [
+      "Whether numbers typed into scripts used the same units."
+    ],
+    "objects": 0
+  },
+  {
+    "stage": "S1_rules",
+    "goal": "Every value has a basis and a range; unknowns decided or accepted",
+    "verdict": "PASS",
+    "gate": true,
+    "results": [
+      {
+        "check": "parameters",
+        "status": "PASS",
+        "measured": {
+          "unknown": [],
+          "out_of_range": []
+        },
+        "expected": "no unknowns at this gate, every value in range",
+        "detail": "Unknowns block the gate until a person decides them or accepts an assumption with a range.",
+        "not_tested": [
+          "Whether the measured values were measured correctly."
+        ]
+      }
+    ],
+    "not_tested": [
+      "Whether the measured values were measured correctly."
+    ],
+    "objects": 0
+  },
+  {
+    "stage": "S2_massing",
+    "goal": "One closed solid per volume, at the measured footprint and inferred height",
+    "verdict": "PASS",
+    "gate": true,
+    "results": [
+      {
+        "check": "envelope",
+        "status": "PASS",
+        "measured": {
+          "w": 48.2,
+          "d": 18.5,
+          "h": 35.9
+        },
+        "expected": {
+          "w": 48.2,
+          "d": 18.5,
+          "h": 35.9
+        },
+        "detail": "Axis-aligned bounding box of the selection.",
+        "not_tested": [
+          "Shape inside the box, only its extents.",
+          "Rotated footprints unless orient_free is set."
+        ]
+      },
+      {
+        "check": "closed_solids",
+        "status": "PASS",
+        "measured": "1/1 closed and valid",
+        "expected": "all closed, valid, no naked or non-manifold edges",
+        "detail": "Closed polysurfaces are required for volume, sections and BIM hand-off.",
+        "not_tested": [
+          "Self-intersections inside a closed solid.",
+          "Whether the solid is the right shape."
+        ]
+      },
+      {
+        "check": "tagged",
+        "status": "PASS",
+        "measured": "0 untagged",
+        "expected": "every object carries ['wise.stage', 'wise.role', 'wise.basis']",
+        "detail": "Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.",
+        "not_tested": [
+          "Whether the tag is true."
+        ]
+      },
+      {
+        "check": "layers",
+        "status": "PASS",
+        "measured": "0 off-standard",
+        "expected": "all on WISE::*",
+        "detail": "Office layer standard.",
+        "not_tested": [
+          "Whether objects are on the right layer, only that the layer follows the standard."
+        ]
+      }
+    ],
+    "not_tested": [
+      "Rotated footprints unless orient_free is set.",
+      "Self-intersections inside a closed solid.",
+      "Shape inside the box, only its extents.",
+      "Whether objects are on the right layer, only that the layer follows the standard.",
+      "Whether the solid is the right shape.",
+      "Whether the tag is true."
+    ],
+    "objects": 1
+  },
+  {
+    "stage": "S3_floors",
+    "goal": "Slabs at every level, nothing floating",
+    "verdict": "PASS",
+    "gate": false,
+    "results": [
+      {
+        "check": "levels",
+        "status": "PASS",
+        "measured": {
+          "levels": [
+            0.0,
+            4.2,
+            7.6,
+            11.0,
+            14.4,
+            17.8,
+            21.2,
+            24.6,
+            28.0,
+            31.4
+          ],
+          "gaps": [
+            4.2,
+            3.4,
+            3.4,
+            3.4,
+            3.4,
+            3.4,
+            3.4,
+            3.4,
+            3.4
+          ]
+        },
+        "expected": {
+          "count": 10,
+          "spacing": 3.4,
+          "first": 0.0,
+          "first_gap": 4.2
+        },
+        "detail": "Levels match.",
+        "not_tested": [
+          "Slab thickness and soffit levels.",
+          "Whether a slab covers the whole floor plate."
+        ]
+      },
+      {
+        "check": "supported",
+        "status": "PASS",
+        "measured": "0 unsupported",
+        "expected": "0 unsupported",
+        "detail": "Bounding-box test: each base must touch the ground or rest on a support below.",
+        "not_tested": [
+          "Structural adequacy.",
+          "Support for objects whose box overlaps but whose surfaces do not touch."
+        ]
+      },
+      {
+        "check": "tagged",
+        "status": "PASS",
+        "measured": "0 untagged",
+        "expected": "every object carries ['wise.stage', 'wise.role', 'wise.basis']",
+        "detail": "Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.",
+        "not_tested": [
+          "Whether the tag is true."
+        ]
+      }
+    ],
+    "not_tested": [
+      "Slab thickness and soffit levels.",
+      "Structural adequacy.",
+      "Support for objects whose box overlaps but whose surfaces do not touch.",
+      "Whether a slab covers the whole floor plate.",
+      "Whether the tag is true."
+    ],
+    "objects": 11
+  },
+  {
+    "stage": "S4_openings",
+    "goal": "Openings cut in rows that match the photo, NURBS only",
+    "verdict": "PASS",
+    "gate": false,
+    "results": [
+      {
+        "check": "count",
+        "status": "PASS",
+        "measured": 80,
+        "expected": {
+          "min": 60
+        },
+        "detail": "Objects matching {'role': 'opening'}.",
+        "not_tested": [
+          "Whether each object is the right one, only how many."
+        ]
+      },
+      {
+        "check": "closed_solids",
+        "status": "PASS",
+        "measured": "81/81 closed and valid",
+        "expected": "all closed, valid, no naked or non-manifold edges",
+        "detail": "Closed polysurfaces are required for volume, sections and BIM hand-off.",
+        "not_tested": [
+          "Self-intersections inside a closed solid.",
+          "Whether the solid is the right shape."
+        ]
+      },
+      {
+        "check": "nurbs_only",
+        "status": "PASS",
+        "measured": "0 meshes outside reference layers",
+        "expected": "meshes only on ['WISE::REF*', '*::REF*']",
+        "detail": "AI-generated meshes are references, not deliverables. Rebuild them as NURBS.",
+        "not_tested": [
+          "Quality of the NURBS surfaces themselves."
+        ]
+      },
+      {
+        "check": "change_budget",
+        "status": "PASS",
+        "measured": {
+          "added": 80,
+          "removed": 0,
+          "modified": 0,
+          "layers": [
+            "WISE::S4_openings"
+          ]
+        },
+        "expected": {
+          "allowed_layers": [
+            "WISE::S4*",
+            "WISE::S2*"
+          ],
+          "max_changes": null
+        },
+        "detail": "Changes stayed inside the budget.",
+        "not_tested": [
+          "Changes to document settings, views and materials."
+        ]
+      }
+    ],
+    "not_tested": [
+      "Changes to document settings, views and materials.",
+      "Quality of the NURBS surfaces themselves.",
+      "Self-intersections inside a closed solid.",
+      "Whether each object is the right one, only how many.",
+      "Whether the solid is the right shape."
+    ],
+    "objects": 91
+  },
+  {
+    "stage": "S5_compare",
+    "goal": "The model seen from the photo's camera matches the photo's outline",
+    "verdict": "PASS",
+    "gate": true,
+    "results": [
+      {
+        "check": "silhouette",
+        "status": "PASS",
+        "measured": {
+          "iou": 0.9724,
+          "edge_f1": 1.0,
+          "edge_precision": 1.0,
+          "edge_recall": 1.0,
+          "model_beyond_reference": 0.0126,
+          "reference_not_covered": 0.0153
+        },
+        "expected": {
+          "min_iou": 0.85,
+          "min_edge_f1": 0.55
+        },
+        "detail": "Model captured from the matched camera, compared with the reference outline.",
+        "not_tested": [
+          "Anything the reference does not show.",
+          "Depth along the view direction.",
+          "Whether the camera match itself is right."
+        ]
+      }
+    ],
+    "not_tested": [
+      "Anything the reference does not show.",
+      "Depth along the view direction.",
+      "Whether the camera match itself is right."
+    ],
+    "objects": 91
+  },
+  {
+    "stage": "S6_handover",
+    "goal": "Clean, tagged and ready for design work and rendering",
+    "verdict": "PASS",
+    "gate": false,
+    "results": [
+      {
+        "check": "tagged",
+        "status": "PASS",
+        "measured": "0 untagged",
+        "expected": "every object carries ['wise.stage', 'wise.role', 'wise.basis']",
+        "detail": "Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.",
+        "not_tested": [
+          "Whether the tag is true."
+        ]
+      },
+      {
+        "check": "layers",
+        "status": "PASS",
+        "measured": "0 off-standard",
+        "expected": "all on WISE::*",
+        "detail": "Office layer standard.",
+        "not_tested": [
+          "Whether objects are on the right layer, only that the layer follows the standard."
+        ]
+      },
+      {
+        "check": "nurbs_only",
+        "status": "PASS",
+        "measured": "0 meshes outside reference layers",
+        "expected": "meshes only on ['WISE::REF*', '*::REF*']",
+        "detail": "AI-generated meshes are references, not deliverables. Rebuild them as NURBS.",
+        "not_tested": [
+          "Quality of the NURBS surfaces themselves."
+        ]
+      },
+      {
+        "check": "render_ready",
+        "status": "PASS",
+        "measured": {
+          "no_material": 0,
+          "mesh_faces": 0,
+          "bad_normals": 0
+        },
+        "expected": {
+          "max_mesh_faces": 300000
+        },
+        "detail": "Materials, normals and polygon budget are fine for export to D5, Enscape or V-Ray.",
+        "not_tested": [
+          "Texture mapping scale. Check it with a test render at a known size.",
+          "Normal-map convention of the renderer."
+        ]
+      }
+    ],
+    "not_tested": [
+      "Normal-map convention of the renderer.",
+      "Quality of the NURBS surfaces themselves.",
+      "Texture mapping scale. Check it with a test render at a known size.",
+      "Whether objects are on the right layer, only that the layer follows the standard.",
+      "Whether the tag is true."
+    ],
+    "objects": 91
+  }
+]

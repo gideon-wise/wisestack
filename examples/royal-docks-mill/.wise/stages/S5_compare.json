@@ -1,0 +1,36 @@
+{
+  "stage": "S5_compare",
+  "goal": "The model seen from the photo's camera matches the photo's outline",
+  "verdict": "PASS",
+  "gate": true,
+  "results": [
+    {
+      "check": "silhouette",
+      "status": "PASS",
+      "measured": {
+        "iou": 0.9724,
+        "edge_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 1.0,
+        "model_beyond_reference": 0.0126,
+        "reference_not_covered": 0.0153
+      },
+      "expected": {
+        "min_iou": 0.85,
+        "min_edge_f1": 0.55
+      },
+      "detail": "Model captured from the matched camera, compared with the reference outline.",
+      "not_tested": [
+        "Anything the reference does not show.",
+        "Depth along the view direction.",
+        "Whether the camera match itself is right."
+      ]
+    }
+  ],
+  "not_tested": [
+    "Anything the reference does not show.",
+    "Depth along the view direction.",
+    "Whether the camera match itself is right."
+  ],
+  "objects": 91
+}

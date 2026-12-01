@@ -1,0 +1,57 @@
+# WiseStack spec: text to model
+# A written brief becomes rules first, then geometry. Brief numbers are 'measured'
+# from the brief (say which clause); design choices are 'assumed' with ranges.
+
+project: Brief to massing, 6 storey mixed use
+workflow: text-to-model
+goal: A massing and floor-plate model that meets the brief's areas and heights, with every choice logged.
+units: Meters
+
+evidence:
+  - {id: B1, kind: brief, file: refs/brief.pdf, note: "client brief v2"}
+  - {id: B2, kind: site, file: refs/site_boundary.dxf, note: "red line boundary"}
+
+parameters:
+  site_w:          {value: 32.0, unit: m, basis: measured, from: "B2 boundary"}
+  site_d:          {value: 24.0, unit: m, basis: measured, from: "B2 boundary"}
+  gia_target:      {value: 3600, unit: m2, basis: measured, from: "B1 clause 2.1"}
+  storeys:         {value: 6, basis: measured, from: "B1 clause 2.3"}
+  floor_to_floor:  {value: 3.15, unit: m, basis: assumed, range: [3.0, 3.6], note: "residential above ground"}
+  ground_floor:    {value: 4.5, unit: m, basis: measured, from: "B1 clause 3.2 retail"}
+  max_height:      {value: 22.0, unit: m, basis: measured, from: "B1 planning note"}
+  setback_upper:   {value: 2.0, unit: m, basis: assumed, range: [0, 3.0], note: "top storey set back"}
+
+stages:
+  - id: S0_preflight
+    goal: Units and tolerance
+    checks:
+      - units: {max_tolerance: 0.001}
+  - id: S1_rules
+    goal: Brief turned into numbers with clauses; choices bounded
+    checks:
+      - parameters: {}
+  - id: S2_massing
+    goal: Envelope inside the site and under the height limit
+    checks:
+      - envelope: {where: {stage: S2_massing}, w: $site_w, d: $site_d, tol: 0.5, orient_free: true}
+      - height: {where: {stage: S2_massing}, max: $max_height}
+      - closed_solids: {where: {stage: S2_massing}}
+      - tagged: {where: {stage: S2_massing}}
+  - id: S3_floors
+    goal: Floor plates hit the area target
+    checks:
+      - levels: {where: {role: slab}, count: $storeys, first: 0.0, tol: 0.05}
+      - area: {where: {role: slab}, target: $gia_target, tol_pct: 3}
+      - supported: {where: {stage: S3_floors}}
+  - id: S4_handover
+    goal: Clean and tagged
+    checks:
+      - tagged: {}
+      - layers: {pattern: "WISE::*"}
+      - nurbs_only: {}
+
+gates: [S1_rules, S3_floors]
+
+limits:
+  - Areas are measured from slab plan areas, not a full GIA survey to RICS rules.
+  - No daylight, structure or fire strategy is tested.

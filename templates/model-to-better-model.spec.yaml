@@ -1,0 +1,50 @@
+# WiseStack spec: model to better model
+# Audit first. Keep the outline. Upgrade detail only. Show every change next to
+# the original from the same camera. Nothing is edited in place: the original
+# is snapshotted as the baseline and changes go on new WISE layers.
+
+project: Upgrade an existing concept model
+workflow: model-to-better-model
+goal: Same building, better model. Closed solids, real layers, tagged parts, render ready, outline unchanged.
+units: Meters
+
+evidence:
+  - {id: M0, kind: model, file: model/original.3dm, note: "client concept model, untouched copy"}
+  - {id: D1, kind: drawings, file: refs/drawings.pdf, note: "published plans and sections"}
+
+parameters:
+  outline_tol:  {value: 0.05, unit: m, basis: assumed, range: [0.01, 0.10], note: "how far the outline may move"}
+  max_mesh:     {value: 300000, basis: assumed, range: [100000, 1000000], note: "render budget"}
+
+stages:
+  - id: S0_audit
+    goal: Read the model, list problems ranked by impact, change nothing
+    checks:
+      - units: {}
+      - change_budget: {allowed_layers: [], max_changes: 0}
+  - id: S1_rules
+    goal: Decide what stays fixed and what may change; person approves the list
+    checks:
+      - parameters: {}
+  - id: S2_upgrade
+    goal: Rebuild weak parts as closed, tagged NURBS on new layers
+    checks:
+      - invariants: {keep: [w, d, h, origin], tol: $outline_tol}
+      - closed_solids: {where: {layer: "WISE::*"}}
+      - tagged: {where: {layer: "WISE::*"}}
+      - change_budget: {allowed_layers: ["WISE::*"]}
+  - id: S3_compare
+    goal: Same camera, before and after, outline matches
+    checks:
+      - silhouette: {reference: .wise/captures/S0_front.png, capture: .wise/captures/S3_front.png, min_iou: 0.95, min_edge_f1: 0.7}
+  - id: S4_handover
+    goal: Render and hand-off ready
+    checks:
+      - nurbs_only: {}
+      - render_ready: {max_mesh_faces: $max_mesh}
+      - layers: {pattern: "WISE::*"}
+
+gates: [S1_rules, S3_compare]
+
+limits:
+  - Detail is upgraded to match the drawings; anything the drawings do not show is kept as it was.

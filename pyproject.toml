@@ -1,0 +1,13 @@
+[project]
+name = "wisestack"
+version = "0.1.0"
+description = "Hierarchical, verifiable agent workflows for architects in Rhino"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["mcp", "pyyaml", "numpy", "pillow"]
+
+[project.scripts]
+wise = "wise.cli:main"
+
+[tool.setuptools]
+packages = ["wise"]

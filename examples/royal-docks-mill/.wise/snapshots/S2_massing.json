@@ -1,0 +1,32 @@
+{
+ "doc": {
+  "units": "Meters",
+  "tolerance": 0.001
+ },
+ "objects": [
+  {
+   "id": "cd338c83-a400-496d-aa7a-78f50903e50d",
+   "type": "brep",
+   "layer": "WISE::S2_massing",
+   "name": "mill_mass",
+   "bbox": [
+    0,
+    0,
+    0,
+    48.2,
+    18.5,
+    35.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "mass",
+    "wise.stage": "S2_massing",
+    "wise.basis": "measured"
+   },
+   "has_material": true
+  }
+ ]
+}

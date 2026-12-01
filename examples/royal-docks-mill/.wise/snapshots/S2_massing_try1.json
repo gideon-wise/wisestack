@@ -1,0 +1,1986 @@
+{
+ "doc": {
+  "units": "Meters",
+  "tolerance": 0.001
+ },
+ "layers": [],
+ "objects": [
+  {
+   "id": "a4a96602-ab33-44bf-a00c-0a95b23f22d8",
+   "type": "brep",
+   "layer": "WISE::S2_massing",
+   "name": "mill_mass",
+   "bbox": [
+    0,
+    0,
+    0,
+    48.2,
+    18.5,
+    32.5
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "mass",
+    "wise.stage": "S2_massing",
+    "wise.basis": "measured"
+   },
+   "has_material": true
+  },
+  {
+   "id": "80a885dc-1cd0-4a0f-bfc1-1571ddfada54",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L0",
+   "bbox": [
+    0.3,
+    0.3,
+    -0.25,
+    47.900000000000006,
+    18.2,
+    0.0
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "5dbff85c-abcc-49b0-82d3-ece5131e4677",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L1",
+   "bbox": [
+    0.3,
+    0.3,
+    3.95,
+    47.900000000000006,
+    18.2,
+    4.2
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "6a114804-0aa2-418a-bc25-0e49df1bfa5a",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L2",
+   "bbox": [
+    0.3,
+    0.3,
+    7.35,
+    47.900000000000006,
+    18.2,
+    7.6
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "f9d659f9-35ac-4bec-ab57-3797e5593efa",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L3",
+   "bbox": [
+    0.3,
+    0.3,
+    10.75,
+    47.900000000000006,
+    18.2,
+    11.0
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "e5c90d42-e2d6-4c4a-89fd-145e53d4df2f",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L4",
+   "bbox": [
+    0.3,
+    0.3,
+    14.149999999999999,
+    47.900000000000006,
+    18.2,
+    14.399999999999999
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "d3b9e5d2-5ccd-4382-8c2a-fd05159524b3",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L5",
+   "bbox": [
+    0.3,
+    0.3,
+    17.55,
+    47.900000000000006,
+    18.2,
+    17.8
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "b0ae3719-e954-4d06-83e4-fe82adec1ef2",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L6",
+   "bbox": [
+    0.3,
+    0.3,
+    20.95,
+    47.900000000000006,
+    18.2,
+    21.2
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "77a6db72-992e-498f-a097-ba62b347a591",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L7",
+   "bbox": [
+    0.3,
+    0.3,
+    24.349999999999998,
+    47.900000000000006,
+    18.2,
+    24.599999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "87ad63b2-a8be-458f-9235-1b4432a8ee71",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L8",
+   "bbox": [
+    0.3,
+    0.3,
+    27.75,
+    47.900000000000006,
+    18.2,
+    28.0
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "2930acda-71ac-4362-8eaf-ad8cfbec84d6",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_0_0",
+   "bbox": [
+    2.0,
+    -0.2,
+    0.9,
+    3.6,
+    0.4,
+    2.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "9efcaf7e-755f-4c94-a61e-6d858882e25d",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_0_1",
+   "bbox": [
+    7.8,
+    -0.2,
+    0.9,
+    9.4,
+    0.4,
+    2.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "ed0f3364-9cad-4bc5-9fa6-e6f6121ccb40",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_0_2",
+   "bbox": [
+    13.6,
+    -0.2,
+    0.9,
+    15.2,
+    0.4,
+    2.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "09c93cda-ac2c-4f56-808e-945a063b7b92",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_0_3",
+   "bbox": [
+    19.4,
+    -0.2,
+    0.9,
+    21.0,
+    0.4,
+    2.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "2420c9b4-7b52-4b29-b310-4ee0451a66fa",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_0_4",
+   "bbox": [
+    25.2,
+    -0.2,
+    0.9,
+    26.8,
+    0.4,
+    2.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "f764a547-bbe7-4853-9755-ec2601990414",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_0_5",
+   "bbox": [
+    31.0,
+    -0.2,
+    0.9,
+    32.6,
+    0.4,
+    2.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "010fc2a4-f3cd-4660-9e04-a9347aa0ed98",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_0_6",
+   "bbox": [
+    36.8,
+    -0.2,
+    0.9,
+    38.4,
+    0.4,
+    2.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "76f2f218-0a05-401a-8a94-4a9eacba01c8",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_0_7",
+   "bbox": [
+    42.6,
+    -0.2,
+    0.9,
+    44.2,
+    0.4,
+    2.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "10adc772-8ef0-4517-ac2b-1afea2dbabf3",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_1_0",
+   "bbox": [
+    2.0,
+    -0.2,
+    5.1000000000000005,
+    3.6,
+    0.4,
+    6.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "bca11a3c-9cb6-4708-9f30-d09486af8da7",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_1_1",
+   "bbox": [
+    7.8,
+    -0.2,
+    5.1000000000000005,
+    9.4,
+    0.4,
+    6.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "a918bc51-4dfc-40b0-b0ec-570449923a4e",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_1_2",
+   "bbox": [
+    13.6,
+    -0.2,
+    5.1000000000000005,
+    15.2,
+    0.4,
+    6.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "2120c7b6-3d68-48c1-b336-edf31c1b9cc3",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_1_3",
+   "bbox": [
+    19.4,
+    -0.2,
+    5.1000000000000005,
+    21.0,
+    0.4,
+    6.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "3fbef923-fb46-4cae-9340-e3fede899555",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_1_4",
+   "bbox": [
+    25.2,
+    -0.2,
+    5.1000000000000005,
+    26.8,
+    0.4,
+    6.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "4c2055f2-b8e4-4f1b-a44a-ba9304fea504",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_1_5",
+   "bbox": [
+    31.0,
+    -0.2,
+    5.1000000000000005,
+    32.6,
+    0.4,
+    6.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "bfdf93d6-95f1-4679-806c-400426f75c0b",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_1_6",
+   "bbox": [
+    36.8,
+    -0.2,
+    5.1000000000000005,
+    38.4,
+    0.4,
+    6.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "c69c4bf8-bfce-4a87-9c2e-4c7eb30e6dc9",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_1_7",
+   "bbox": [
+    42.6,
+    -0.2,
+    5.1000000000000005,
+    44.2,
+    0.4,
+    6.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "a0ff6425-ffcd-4285-b264-e99e4dd026db",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_2_0",
+   "bbox": [
+    2.0,
+    -0.2,
+    8.5,
+    3.6,
+    0.4,
+    10.3
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "b969acf9-d981-4652-8252-50d09f0d34e9",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_2_1",
+   "bbox": [
+    7.8,
+    -0.2,
+    8.5,
+    9.4,
+    0.4,
+    10.3
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "16537f52-39ef-4382-8e15-aafd9e674544",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_2_2",
+   "bbox": [
+    13.6,
+    -0.2,
+    8.5,
+    15.2,
+    0.4,
+    10.3
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "7cb5a0e6-8e43-4426-8882-d955fca80129",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_2_3",
+   "bbox": [
+    19.4,
+    -0.2,
+    8.5,
+    21.0,
+    0.4,
+    10.3
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "eb65341b-7e5e-4419-9696-d0f846c24fb8",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_2_4",
+   "bbox": [
+    25.2,
+    -0.2,
+    8.5,
+    26.8,
+    0.4,
+    10.3
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "b41543a3-b1ec-49b2-9653-c5bae9ca8dfd",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_2_5",
+   "bbox": [
+    31.0,
+    -0.2,
+    8.5,
+    32.6,
+    0.4,
+    10.3
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "e413a452-ec8b-4515-9bdf-1e04311633cd",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_2_6",
+   "bbox": [
+    36.8,
+    -0.2,
+    8.5,
+    38.4,
+    0.4,
+    10.3
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "3dd31406-25a1-45e0-8979-180cdccc26da",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_2_7",
+   "bbox": [
+    42.6,
+    -0.2,
+    8.5,
+    44.2,
+    0.4,
+    10.3
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "96dd26bf-933b-4e9a-a4af-83b9186e6e4a",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_3_0",
+   "bbox": [
+    2.0,
+    -0.2,
+    11.9,
+    3.6,
+    0.4,
+    13.700000000000001
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "003f2c0d-ddee-4d3e-a4d2-55ebe95149b5",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_3_1",
+   "bbox": [
+    7.8,
+    -0.2,
+    11.9,
+    9.4,
+    0.4,
+    13.700000000000001
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "e03af658-1eeb-46dc-a718-c57027647faa",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_3_2",
+   "bbox": [
+    13.6,
+    -0.2,
+    11.9,
+    15.2,
+    0.4,
+    13.700000000000001
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "dff22547-9678-4d52-bd27-c551e306a974",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_3_3",
+   "bbox": [
+    19.4,
+    -0.2,
+    11.9,
+    21.0,
+    0.4,
+    13.700000000000001
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "b30c928e-05ad-4361-8ac3-3c517e00f031",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_3_4",
+   "bbox": [
+    25.2,
+    -0.2,
+    11.9,
+    26.8,
+    0.4,
+    13.700000000000001
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "225b82ff-c09e-48c0-87e9-aca097c4bf60",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_3_5",
+   "bbox": [
+    31.0,
+    -0.2,
+    11.9,
+    32.6,
+    0.4,
+    13.700000000000001
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "76838560-533d-402b-8fa4-bf3e90c57424",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_3_6",
+   "bbox": [
+    36.8,
+    -0.2,
+    11.9,
+    38.4,
+    0.4,
+    13.700000000000001
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "e6fa7e1e-2632-4e61-bf57-17e24c5fcc63",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_3_7",
+   "bbox": [
+    42.6,
+    -0.2,
+    11.9,
+    44.2,
+    0.4,
+    13.700000000000001
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "4ef05921-3f78-440b-80f8-ff2503c59789",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_4_0",
+   "bbox": [
+    2.0,
+    -0.2,
+    15.299999999999999,
+    3.6,
+    0.4,
+    17.099999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "7a0802e9-494b-4138-8d64-4b3b4fff84d0",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_4_1",
+   "bbox": [
+    7.8,
+    -0.2,
+    15.299999999999999,
+    9.4,
+    0.4,
+    17.099999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "5ab2815b-c750-4f17-82e9-93a1cd23cf0f",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_4_2",
+   "bbox": [
+    13.6,
+    -0.2,
+    15.299999999999999,
+    15.2,
+    0.4,
+    17.099999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "3afee1fe-8670-4063-9c34-1a1d5840fa28",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_4_3",
+   "bbox": [
+    19.4,
+    -0.2,
+    15.299999999999999,
+    21.0,
+    0.4,
+    17.099999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "f520feab-ec2e-4f72-b509-903c725b5d7b",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_4_4",
+   "bbox": [
+    25.2,
+    -0.2,
+    15.299999999999999,
+    26.8,
+    0.4,
+    17.099999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "2ada5da4-e3ab-41c9-8c3f-a46766ac60ce",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_4_5",
+   "bbox": [
+    31.0,
+    -0.2,
+    15.299999999999999,
+    32.6,
+    0.4,
+    17.099999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "04498016-7b99-473f-badb-43de37c37576",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_4_6",
+   "bbox": [
+    36.8,
+    -0.2,
+    15.299999999999999,
+    38.4,
+    0.4,
+    17.099999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "70005cb5-7178-49f7-a154-fc55dc9fbf9d",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_4_7",
+   "bbox": [
+    42.6,
+    -0.2,
+    15.299999999999999,
+    44.2,
+    0.4,
+    17.099999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "e57c3bc8-141f-46ef-bfa2-a85b5a7e99a7",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_5_0",
+   "bbox": [
+    2.0,
+    -0.2,
+    18.7,
+    3.6,
+    0.4,
+    20.5
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "32f34942-eb64-430c-9184-aede849a038e",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_5_1",
+   "bbox": [
+    7.8,
+    -0.2,
+    18.7,
+    9.4,
+    0.4,
+    20.5
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "dddee9ee-0617-4e85-a6d8-5464ca02a0df",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_5_2",
+   "bbox": [
+    13.6,
+    -0.2,
+    18.7,
+    15.2,
+    0.4,
+    20.5
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "5ffeeae2-75ec-4a1a-afb3-5b8ff21de20a",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_5_3",
+   "bbox": [
+    19.4,
+    -0.2,
+    18.7,
+    21.0,
+    0.4,
+    20.5
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "bf28d523-473e-46de-8784-b2333de01f48",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_5_4",
+   "bbox": [
+    25.2,
+    -0.2,
+    18.7,
+    26.8,
+    0.4,
+    20.5
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "1d17d6af-b0e7-4fcb-b31c-4d69b9269f6d",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_5_5",
+   "bbox": [
+    31.0,
+    -0.2,
+    18.7,
+    32.6,
+    0.4,
+    20.5
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "916f188d-9680-4d8a-8005-32742093d765",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_5_6",
+   "bbox": [
+    36.8,
+    -0.2,
+    18.7,
+    38.4,
+    0.4,
+    20.5
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "effe5845-c3a4-4f6c-91e4-577165e64b57",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_5_7",
+   "bbox": [
+    42.6,
+    -0.2,
+    18.7,
+    44.2,
+    0.4,
+    20.5
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "8a97e6d2-e013-469f-8f6c-aa1643f25c33",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_6_0",
+   "bbox": [
+    2.0,
+    -0.2,
+    22.099999999999998,
+    3.6,
+    0.4,
+    23.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "c423d27f-815a-4ca3-b76c-020e9d8711c9",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_6_1",
+   "bbox": [
+    7.8,
+    -0.2,
+    22.099999999999998,
+    9.4,
+    0.4,
+    23.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "7500c073-fb2c-4e0a-9c66-87c1ec09c24d",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_6_2",
+   "bbox": [
+    13.6,
+    -0.2,
+    22.099999999999998,
+    15.2,
+    0.4,
+    23.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "efcdc850-2cdc-4e8f-832f-984ffd5dce6a",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_6_3",
+   "bbox": [
+    19.4,
+    -0.2,
+    22.099999999999998,
+    21.0,
+    0.4,
+    23.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "16c499ff-40b6-4909-8e47-71844f1a8d19",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_6_4",
+   "bbox": [
+    25.2,
+    -0.2,
+    22.099999999999998,
+    26.8,
+    0.4,
+    23.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "3e2c92d4-e495-46aa-8a29-e6910442d2f0",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_6_5",
+   "bbox": [
+    31.0,
+    -0.2,
+    22.099999999999998,
+    32.6,
+    0.4,
+    23.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "fec08ad6-d888-4b99-8fc0-d523c447bb0c",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_6_6",
+   "bbox": [
+    36.8,
+    -0.2,
+    22.099999999999998,
+    38.4,
+    0.4,
+    23.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "158613dc-8fcf-4c3e-9250-a86f800e16c2",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_6_7",
+   "bbox": [
+    42.6,
+    -0.2,
+    22.099999999999998,
+    44.2,
+    0.4,
+    23.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "c50d82a4-747e-4765-964b-4e4737f2b6ef",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_7_0",
+   "bbox": [
+    2.0,
+    -0.2,
+    25.499999999999996,
+    3.6,
+    0.4,
+    27.299999999999997
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "5b559624-04d8-40ea-9158-62245e28741b",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_7_1",
+   "bbox": [
+    7.8,
+    -0.2,
+    25.499999999999996,
+    9.4,
+    0.4,
+    27.299999999999997
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "d2c4c345-348d-4063-b279-d52ada918e4e",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_7_2",
+   "bbox": [
+    13.6,
+    -0.2,
+    25.499999999999996,
+    15.2,
+    0.4,
+    27.299999999999997
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "93c7c28c-80ad-498a-805b-17e87dc0118e",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_7_3",
+   "bbox": [
+    19.4,
+    -0.2,
+    25.499999999999996,
+    21.0,
+    0.4,
+    27.299999999999997
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "080b1f3a-a580-4b70-811e-5c9fd03f603d",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_7_4",
+   "bbox": [
+    25.2,
+    -0.2,
+    25.499999999999996,
+    26.8,
+    0.4,
+    27.299999999999997
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "82e7e212-94b2-4af4-9363-9b5e0c65d605",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_7_5",
+   "bbox": [
+    31.0,
+    -0.2,
+    25.499999999999996,
+    32.6,
+    0.4,
+    27.299999999999997
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "58b31225-95b3-4380-b97c-b1a81a56c0ec",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_7_6",
+   "bbox": [
+    36.8,
+    -0.2,
+    25.499999999999996,
+    38.4,
+    0.4,
+    27.299999999999997
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "d4bb0c77-e3ef-47ed-a2d4-252c02ca8dcf",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_7_7",
+   "bbox": [
+    42.6,
+    -0.2,
+    25.499999999999996,
+    44.2,
+    0.4,
+    27.299999999999997
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "6b543906-657a-4e50-831d-e82b2e820bcd",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_8_0",
+   "bbox": [
+    2.0,
+    -0.2,
+    28.9,
+    3.6,
+    0.4,
+    30.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "021be7f0-4b56-4c61-a134-ee3c6e9b57e2",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_8_1",
+   "bbox": [
+    7.8,
+    -0.2,
+    28.9,
+    9.4,
+    0.4,
+    30.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "2a44b05b-00d6-431e-aafd-bf6500c6f231",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_8_2",
+   "bbox": [
+    13.6,
+    -0.2,
+    28.9,
+    15.2,
+    0.4,
+    30.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "d9028524-fdda-48af-b84c-3fc1350e2f91",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_8_3",
+   "bbox": [
+    19.4,
+    -0.2,
+    28.9,
+    21.0,
+    0.4,
+    30.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "2dbb50c3-352f-4117-bf4e-418873a3bc8f",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_8_4",
+   "bbox": [
+    25.2,
+    -0.2,
+    28.9,
+    26.8,
+    0.4,
+    30.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "40fb18ed-18f3-4d2e-87dd-8777daef58f3",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_8_5",
+   "bbox": [
+    31.0,
+    -0.2,
+    28.9,
+    32.6,
+    0.4,
+    30.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "115b32c9-4bd4-4e8b-ad14-9bd4e0fa4c14",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_8_6",
+   "bbox": [
+    36.8,
+    -0.2,
+    28.9,
+    38.4,
+    0.4,
+    30.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  },
+  {
+   "id": "0a3e9b67-4494-4c41-bb85-cb3e4820de00",
+   "type": "brep",
+   "layer": "WISE::S4_openings",
+   "name": "win_8_7",
+   "bbox": [
+    42.6,
+    -0.2,
+    28.9,
+    44.2,
+    0.4,
+    30.7
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "opening",
+    "wise.stage": "S4_openings",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  }
+ ]
+}

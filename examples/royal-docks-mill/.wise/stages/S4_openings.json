@@ -1,0 +1,72 @@
+{
+  "stage": "S4_openings",
+  "goal": "Openings cut in rows that match the photo, NURBS only",
+  "verdict": "PASS",
+  "gate": false,
+  "results": [
+    {
+      "check": "count",
+      "status": "PASS",
+      "measured": 80,
+      "expected": {
+        "min": 60
+      },
+      "detail": "Objects matching {'role': 'opening'}.",
+      "not_tested": [
+        "Whether each object is the right one, only how many."
+      ]
+    },
+    {
+      "check": "closed_solids",
+      "status": "PASS",
+      "measured": "81/81 closed and valid",
+      "expected": "all closed, valid, no naked or non-manifold edges",
+      "detail": "Closed polysurfaces are required for volume, sections and BIM hand-off.",
+      "not_tested": [
+        "Self-intersections inside a closed solid.",
+        "Whether the solid is the right shape."
+      ]
+    },
+    {
+      "check": "nurbs_only",
+      "status": "PASS",
+      "measured": "0 meshes outside reference layers",
+      "expected": "meshes only on ['WISE::REF*', '*::REF*']",
+      "detail": "AI-generated meshes are references, not deliverables. Rebuild them as NURBS.",
+      "not_tested": [
+        "Quality of the NURBS surfaces themselves."
+      ]
+    },
+    {
+      "check": "change_budget",
+      "status": "PASS",
+      "measured": {
+        "added": 80,
+        "removed": 0,
+        "modified": 0,
+        "layers": [
+          "WISE::S4_openings"
+        ]
+      },
+      "expected": {
+        "allowed_layers": [
+          "WISE::S4*",
+          "WISE::S2*"
+        ],
+        "max_changes": null
+      },
+      "detail": "Changes stayed inside the budget.",
+      "not_tested": [
+        "Changes to document settings, views and materials."
+      ]
+    }
+  ],
+  "not_tested": [
+    "Changes to document settings, views and materials.",
+    "Quality of the NURBS surfaces themselves.",
+    "Self-intersections inside a closed solid.",
+    "Whether each object is the right one, only how many.",
+    "Whether the solid is the right shape."
+  ],
+  "objects": 91
+}

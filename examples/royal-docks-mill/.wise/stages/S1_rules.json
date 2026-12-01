@@ -1,0 +1,25 @@
+{
+  "stage": "S1_rules",
+  "goal": "Every value has a basis and a range; unknowns decided or accepted",
+  "verdict": "PASS",
+  "gate": true,
+  "results": [
+    {
+      "check": "parameters",
+      "status": "PASS",
+      "measured": {
+        "unknown": [],
+        "out_of_range": []
+      },
+      "expected": "no unknowns at this gate, every value in range",
+      "detail": "Unknowns block the gate until a person decides them or accepts an assumption with a range.",
+      "not_tested": [
+        "Whether the measured values were measured correctly."
+      ]
+    }
+  ],
+  "not_tested": [
+    "Whether the measured values were measured correctly."
+  ],
+  "objects": 0
+}

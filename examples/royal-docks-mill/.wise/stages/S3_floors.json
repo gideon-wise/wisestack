@@ -1,0 +1,77 @@
+{
+  "stage": "S3_floors",
+  "goal": "Slabs at every level, nothing floating",
+  "verdict": "PASS",
+  "gate": false,
+  "results": [
+    {
+      "check": "levels",
+      "status": "PASS",
+      "measured": {
+        "levels": [
+          0.0,
+          4.2,
+          7.6,
+          11.0,
+          14.4,
+          17.8,
+          21.2,
+          24.6,
+          28.0,
+          31.4
+        ],
+        "gaps": [
+          4.2,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4
+        ]
+      },
+      "expected": {
+        "count": 10,
+        "spacing": 3.4,
+        "first": 0.0,
+        "first_gap": 4.2
+      },
+      "detail": "Levels match.",
+      "not_tested": [
+        "Slab thickness and soffit levels.",
+        "Whether a slab covers the whole floor plate."
+      ]
+    },
+    {
+      "check": "supported",
+      "status": "PASS",
+      "measured": "0 unsupported",
+      "expected": "0 unsupported",
+      "detail": "Bounding-box test: each base must touch the ground or rest on a support below.",
+      "not_tested": [
+        "Structural adequacy.",
+        "Support for objects whose box overlaps but whose surfaces do not touch."
+      ]
+    },
+    {
+      "check": "tagged",
+      "status": "PASS",
+      "measured": "0 untagged",
+      "expected": "every object carries ['wise.stage', 'wise.role', 'wise.basis']",
+      "detail": "Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.",
+      "not_tested": [
+        "Whether the tag is true."
+      ]
+    }
+  ],
+  "not_tested": [
+    "Slab thickness and soffit levels.",
+    "Structural adequacy.",
+    "Support for objects whose box overlaps but whose surfaces do not touch.",
+    "Whether a slab covers the whole floor plate.",
+    "Whether the tag is true."
+  ],
+  "objects": 11
+}

@@ -1,0 +1,57 @@
+# WiseStack spec: scan, splat, video or AI mesh to model
+# The scan or mesh is the survey, never the deliverable. Read sizes off it,
+# rebuild clean NURBS, and prove the rebuild sits on the scan.
+
+project: Weighbridge office from phone video
+workflow: scan-to-model
+goal: Clean NURBS model rebuilt from a splat or mesh, scaled from two references, deviation measured.
+units: Meters
+
+evidence:
+  - {id: V1, kind: video, file: refs/walkround.mov, note: "6 minutes, walking round"}
+  - {id: S1, kind: mesh, file: refs/splat_mesh.obj, note: "mesh from splat, reference layer only"}
+  - {id: T1, kind: tape, note: "2 tape lines along long straight walls"}
+
+scale:
+  references:
+    - {name: tape line north wall, model_length: 1.0, real_length: 5.14}
+    - {name: tape line east wall, model_length: 0.849, real_length: 4.36}
+    - {name: brick courses gable, model_length: 0.35, known: victorian_brick_course, count: 21}
+
+parameters:
+  wall_height:  {value: 3.1, unit: m, basis: measured, from: "slices through S1 after scaling"}
+  roof_pitch:   {value: 40, unit: deg, basis: measured, from: "gable section slice"}
+  rear_wall:    {value: 0.35, unit: m, basis: inferred, range: [0.23, 0.45], note: "not seen; matches front"}
+
+stages:
+  - id: S0_preflight
+    goal: Units; scan on a reference layer
+    checks:
+      - units: {}
+      - nurbs_only: {mesh_layers: ["WISE::REF*"]}
+  - id: S1_scale
+    goal: Scale from two or more agreeing references, levelled to plumb walls
+    checks:
+      - parameters: {}
+  - id: S2_rebuild
+    goal: Walls, roof and openings as closed NURBS, tagged
+    checks:
+      - closed_solids: {where: {stage: S2_rebuild}}
+      - tagged: {where: {stage: S2_rebuild}}
+      - supported: {where: {stage: S2_rebuild}}
+  - id: S3_fit
+    goal: Rebuild sits on the scan
+    checks:
+      - deviation: {max: 0.08, mean: 0.02}
+  - id: S4_handover
+    goal: Clean and ready
+    checks:
+      - nurbs_only: {mesh_layers: ["WISE::REF*"]}
+      - layers: {pattern: "WISE::*"}
+      - render_ready: {where: {layer: "WISE::S*"}}
+
+gates: [S1_scale, S3_fit]
+
+limits:
+  - It can only measure what the camera saw. Hidden faces follow stated inferences.
+  - Not a measured survey.

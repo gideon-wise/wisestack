@@ -1,0 +1,43 @@
+ts	kind	stage	basis	statement	evidence	result
+2026-12-01T13:02:12	start			Demo run: Royal Docks mill, image to model		
+2026-12-01T13:02:12	check	S0_preflight	measured	units: Document units and tolerance must match the spec before any geometry is trusted.	{"units": "Meters", "tolerance": 0.001}	PASS
+2026-12-01T13:02:12	check	S0_preflight		Stage verdict PASS		PASS
+2026-12-01T13:02:12	check	S1_rules	measured	parameters: Unknowns block the gate until a person decides them or accepts an assumption with a range.	{"unknown": ["roof_plant"], "out_of_range": []}	INCONCLUSIVE
+2026-12-01T13:02:12	gate	S1_rules		Stage verdict INCONCLUSIVE		INCONCLUSIVE
+2026-12-01T13:02:12	assumption	S1_rules	assumed	roof_plant assumed 0 m (left out), range 0 to 3 m		
+2026-12-01T13:02:12	check	S1_rules	measured	parameters: Unknowns block the gate until a person decides them or accepts an assumption with a range.	{"unknown": [], "out_of_range": []}	PASS
+2026-12-01T13:02:12	gate	S1_rules		Stage verdict PASS		PASS
+2026-12-01T13:02:12	approval	S1_rules		Gideon: rules approved, leave the roof plant out for now		
+2026-12-01T13:02:12	check	S2_massing	measured	envelope: Axis-aligned bounding box of the selection. Off by {'h': -3.4}.	{"w": 48.2, "d": 18.5, "h": 32.5}	FAIL
+2026-12-01T13:02:12	check	S2_massing	measured	closed_solids: Closed polysurfaces are required for volume, sections and BIM hand-off.	"1/1 closed and valid"	PASS
+2026-12-01T13:02:12	check	S2_massing	measured	tagged: Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.	"0 untagged"	PASS
+2026-12-01T13:02:12	check	S2_massing	measured	layers: Office layer standard.	"0 off-standard"	PASS
+2026-12-01T13:02:12	gate	S2_massing		Stage verdict FAIL		FAIL
+2026-12-01T13:02:12	check	S2_massing	measured	envelope: Axis-aligned bounding box of the selection.	{"w": 48.2, "d": 18.5, "h": 35.9}	PASS
+2026-12-01T13:02:12	check	S2_massing	measured	closed_solids: Closed polysurfaces are required for volume, sections and BIM hand-off.	"1/1 closed and valid"	PASS
+2026-12-01T13:02:12	check	S2_massing	measured	tagged: Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.	"0 untagged"	PASS
+2026-12-01T13:02:12	check	S2_massing	measured	layers: Office layer standard.	"0 off-standard"	PASS
+2026-12-01T13:02:12	gate	S2_massing		Stage verdict PASS		PASS
+2026-12-01T13:02:12	approval	S2_massing		Gideon: massing approved		
+2026-12-01T13:02:12	check	S3_floors	measured	levels: Levels match.	{"levels": [0.0, 4.2, 7.6, 11.0, 14.4, 17.8, 21.2, 24.6, 28.0, 31.4], "gaps": [4.2, 3.4, 3.4, 3.4, 3.4, 3.4, 3.4, 3.4, 3.4]}	PASS
+2026-12-01T13:02:12	check	S3_floors	measured	supported: Bounding-box test: each base must touch the ground or rest on a support below.	"1 unsupported"	FAIL
+2026-12-01T13:02:12	check	S3_floors	measured	tagged: Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.	"0 untagged"	PASS
+2026-12-01T13:02:12	check	S3_floors		Stage verdict FAIL		FAIL
+2026-12-01T13:02:12	check	S3_floors	measured	levels: Levels match.	{"levels": [0.0, 4.2, 7.6, 11.0, 14.4, 17.8, 21.2, 24.6, 28.0, 31.4], "gaps": [4.2, 3.4, 3.4, 3.4, 3.4, 3.4, 3.4, 3.4, 3.4]}	PASS
+2026-12-01T13:02:12	check	S3_floors	measured	supported: Bounding-box test: each base must touch the ground or rest on a support below.	"0 unsupported"	PASS
+2026-12-01T13:02:12	check	S3_floors	measured	tagged: Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.	"0 untagged"	PASS
+2026-12-01T13:02:12	check	S3_floors		Stage verdict PASS		PASS
+2026-12-01T13:02:12	check	S4_openings	measured	count: Objects matching {'role': 'opening'}.	80	PASS
+2026-12-01T13:02:12	check	S4_openings	measured	closed_solids: Closed polysurfaces are required for volume, sections and BIM hand-off.	"81/81 closed and valid"	PASS
+2026-12-01T13:02:12	check	S4_openings	measured	nurbs_only: AI-generated meshes are references, not deliverables. Rebuild them as NURBS.	"0 meshes outside reference layers"	PASS
+2026-12-01T13:02:12	check	S4_openings	measured	change_budget: Changes stayed inside the budget.	{"added": 80, "removed": 0, "modified": 0, "layers": ["WISE::S4_openings"]}	PASS
+2026-12-01T13:02:12	check	S4_openings		Stage verdict PASS		PASS
+2026-12-01T13:02:12	check	S5_compare	measured	silhouette: Model captured from the matched camera, compared with the reference outline.	{"iou": 0.9724, "edge_f1": 1.0, "edge_precision": 1.0, "edge_recall": 1.0, "model_beyond_reference": 0.0126, "reference_not_covered": 0.0153}	PASS
+2026-12-01T13:02:12	gate	S5_compare		Stage verdict PASS		PASS
+2026-12-01T13:02:12	approval	S5_compare		Gideon: outline matches the photo		
+2026-12-01T13:02:12	check	S6_handover	measured	tagged: Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.	"0 untagged"	PASS
+2026-12-01T13:02:12	check	S6_handover	measured	layers: Office layer standard.	"0 off-standard"	PASS
+2026-12-01T13:02:12	check	S6_handover	measured	nurbs_only: AI-generated meshes are references, not deliverables. Rebuild them as NURBS.	"0 meshes outside reference layers"	PASS
+2026-12-01T13:02:12	check	S6_handover	measured	render_ready: Materials, normals and polygon budget are fine for export to D5, Enscape or V-Ray.	{"no_material": 0, "mesh_faces": 0, "bad_normals": 0}	PASS
+2026-12-01T13:02:12	check	S6_handover		Stage verdict PASS		PASS
+2026-12-01T13:02:12	cost			Demo run, no model calls		

@@ -1,0 +1,307 @@
+{
+ "doc": {
+  "units": "Meters",
+  "tolerance": 0.001
+ },
+ "layers": [],
+ "objects": [
+  {
+   "id": "04257565-f784-49b5-8c1e-71bb42b4c5d8",
+   "type": "brep",
+   "layer": "WISE::S2_massing",
+   "name": "mill_mass",
+   "bbox": [
+    0,
+    0,
+    0,
+    48.2,
+    18.5,
+    35.9
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "mass",
+    "wise.stage": "S2_massing",
+    "wise.basis": "measured"
+   },
+   "has_material": true
+  },
+  {
+   "id": "a06f6d77-2ce2-4d84-8a08-1ad4aa8d4c44",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L0",
+   "bbox": [
+    0.3,
+    0.3,
+    -0.25,
+    47.900000000000006,
+    18.2,
+    0.0
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "f831cedb-8386-4369-a867-3284c66e4cec",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L1",
+   "bbox": [
+    0.3,
+    0.3,
+    3.95,
+    47.900000000000006,
+    18.2,
+    4.2
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "d043dc50-af68-41a7-a7a8-dcfec20972af",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L2",
+   "bbox": [
+    0.3,
+    0.3,
+    7.35,
+    47.900000000000006,
+    18.2,
+    7.6
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "3931b988-6c6f-4131-8e0f-f8af207490aa",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L3",
+   "bbox": [
+    0.3,
+    0.3,
+    10.75,
+    47.900000000000006,
+    18.2,
+    11.0
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "5000f6dd-74b7-4943-aa30-31b28d39da54",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L4",
+   "bbox": [
+    0.3,
+    0.3,
+    14.149999999999999,
+    47.900000000000006,
+    18.2,
+    14.399999999999999
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "260e4159-d8d4-4670-b5f5-290e54976771",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L5",
+   "bbox": [
+    0.3,
+    0.3,
+    17.55,
+    47.900000000000006,
+    18.2,
+    17.8
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "84701048-ae83-4969-b8a3-d20719dccdc5",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L6",
+   "bbox": [
+    0.3,
+    0.3,
+    20.95,
+    47.900000000000006,
+    18.2,
+    21.2
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "bad0a104-6057-4224-9d39-acfeaca3f9a3",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L7",
+   "bbox": [
+    0.3,
+    0.3,
+    24.349999999999998,
+    47.900000000000006,
+    18.2,
+    24.599999999999998
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "2f6dce6c-8b11-4d22-a9c4-2b775911ceb9",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L8",
+   "bbox": [
+    0.3,
+    0.3,
+    27.75,
+    47.900000000000006,
+    18.2,
+    28.0
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "b0bcbd38-5cb6-4e87-9f3f-29ae9adf70bf",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "slab_L9",
+   "bbox": [
+    0.3,
+    0.3,
+    31.15,
+    47.900000000000006,
+    18.2,
+    31.4
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "slab",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true,
+   "plan_area": 852.04
+  },
+  {
+   "id": "b5d3be0d-9a9f-47f3-8f23-a095c3322de6",
+   "type": "brep",
+   "layer": "WISE::S3_floors",
+   "name": "floating_column",
+   "bbox": [
+    5,
+    5,
+    50,
+    6,
+    6,
+    51
+   ],
+   "valid": true,
+   "solid": true,
+   "naked_edges": 0,
+   "non_manifold_edges": 0,
+   "user": {
+    "wise.role": "column",
+    "wise.stage": "S3_floors",
+    "wise.basis": "inferred"
+   },
+   "has_material": true
+  }
+ ]
+}

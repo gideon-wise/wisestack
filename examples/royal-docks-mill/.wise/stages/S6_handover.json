@@ -1,0 +1,63 @@
+{
+  "stage": "S6_handover",
+  "goal": "Clean, tagged and ready for design work and rendering",
+  "verdict": "PASS",
+  "gate": false,
+  "results": [
+    {
+      "check": "tagged",
+      "status": "PASS",
+      "measured": "0 untagged",
+      "expected": "every object carries ['wise.stage', 'wise.role', 'wise.basis']",
+      "detail": "Provenance travels with the geometry, so a reviewer can see what was measured and what was guessed.",
+      "not_tested": [
+        "Whether the tag is true."
+      ]
+    },
+    {
+      "check": "layers",
+      "status": "PASS",
+      "measured": "0 off-standard",
+      "expected": "all on WISE::*",
+      "detail": "Office layer standard.",
+      "not_tested": [
+        "Whether objects are on the right layer, only that the layer follows the standard."
+      ]
+    },
+    {
+      "check": "nurbs_only",
+      "status": "PASS",
+      "measured": "0 meshes outside reference layers",
+      "expected": "meshes only on ['WISE::REF*', '*::REF*']",
+      "detail": "AI-generated meshes are references, not deliverables. Rebuild them as NURBS.",
+      "not_tested": [
+        "Quality of the NURBS surfaces themselves."
+      ]
+    },
+    {
+      "check": "render_ready",
+      "status": "PASS",
+      "measured": {
+        "no_material": 0,
+        "mesh_faces": 0,
+        "bad_normals": 0
+      },
+      "expected": {
+        "max_mesh_faces": 300000
+      },
+      "detail": "Materials, normals and polygon budget are fine for export to D5, Enscape or V-Ray.",
+      "not_tested": [
+        "Texture mapping scale. Check it with a test render at a known size.",
+        "Normal-map convention of the renderer."
+      ]
+    }
+  ],
+  "not_tested": [
+    "Normal-map convention of the renderer.",
+    "Quality of the NURBS surfaces themselves.",
+    "Texture mapping scale. Check it with a test render at a known size.",
+    "Whether objects are on the right layer, only that the layer follows the standard.",
+    "Whether the tag is true."
+  ],
+  "objects": 91
+}

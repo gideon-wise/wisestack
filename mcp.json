@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wisestack": {
+      "command": "uv",
+      "args": ["run", "--with", "mcp", "--with", "pyyaml", "--with", "numpy", "--with", "pillow", "python", "${CURSOR_PLUGIN_ROOT}/server/wise_server.py"]
+    }
+  }
+}

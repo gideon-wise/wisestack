@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wisestack",
+  "version": "0.1.0",
+  "description": "Hierarchical, verifiable agent workflows for architects in Rhino.",
+  "author": { "name": "Gideon Wise" },
+  "license": "MIT"
+}

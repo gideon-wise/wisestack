@@ -1,0 +1,234 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+
+from fixtures import mill, mill_spec, moved, obj  # noqa: E402
+from wise import checks, compare, ledger, report, scale  # noqa: E402
+from wise import spec as specmod  # noqa: E402
+
+
+class SpecTests(unittest.TestCase):
+    def test_templates_are_valid(self):
+        import yaml
+
+        for p in (ROOT / "templates").glob("*.spec.yaml"):
+            problems = specmod.validate(yaml.safe_load(p.read_text()))
+            self.assertEqual(problems, [], p.name)
+
+    def test_guess_without_range_is_rejected(self):
+        s = mill_spec()
+        s["parameters"]["storeys"].pop("range")
+        self.assertTrue(any("range" in p for p in specmod.validate(s)))
+
+    def test_measured_needs_a_source(self):
+        s = mill_spec()
+        s["parameters"]["footprint_w"].pop("from")
+        self.assertTrue(any("measured" in p for p in specmod.validate(s)))
+
+    def test_stage_without_checks_is_rejected(self):
+        s = mill_spec()
+        s["stages"].append({"id": "S9"})
+        self.assertTrue(any("no checks" in p for p in specmod.validate(s)))
+
+    def test_expressions_resolve(self):
+        s = mill_spec()
+        self.assertAlmostEqual(specmod.resolve("=ground_floor + (storeys - 1) * floor_to_floor + parapet", s), 4.2 + 9 * 3.4 + 1.1)
+        self.assertEqual(specmod.resolve("$storeys", s), 10)
+
+
+class CheckTests(unittest.TestCase):
+    def setUp(self):
+        self.spec = mill_spec()
+
+    def stage(self, sid, snap, **kw):
+        return checks.run_stage(self.spec, sid, snap, **kw)
+
+    def test_good_mill_passes_every_stage(self):
+        snap = mill()
+        for sid in ("S0", "S1", "S2", "S3", "S4"):
+            self.assertEqual(self.stage(sid, snap)["verdict"], "PASS", sid)
+
+    def test_wrong_storey_count_fails_envelope_and_levels(self):
+        snap = mill(storeys=9)
+        self.assertEqual(self.stage("S2", snap)["verdict"], "FAIL")
+        self.assertEqual(self.stage("S3", snap)["verdict"], "FAIL")
+
+    def test_floating_object_is_caught(self):
+        r = self.stage("S3", mill(float_one=True))
+        sup = next(x for x in r["results"] if x["check"] == "supported")
+        self.assertEqual(sup["status"], "FAIL")
+        self.assertEqual(sup["offenders"][0]["name"], "floating_column")
+
+    def test_open_solid_is_caught(self):
+        r = self.stage("S2", mill(open_one=True))
+        self.assertEqual(r["verdict"], "FAIL")
+
+    def test_wrong_units_fail(self):
+        snap = mill()
+        snap["doc"]["units"] = "Millimeters"
+        self.assertEqual(self.stage("S0", snap)["verdict"], "FAIL")
+
+    def test_unknown_parameter_blocks_gate(self):
+        self.spec["parameters"]["roof_plant"] = {"basis": "unknown"}
+        r = self.stage("S1", mill())
+        self.assertEqual(r["verdict"], "INCONCLUSIVE")
+
+    def test_mesh_outside_reference_layer_fails(self):
+        snap = mill()
+        snap["objects"].append(obj("WISE::S4_openings", (0, 0, 0, 1, 1, 1), type_="mesh", role="opening", stage="S4_openings"))
+        self.assertEqual(self.stage("S4", snap)["verdict"], "FAIL")
+        snap["objects"][-1]["layer"] = "WISE::REF_scan"
+        self.assertEqual(self.stage("S4", snap)["verdict"], "PASS")
+
+    def test_untagged_object_fails(self):
+        snap = mill()
+        snap["objects"][0]["user"].pop("wise.basis")
+        self.assertEqual(self.stage("S2", snap)["verdict"], "FAIL")
+
+    def test_every_result_says_what_it_does_not_test(self):
+        r = self.stage("S2", mill())
+        self.assertTrue(r["not_tested"])
+
+    def test_change_budget(self):
+        before = mill()
+        after = moved(before, "WISE::S2", 0.5)
+        res = checks.run_check("change_budget", after, {"allowed_layers": ["WISE::S4*"]}, self.spec, previous=before)
+        self.assertEqual(res.status, "FAIL")
+        res = checks.run_check("change_budget", after, {"allowed_layers": ["WISE::S2*"]}, self.spec, previous=before)
+        self.assertEqual(res.status, "PASS")
+
+    def test_invariants_keep_the_outline(self):
+        base = mill()
+        taller = mill(storeys=11)
+        res = checks.run_check("invariants", taller, {"keep": ["w", "d", "h"], "tol": 0.05}, self.spec, baseline=base)
+        self.assertEqual(res.status, "FAIL")
+        res = checks.run_check("invariants", mill(), {"keep": ["w", "d", "h"], "tol": 0.05}, self.spec, baseline=base)
+        self.assertEqual(res.status, "PASS")
+
+    def test_clashes_box_against_box(self):
+        snap = {"doc": {}, "objects": [obj("WISE::M", (0, 0, 0, 2, 2, 2), name="duct"), obj("WISE::M", (1, 1, 1, 3, 3, 3), name="beam"), obj("WISE::M", (5, 5, 5, 6, 6, 6), name="pipe")]}
+        res = checks.run_check("clashes", snap, {}, self.spec)
+        self.assertEqual(res.status, "FAIL")
+        self.assertEqual(len(res.offenders), 1)
+
+    def test_area_against_target(self):
+        snap = mill()
+        per = (48.2 - 0.6) * (18.5 - 0.6)
+        res = checks.run_check("area", snap, {"where": {"role": "slab"}, "target": per * 10, "tol_pct": 1}, self.spec)
+        self.assertEqual(res.status, "PASS")
+        res = checks.run_check("area", snap, {"where": {"role": "slab"}, "target": per * 12, "tol_pct": 1}, self.spec)
+        self.assertEqual(res.status, "FAIL")
+
+    def test_deviation(self):
+        snap = mill()
+        snap["deviation"] = [{"reference": "m", "mean": 0.01, "max": 0.05}]
+        self.assertEqual(checks.run_check("deviation", snap, {"max": 0.08, "mean": 0.02}, self.spec).status, "PASS")
+        snap["deviation"].append({"reference": "n", "mean": 0.04, "max": 0.3})
+        self.assertEqual(checks.run_check("deviation", snap, {"max": 0.08, "mean": 0.02}, self.spec).status, "FAIL")
+
+    def test_unknown_check_is_inconclusive_not_pass(self):
+        self.assertEqual(checks.run_check("vibes", mill(), {}, self.spec).status, "INCONCLUSIVE")
+
+
+class ScaleTests(unittest.TestCase):
+    def test_two_agreeing_references_pass(self):
+        res = scale.combine([
+            {"name": "tape north", "model_length": 1.0, "real_length": 5.14},
+            {"name": "tape east", "model_length": 0.849, "real_length": 4.36},
+        ])
+        self.assertEqual(res["verdict"], "PASS")
+        self.assertAlmostEqual(res["factor"], 5.14, delta=0.05)
+
+    def test_outlier_is_rejected_with_reason(self):
+        res = scale.combine([
+            {"name": "a", "model_length": 1.0, "real_length": 5.14},
+            {"name": "b", "model_length": 1.0, "real_length": 5.13},
+            {"name": "c", "model_length": 1.0, "real_length": 5.16},
+            {"name": "bad", "model_length": 1.0, "real_length": 6.0},
+        ])
+        self.assertEqual(res["verdict"], "PASS")
+        self.assertEqual([r["name"] for r in res["rejected"]], ["bad"])
+        self.assertIn("median", res["rejected"][0]["why"])
+
+    def test_one_reference_is_not_enough(self):
+        res = scale.combine([{"name": "a", "model_length": 1.0, "real_length": 5.14}])
+        self.assertEqual(res["verdict"], "INCONCLUSIVE")
+
+    def test_known_sizes(self):
+        res = scale.combine([
+            {"name": "bricks", "model_length": 0.35, "known": "victorian_brick_course", "count": 21},
+            {"name": "door", "model_length": 0.35, "known": "external_door_height"},
+        ])
+        self.assertIn(res["verdict"], ("PASS", "FAIL"))
+        self.assertIsNotNone(res["factor"])
+
+
+class CompareTests(unittest.TestCase):
+    def _img(self, path, box, transparent=True):
+        mode = "RGBA" if transparent else "RGB"
+        bg = (0, 0, 0, 0) if transparent else (255, 255, 255)
+        im = Image.new(mode, (400, 300), bg)
+        ImageDraw.Draw(im).rectangle(box, fill=(80, 80, 80, 255) if transparent else (80, 80, 80))
+        im.save(path)
+
+    def test_same_outline_scores_high_and_offset_scores_low(self):
+        d = Path(tempfile.mkdtemp())
+        self._img(d / "ref.png", (100, 50, 300, 250), transparent=False)
+        self._img(d / "same.png", (100, 50, 300, 250))
+        self._img(d / "off.png", (160, 120, 360, 300))
+        good = compare.compare_images(d / "ref.png", d / "same.png")
+        bad = compare.compare_images(d / "ref.png", d / "off.png")
+        self.assertGreater(good["iou"], 0.95)
+        self.assertLess(bad["iou"], 0.6)
+        out = compare.overlay(d / "ref.png", d / "off.png", d / "overlay.png")
+        self.assertTrue(out.exists())
+
+
+class LedgerReportTests(unittest.TestCase):
+    def test_ledger_and_report(self):
+        proj = Path(tempfile.mkdtemp())
+        ledger.add(proj, "start", "test run")
+        ledger.add(proj, "assumption", "ground floor 4.2 m", stage="S1", basis="assumed")
+        spec = mill_spec()
+        spec["limits"] = ["Study model, not a survey."]
+        reps = [checks.run_stage(spec, sid, mill()) for sid in ("S2", "S3")]
+        for r in reps:
+            ledger.record_stage(proj, r)
+        ledger.add(proj, "approval", "Massing approved by Gideon", stage="S2")
+        md = report.build(proj, spec, reps)
+        self.assertIn("What it can't do", md)
+        self.assertIn("Study model", md)
+        self.assertIn("Massing approved", md)
+        tsv = ledger.to_tsv(proj)
+        self.assertGreater(len(tsv.splitlines()), 5)
+
+    def test_tsv_blocks_formula_injection(self):
+        proj = Path(tempfile.mkdtemp())
+        ledger.add(proj, "note", "=HYPERLINK(\"x\")")
+        self.assertIn("'=HYPERLINK", ledger.to_tsv(proj))
+
+
+class CliTests(unittest.TestCase):
+    def test_check_exit_codes(self):
+        from wise.cli import main
+
+        d = Path(tempfile.mkdtemp())
+        (d / "spec.json").write_text(json.dumps(mill_spec()))
+        (d / "good.json").write_text(json.dumps(mill()))
+        (d / "bad.json").write_text(json.dumps(mill(storeys=9)))
+        self.assertEqual(main(["check", str(d / "spec.json"), "S2", str(d / "good.json"), "--project", str(d)]), 0)
+        self.assertEqual(main(["check", str(d / "spec.json"), "S2", str(d / "bad.json")]), 2)
+        self.assertTrue((d / ".wise" / "stages" / "S2.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

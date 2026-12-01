@@ -1,0 +1,28 @@
+{
+  "stage": "S0_preflight",
+  "goal": "Document units, tolerance and layer tree are right before modelling",
+  "verdict": "PASS",
+  "gate": false,
+  "results": [
+    {
+      "check": "units",
+      "status": "PASS",
+      "measured": {
+        "units": "Meters",
+        "tolerance": 0.001
+      },
+      "expected": {
+        "units": "Meters",
+        "max_tolerance": 0.001
+      },
+      "detail": "Document units and tolerance must match the spec before any geometry is trusted.",
+      "not_tested": [
+        "Whether numbers typed into scripts used the same units."
+      ]
+    }
+  ],
+  "not_tested": [
+    "Whether numbers typed into scripts used the same units."
+  ],
+  "objects": 0
+}
