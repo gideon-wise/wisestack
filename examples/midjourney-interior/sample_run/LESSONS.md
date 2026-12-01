@@ -1,6 +1,6 @@
 # Lessons to fold into WiseStack
 
-42 lessons from 1 run(s), grouped by the part they would change.
+46 lessons from 1 run(s), grouped by the part they would change.
 
 ## playbook:orchestration  (7 lessons, 2 from the person)
 - [feedback, rev2 review] Use an orchestrator that verifies every stage against the reference images; workers must never know a verifier exists.
@@ -19,6 +19,26 @@
 - [feedback, rev1 review] Space considerably smaller and tighter than the reference and hard to navigate; camera angle and glazing right.
 - [gap, rev3a plan] Verifier: the reference room is about 7.5 m wide at the glass. The 11 m width is spent on wide curtain stacks and empty strips, so the frame reads less like E1. Generosity may belong in furniture spacing, not the envelope. Decision for Gideon.
 
+## skill:rhino-connection  (9 lessons)
+- [failure, rev1 S0] Rhino command line: a pasted space acts as Enter, so a script path with spaces never ran. Launchers live in a folder without spaces.
+- [failure, rev3c render] Rhino 8 closed during the second render after adding 17 spot lights, a linear light, a point light and an 8.5 x 6.5 m rectangular light. The untitled document was lost; the stage checkpoints (S5_look.3dm) kept the work. Evidence: .wise/checkpoints/S5_look.3dm
+- [gap, rev8] A heavy model (300 boards, 170 joinery solids) makes Rhino unresponsive for 30-60 s after each stage; the screen-control tool sees an unidentified ghost window. Wait for the stage file to change instead of sending keys.
+- [failure, rev8] Pasting a command into Rhino runs it; an extra Return repeats the last command and leaves a pending prompt.
+- [gap, rev9] Snapshots and checks of a fully detailed room (300 boards, 180 joinery pieces, 41 decor blocks) take minutes in Rhino. Expect Rhino to show Not responding while a stage runs; wait on the stage report file, not the screen.
+- [gap, rev9] The screen locked during long waits and blocked screen control twice. Ask the person to keep the screen unlocked during a recorded run.
+- [failure, recording] Typing through the clipboard failed silently while recording: Rhino ran _Paste on an empty clipboard. Typing key by key worked every time. Check the command line after typing, before pressing Enter. Evidence: Rhino printed 'Unable to paste, no Rhino objects, images or text on the clipboard'
+- [failure, recording] A Start Recording click straight after Stop did not register, so a whole clip was lost. Confirm the OBS timer is running after every start. Evidence: clip 3 missing from Videos, re-recorded
+- [fix, recording] Rhino re-shows the last script as the default, so a repeat run is the command plus Enter. Shorter than typing a path.
+
+## skill:d5-workflow  (7 lessons)
+- [failure, rev3c render] First Rhino Render (Cycles, 50 samples, 13 s) with emissive 0.08 m downlights only was far too dark: small emissive discs do not light a room. Evidence: renders/hero_v1.png
+- [gap, rev3e S5] Lights inside closed opaque solids (globe lamp) and area lights half inside the ceiling slab are blocked in a ray tracer. Check light placement against geometry before rendering.
+- [fix, rev4 render] Rhino Render with the 19-light set did not crash after the model was saved to a file first. Light strength 2.0 per downlight burnt the frame out and the 2700 K RGB read saturated orange. Rhino light Intensity is not photometric: tune one BASE constant on a 50-sample test render, never by eye in the viewport. Evidence: renders/hero_v2.png
+- [win, rev4 render] hero_v3 at BASE 0.2 reads close to the E1 dusk mood in one step once the model was saved and the light strengths came from one constant. Evidence: renders/hero_v3.png
+- [failure, rev8 S5] Walnut panelling rendered as plaster: the look script deleted and recreated a shared material on every call, so the first layer lost it. Create each material once per run and log every layer-to-material assignment.
+- [fix, rev8 render] The ceiling downstand the verifier saw was the column shadow cast by an emissive sky box outside the glass; the same box washed the room. Put the sky in the render background with skylight off.
+- [gap, final renders] Final renders (hero, dining) and the flythrough finished from one typed command each. Renders read warmer than E1: the next pass should lower the colour temperature, not the strength. Evidence: renders/hero_2151.png, dining_2151.png
+
 ## runner  (6 lessons)
 - [failure, rev1] A topmost result window stole keyboard focus; typed commands vanished until the command line was clicked.
 - [failure, rev2 S2] Change budget compared with a stale snapshot after an earlier stage was rebuilt.
@@ -26,22 +46,6 @@
 - [fix, rev8 S3] Rebuilding S3 left the S6 asset instances in place, so S3 checks counted 16 chairs. Upstream rebuilds must clear dependent stages (DEPENDENTS in the runner).
 - [fix, rev9] Typing a path into Rhino's script prompt with screen control kept colliding with the Windows lock screen and Rhino's busy state. One script that chains several stages (run_rest.py) needs one typed command instead of four.
 - [fix, rev9 render] The screen locked within a minute of idle, between typing a command and the render. Rendering now lives in one script (render_all.py: camera capture, plan, hero and dining renders saved to files) so a single typed command finishes even if the screen locks.
-
-## skill:d5-workflow  (6 lessons)
-- [failure, rev3c render] First Rhino Render (Cycles, 50 samples, 13 s) with emissive 0.08 m downlights only was far too dark: small emissive discs do not light a room. Evidence: renders/hero_v1.png
-- [gap, rev3e S5] Lights inside closed opaque solids (globe lamp) and area lights half inside the ceiling slab are blocked in a ray tracer. Check light placement against geometry before rendering.
-- [fix, rev4 render] Rhino Render with the 19-light set did not crash after the model was saved to a file first. Light strength 2.0 per downlight burnt the frame out and the 2700 K RGB read saturated orange. Rhino light Intensity is not photometric: tune one BASE constant on a 50-sample test render, never by eye in the viewport. Evidence: renders/hero_v2.png
-- [win, rev4 render] hero_v3 at BASE 0.2 reads close to the E1 dusk mood in one step once the model was saved and the light strengths came from one constant. Evidence: renders/hero_v3.png
-- [failure, rev8 S5] Walnut panelling rendered as plaster: the look script deleted and recreated a shared material on every call, so the first layer lost it. Create each material once per run and log every layer-to-material assignment.
-- [fix, rev8 render] The ceiling downstand the verifier saw was the column shadow cast by an emissive sky box outside the glass; the same box washed the room. Put the sky in the render background with skylight off.
-
-## skill:rhino-connection  (6 lessons)
-- [failure, rev1 S0] Rhino command line: a pasted space acts as Enter, so a script path with spaces never ran. Launchers live in a folder without spaces.
-- [failure, rev3c render] Rhino 8 closed during the second render after adding 17 spot lights, a linear light, a point light and an 8.5 x 6.5 m rectangular light. The untitled document was lost; the stage checkpoints (S5_look.3dm) kept the work. Evidence: .wise/checkpoints/S5_look.3dm
-- [gap, rev8] A heavy model (300 boards, 170 joinery solids) makes Rhino unresponsive for 30-60 s after each stage; the screen-control tool sees an unidentified ghost window. Wait for the stage file to change instead of sending keys.
-- [failure, rev8] Pasting a command into Rhino runs it; an extra Return repeats the last command and leaves a pending prompt.
-- [gap, rev9] Snapshots and checks of a fully detailed room (300 boards, 180 joinery pieces, 41 decor blocks) take minutes in Rhino. Expect Rhino to show Not responding while a stage runs; wait on the stage report file, not the screen.
-- [gap, rev9] The screen locked during long waits and blocked screen control twice. Ask the person to keep the screen unlocked during a recorded run.
 
 ## agent:wise-asset-scout  (3 lessons)
 - [gap, rev2 assets] 3D Warehouse: multi-name search found real products (Minotti Andersen at near-exact size). Downloads from the built-in browser landed where no agent could see them.
