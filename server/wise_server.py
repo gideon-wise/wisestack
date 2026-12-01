@@ -56,7 +56,8 @@ def wise_compile(spec_path: str) -> str:
 
 @mcp.tool()
 def wise_rhino_snippet(action: str, project: str, stage: str = "", view: str = "", ids: list[str] | None = None, role: str = "", basis: str = "", source: str = "") -> str:
-    """Return the exact Python to run in Rhino through your Rhino MCP's execute-python tool.
+    """Return the exact Python to run in Rhino through your Rhino MCP's execute-python tool
+    (with WiseRhino MCP: rhino_run_python).
     action: preflight | run_stage | snapshot | capture | checkpoint | clear_stage | tag | layer.
     run_stage runs <project>/.wise/build/<stage>.py with WISE_PROJECT and WISE_RHINO set.
     Snapshots go to <project>/.wise/snapshots/<stage>.json, captures to .wise/captures/<stage>_<view>.png."""

@@ -112,7 +112,7 @@ You need Python 3.10+, Rhino 8 or 9, and an AI app that speaks MCP (Claude Code,
 | 2 | Install (Windows) | `.\install.ps1` |
 | 3 | Check everything | `wise doctor` (prints OK or FIX per line, with the fix) |
 | 4 | Connect your AI app | `wise setup claude-code`, `wise setup claude-desktop` or `wise setup cursor` (prints the exact command or config to paste) |
-| 5 | Connect Rhino | one of the Rhino options below |
+| 5 | Connect Rhino | [WiseRhino MCP](https://github.com/gideonwise/wise-rhino-mcp) (works offline), or one of the other options below |
 | 6 | First run | open a saved working copy of a Rhino file, then `/wise-setup` in your AI app |
 
 If `wise` isn't found after install, use `.venv/bin/python -m wise.cli` (macOS, Linux) or `.venv\Scripts\python -m wise.cli` (Windows).
@@ -129,12 +129,14 @@ The plugin starts the `wisestack` MCP server with [uv](https://docs.astral.sh/uv
 
 ### Connect Rhino (pick one)
 
-| Option | Works with | Set up |
-|---|---|---|
-| McNeel RhinoAI | Rhino 9 (built in), Rhino 8 with the "Rhino-MCP-Platform" plug-in | Install from the Package Manager, start its server, add it to your AI app |
-| rhinomcp | Rhino 7 or 8 | `uvx rhinomcp`, plus its Rhino plug-in |
-| A local bridge (e.g. RhinoAIBridge) | Rhino 8 | Start it in Rhino and run scripts with its client |
-| No MCP | Any Rhino 8 | Run the stage scripts with `_-RunPythonScript <path>`. Keep script paths free of spaces. This is how the live run in `examples/midjourney-interior` worked |
+| Option | Works with | Internet for Rhino | Set up |
+|---|---|---|---|
+| **WiseRhino MCP** (recommended) | Rhino 8 or newer, Windows or Mac | Not needed | [github.com/gideonwise/wise-rhino-mcp](https://github.com/gideonwise/wise-rhino-mcp): unzip, `_-RunPythonScript <folder>\rhino\start_listener.py` in Rhino, then `claude mcp add wise-rhino -- python <folder>\server\wise_rhino_mcp.py` |
+| McNeel RhinoAI | Rhino 9 (built in), Rhino 8 with the "Rhino-MCP-Platform" plug-in | Check McNeel's docs | Install from the Package Manager, start its server, add it to your AI app |
+| rhinomcp | Rhino 7 or 8 | Needs `uvx` to download it once | `uvx rhinomcp`, plus its Rhino plug-in |
+| No MCP | Rhino 8 | Not needed | Run the stage scripts with `_-RunPythonScript <path>`. Keep script paths free of spaces |
+
+WiseStack's Rhino snippets run through whichever you choose. With WiseRhino MCP they go through `rhino_run_python` or `rhino_run_file`.
 
 ## Commands
 
