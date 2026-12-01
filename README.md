@@ -74,6 +74,9 @@ Every result also says what it does **not** test.
 
 ## Orchestration and learning (v0.3)
 
+Everything the live run taught WiseStack, and what changed because of it: [docs/WHAT_WE_LEARNT.md](docs/WHAT_WE_LEARNT.md).
+
+
 - **Blind verification.** `wise-orchestrator` checks every stage against the reference images, element by element, and writes the fixes, detail schedules and render briefs. Builders and asset scouts never learn it exists, the lead relays its fixes as plain revision requests (`playbooks/orchestration.md`). In the live run it caught what every numeric check had passed.
 - **Real assets.** The asset stage imports downloaded SketchUp models as blocks in place of the proxies, isolates the product from files that carry extras, recolours to the reference palette and re-runs the plan checks on real sizes.
 - **Learning.** `wise_lesson_add` logs every failure, fix, win and piece of the person's feedback as it happens, `wise_lessons_review` groups them by the part of WiseStack they would change, for the person to approve at handover (`learn-from-run`).
